@@ -10,7 +10,7 @@
     <div class="modal-content">
       <div class="modal-row">
         <icon-exclamation-circle class="modal-icon" />
-        <span class="modal-title">确定要删除当前模型吗？</span>
+        <span class="modal-title">确定要删除吗？</span>
       </div>
       <div class="modal-footer">
         <a-button @click="onCancel" class="cancel-btn">取消</a-button>

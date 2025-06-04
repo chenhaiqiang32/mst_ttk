@@ -103,6 +103,7 @@
                 v-model="form.description"
                 placeholder=""
                 maxlength="300"
+                :auto-size="{ minRows: 3, maxRows: 6 }"
                 style="width: 100%; background: #fff"
               />
             </div>

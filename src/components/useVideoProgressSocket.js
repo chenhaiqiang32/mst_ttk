@@ -2,8 +2,9 @@ import { ref, onUnmounted, watch } from "vue";
 
 export function useVideoProgressSocket(
   id,
-  shouldConnect = true,
-  type = "video"
+  shouldConnect,
+  type = "video",
+  onClose
 ) {
   const progress = ref(0);
   const status = ref("processing");
@@ -14,8 +15,8 @@ export function useVideoProgressSocket(
       ws.close();
       ws = null;
     }
-    if (!id || !shouldConnect) return;
-
+    if (!id || !shouldConnect.value) return;
+    console.log("我建立了websocket订阅,id是" + id, shouldConnect.value);
     const wsPath =
       type === "video"
         ? `ws://192.168.1.43:7775/ws/video_parse_progress/${id}`
@@ -23,9 +24,11 @@ export function useVideoProgressSocket(
 
     ws = new WebSocket(wsPath);
     ws.onopen = () => {
+      console.log("websocket打开了");
       // Optionally notify open
     };
     ws.onmessage = (event) => {
+      console.log("websocket收到了消息");
       try {
         const data = JSON.parse(event.data);
         if (typeof data.progress === "number") {
@@ -45,10 +48,15 @@ export function useVideoProgressSocket(
       }
     };
     ws.onerror = () => {
+      console.log("websocket错误了");
       // Optionally handle error
     };
     ws.onclose = () => {
-      // Optionally handle close
+      console.log("websocket关闭了");
+      // Call onClose callback if provided
+      if (onClose) {
+        onClose();
+      }
     };
   }
 

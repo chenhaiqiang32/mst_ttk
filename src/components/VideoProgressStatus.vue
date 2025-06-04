@@ -8,15 +8,17 @@ const props = defineProps({
   id: { type: [String, Number], required: true },
   analyze_status: { type: String, required: true },
   type: { type: String, default: "video" },
+  onClose: { type: Function, default: null },
 });
 const emit = defineEmits(["on-retry", "on-status-fail"]);
 
 const shouldConnect = computed(() => props.analyze_status === "in_progress");
-
+console.log("shouldConnect", shouldConnect.value);
 const { progress, status, retry } = useVideoProgressSocket(
   props.id,
   shouldConnect,
-  props.type
+  props.type,
+  props.onClose
 );
 
 const statusText = computed(() => {

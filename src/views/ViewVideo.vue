@@ -15,6 +15,13 @@
           :analyze_status="record.analyze_status"
           @on-retry="onRetry(record)"
           @on-status-fail="onStatusFail(record)"
+          :onClose="
+            () =>
+              fetchVideoList({
+                page_number: pagination.value.current,
+                page_size: pagination.value.pageSize,
+              })
+          "
         />
       </template>
       <template #operations="{ record }">
@@ -58,7 +65,7 @@ import CommonList from "@/components/CommonList.vue";
 import { DatePicker, Progress, Button } from "@arco-design/web-vue";
 import videoImg from "@/assets/videoImg.png";
 import videoStatus from "@/assets/videoStatus.svg";
-import { getVideoList } from "@/api/auth";
+import { getVideoList, retryVideoParse } from "@/api/auth";
 import VideoProgressStatus from "@/components/VideoProgressStatus.vue";
 
 const columns = [
@@ -164,8 +171,15 @@ const onSearch = (value) => {
   });
 };
 
-const onRetry = (record) => {
-  record.analyze_status = "in_progress";
+const onRetry = async (record) => {
+  try {
+    await retryVideoParse({
+      video_id: record.id,
+    });
+    record.analyze_status = "in_progress";
+  } catch (error) {
+    console.error("重试视频解析失败:", error);
+  }
 };
 
 const onStatusFail = (record) => {
@@ -175,7 +189,10 @@ const onStatusFail = (record) => {
 const onViewDetail = (record) => {
   router.push({
     name: "VideoDetail",
-    query: { video_url: record.video_url },
+    query: {
+      video_url: record.video_url,
+      id: executeRecordId.value,
+    },
   });
 };
 

@@ -44,6 +44,7 @@
               maxlength="20"
               style="width: 614px"
             />
+            <span class="char-counter">{{ form.name.length }}/20</span>
           </a-form-item>
           <a-form-item label="选择模板" required>
             <a-select
@@ -139,6 +140,7 @@
                 v-model="form.description"
                 placeholder=""
                 maxlength="300"
+                :auto-size="{ minRows: 3, maxRows: 6 }"
                 style="width: 100%; background: #fff"
               />
             </div>
@@ -567,7 +569,7 @@ const analyzeWithAI = async (name, type = "recognition_model") => {
 
 // 修改onAIAnalyze函数
 const onAIAnalyze = async () => {
-  await analyzeWithAI(form.value.name, "task_template");
+  await analyzeWithAI(form.value.name, "inspection_task");
 };
 
 const onExecuteTimeChange = (value, idx) => {
@@ -844,5 +846,11 @@ const handleViewDetail = () => {
 }
 .upload-form {
   margin-top: 24px;
+}
+
+.char-counter {
+  margin-left: 8px;
+  color: #86909c;
+  font-size: 14px;
 }
 </style>

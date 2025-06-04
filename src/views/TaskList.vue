@@ -197,11 +197,17 @@ const columns = [
     title: "计划执行时间",
     dataIndex: "plan_execute_date",
     slotName: "planTime",
-    width: 140,
-    render: ({ record }) =>
-      record.plan_start_time && record.plan_end_time
-        ? `${record.plan_start_time} - ${record.plan_end_time}`
-        : "-",
+    width: 180,
+    render: ({ record }) => {
+      const dateStr = record.plan_execute_date
+        ? `${record.plan_execute_date}`
+        : "-";
+      const timeStr =
+        record.plan_start_time && record.plan_end_time
+          ? `${record.plan_start_time} - ${record.plan_end_time}`
+          : "-";
+      return `${dateStr} ${timeStr}`;
+    },
   },
   {
     title: "任务状态",

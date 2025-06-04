@@ -18,7 +18,18 @@
           >保存</a-button
         >
       </template>
-      <a-form layout="vertical" :model="form" class="upload-form">
+      <a-form
+        layout="vertical"
+        :model="form"
+        class="upload-form"
+        style="
+          height: calc(100vh - 240px);
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          padding-bottom: 24px;
+        "
+      >
         <a-form-item label="模型名称" required>
           <a-input
             v-model="form.name"
@@ -28,101 +39,116 @@
           />
           <span class="char-counter">{{ form.name.length }}/20</span>
         </a-form-item>
-        <a-form-item label="模型描述">
-          <div
-            style="border: 1px solid #e5e6eb; border-radius: 6px; width: 614px"
-          >
+        <div
+          style="
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 16px;
+            margin-right: -16px;
+          "
+        >
+          <a-form-item label="模型描述">
             <div
-              style="display: flex; align-items: center; margin-bottom: 12px"
+              style="
+                border: 1px solid #e5e6eb;
+                border-radius: 6px;
+                width: 614px;
+              "
             >
               <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  width: 73px;
-                  height: 24px;
-                  border-radius: 4px;
-                  color: #2468f2;
-                  font-size: 16px;
-                  font-weight: 500;
-                  justify-content: center;
-                  margin-right: 12px;
-                  cursor: pointer;
-                  padding: 10px 8px;
-                "
+                style="display: flex; align-items: center; margin-bottom: 12px"
               >
-                <img
-                  src="@/assets/aifenxi.png"
-                  alt=""
-                  class="aifenxi-icon"
-                  style="width: 72px; height: auto; margin-right: 4px"
-                  @click="onAIAnalyze"
-                />
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    width: 73px;
+                    height: 24px;
+                    border-radius: 4px;
+                    color: #2468f2;
+                    font-size: 16px;
+                    font-weight: 500;
+                    justify-content: center;
+                    margin-right: 12px;
+                    cursor: pointer;
+                    padding: 10px 8px;
+                  "
+                >
+                  <img
+                    src="@/assets/aifenxi.png"
+                    alt=""
+                    class="aifenxi-icon"
+                    style="width: 72px; height: auto; margin-right: 4px"
+                    @click="onAIAnalyze"
+                  />
+                </div>
+                <span style="color: #bdbdbd; font-size: 14px"
+                  >请输入模型描述，不能超过300个字符</span
+                >
               </div>
-              <span style="color: #bdbdbd; font-size: 14px"
-                >请输入模型描述，不能超过300个字符</span
-              >
+              <a-textarea
+                v-model="form.description"
+                placeholder=""
+                maxlength="300"
+                :auto-size="{ minRows: 3, maxRows: 6 }"
+                style="width: 100%; background: #fff"
+              />
             </div>
-            <a-textarea
-              v-model="form.description"
-              placeholder=""
-              maxlength="300"
-              :auto-size="{ minRows: 3, maxRows: 6 }"
-              style="width: 100%; background: #fff"
+          </a-form-item>
+          <a-form-item label="识别物体名称" required>
+            <MultiLineInput
+              v-model="form.objects_labels"
+              title="物体名称"
+              placeholder="请输入物体名称"
             />
-          </div>
-        </a-form-item>
-        <a-form-item label="识别物体名称" required>
-          <MultiLineInput
-            v-model="form.objects_labels"
-            title="物体名称"
-            placeholder="请输入物体名称"
-          />
-        </a-form-item>
-        <a-form-item label="上传bin格式模型" required>
-          <a-upload
-            :before-upload="beforeUploadBin"
-            :file-list="binFileList"
-            :show-upload-list="true"
-            :custom-request="customRequest"
-            accept=".bin"
-            draggable
-            :multiple="false"
-            @change="handleBinChange"
-            :limit="1"
-            :max-count="1"
-            style="width: 614px"
-          >
-            <div class="upload-area">
-              <icon-upload class="upload-icon" />
-              <div class="upload-main-text">点击或拖拽上传bin格式模型文件</div>
-              <div class="upload-sub-text">支持.bin格式文件</div>
-            </div>
-          </a-upload>
-        </a-form-item>
-        <a-form-item label="上传param格式模型" required>
-          <a-upload
-            :before-upload="beforeUploadParam"
-            :file-list="paramFileList"
-            :show-upload-list="true"
-            :custom-request="customRequest"
-            accept=".param"
-            draggable
-            :multiple="false"
-            @change="handleParamChange"
-            :limit="1"
-            :max-count="1"
-            style="width: 614px"
-          >
-            <div class="upload-area">
-              <icon-upload class="upload-icon" />
-              <div class="upload-main-text">
-                点击或拖拽上传param格式模型文件
+          </a-form-item>
+          <a-form-item label="上传bin格式模型" required>
+            <a-upload
+              :before-upload="beforeUploadBin"
+              :file-list="binFileList"
+              :show-upload-list="true"
+              :custom-request="customRequest"
+              accept=".bin"
+              draggable
+              :multiple="false"
+              @change="handleBinChange"
+              :limit="1"
+              :max-count="1"
+              style="width: 614px"
+            >
+              <div class="upload-area">
+                <icon-upload class="upload-icon" />
+                <div class="upload-main-text">
+                  点击或拖拽上传bin格式模型文件
+                </div>
+                <div class="upload-sub-text">支持.bin格式文件</div>
               </div>
-              <div class="upload-sub-text">支持.param格式文件</div>
-            </div>
-          </a-upload>
-        </a-form-item>
+            </a-upload>
+          </a-form-item>
+          <a-form-item label="上传param格式模型" required>
+            <a-upload
+              :before-upload="beforeUploadParam"
+              :file-list="paramFileList"
+              :show-upload-list="true"
+              :custom-request="customRequest"
+              accept=".param"
+              draggable
+              :multiple="false"
+              @change="handleParamChange"
+              :limit="1"
+              :max-count="1"
+              style="width: 614px"
+            >
+              <div class="upload-area">
+                <icon-upload class="upload-icon" />
+                <div class="upload-main-text">
+                  点击或拖拽上传param格式模型文件
+                </div>
+                <div class="upload-sub-text">支持.param格式文件</div>
+              </div>
+            </a-upload>
+          </a-form-item>
+        </div>
       </a-form>
     </a-card>
   </div>
@@ -188,7 +214,15 @@ const binFileList = ref([]);
 const paramFileList = ref([]);
 const uploadProgress = ref(0);
 
-const handleBinChange = async (_, { file }) => {
+const handleBinChange = async (_, returnObject) => {
+  const { file, status } = returnObject;
+  if (status === "done") {
+    // 删除文件
+    binFileList.value = [];
+    form.value.model_bin_file_url = "";
+    return;
+  }
+  if (status !== "uploading") return;
   const loadingStore = useLoadingStore();
   try {
     if (!file) {
@@ -223,7 +257,15 @@ const handleBinChange = async (_, { file }) => {
   }
 };
 
-const handleParamChange = async (_, { file }) => {
+const handleParamChange = async (_, returnObject) => {
+  const { file, status } = returnObject;
+  if (status === "done") {
+    // 删除文件
+    paramFileList.value = [];
+    form.value.model_param_file_url = "";
+    return;
+  }
+  if (status !== "uploading") return;
   const loadingStore = useLoadingStore();
   try {
     if (!file) {
@@ -276,12 +318,29 @@ const beforeUploadParam = (file) => {
 
 const customRequest = async ({ file, onSuccess, onError }) => {};
 
-const onAIAnalyze = async () => {
-  if (!form.value.name) {
-    Message.warning("请先输入模型名称");
-    return;
+const analyzeWithAI = async (name, type = "recognition_model") => {
+  try {
+    if (!name) {
+      Message.warning("请先输入名称");
+      return;
+    }
+    const res = await llmRecognitionModelRequest({
+      name,
+      type,
+    });
+    if (res && res.data && res.data.content) {
+      form.value.description = res.data.content;
+      Message.success("AI分析完成");
+    }
+  } catch (error) {
+    console.error("AI analysis failed:", error);
+    Message.error("AI分析失败");
   }
-  await llmRecognitionModel(form.value.name);
+};
+
+// 修改onAIAnalyze函数
+const onAIAnalyze = async () => {
+  await analyzeWithAI(form.value.name, "recognition_model");
 };
 
 const loading = ref(false);

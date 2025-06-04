@@ -114,6 +114,7 @@
               v-model="form.description"
               placeholder="请输入项目描述，不超过300个字符"
               maxlength="300"
+              :auto-size="{ minRows: 3, maxRows: 6 }"
               style="width: 100%; background: #fff"
             />
           </div>

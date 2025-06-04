@@ -44,12 +44,12 @@ export function getCosToken() {
   });
 }
 
-export function llmRecognitionModelRequest(data) {
+export function llmRecognitionModelRequest({ name, type }) {
   // 上传模型模型描述
   return request({
-    url: "/llm/auto_description/recognition_model",
+    url: "/llm/auto_description/" + type,
     method: "post",
-    data,
+    data: { name },
   });
 }
 
@@ -208,5 +208,21 @@ export function getProjectList() {
   return request({
     url: "/list/get_projects",
     method: "post",
+  });
+}
+
+export function retryGenerateReport(data) {
+  return request({
+    url: "/report/report_generate",
+    method: "post",
+    data,
+  });
+}
+
+export function retryVideoParse(data) {
+  return request({
+    url: "/report/video/parse",
+    method: "post",
+    data,
   });
 }

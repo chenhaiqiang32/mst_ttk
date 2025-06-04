@@ -913,6 +913,7 @@ body,
   display: inline-block;
   font-size: 14px;
   height: 22px;
+  color: #222 !important;
   line-height: 22px;
   max-width: 100%;
   overflow: hidden;

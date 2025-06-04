@@ -115,7 +115,7 @@ import { ref, computed, onMounted } from "vue";
 import { IconCalendar } from "@arco-design/web-vue/es/icon";
 import { useRouter } from "vue-router";
 import CommonList from "../components/CommonList.vue";
-import { getProjectList } from "@/api/auth";
+import { getProjectList, retryGenerateReport } from "@/api/auth";
 import ReportDialog from "@/components/ReportDialog.vue";
 import { h } from "vue";
 import VideoProgressStatus from "@/components/VideoProgressStatus.vue";
@@ -127,6 +127,7 @@ const formattedDate = ref("");
 const totalTasks = ref(0);
 const completedTasks = ref(0);
 const filterDateKeyword = ref("today");
+const commonListRef = ref(null);
 
 const columns = [
   {
@@ -159,7 +160,9 @@ const columns = [
     width: 140,
     render: ({ record }) =>
       record.plan_start_time && record.plan_end_time
-        ? `${record.plan_start_time}~${record.plan_end_time}`
+        ? `${record.plan_execute_date || ""} ${record.plan_start_time}~${
+            record.plan_end_time
+          }`
         : "-",
   },
   {
@@ -188,7 +191,7 @@ const columns = [
     dataIndex: "report_status",
     width: 220,
     render: ({ record }) => {
-      if (record.report_pdf_url) {
+      if (record.report_generate_status === "complete") {
         return h(
           "span",
           {
@@ -196,7 +199,7 @@ const columns = [
             style: { color: "#165dff", cursor: "pointer" },
             onClick: () => onShowReportDialog(record),
           },
-          "《查看报告》"
+          "查看报告"
         );
       }
       return h(VideoProgressStatus, {
@@ -205,6 +208,12 @@ const columns = [
         type: "report",
         "onOn-retry": () => onRetryReport(record),
         "onOn-status-fail": () => onReportStatusFail(record),
+        onClose: () => {
+          // 重新获取列表数据
+          if (commonListRef.value) {
+            commonListRef.value.fetchList();
+          }
+        },
       });
     },
   },
@@ -376,12 +385,23 @@ function onShowReportDialog(record) {
   reportDialogVisible.value = true;
 }
 
-const onRetryReport = (record) => {
-  // 更新状态为 in_progress，这会触发 WebSocket 连接
-  record.report_generate_status = "in_progress";
-  // 清除之前的报告 URL
-  record.report_pdf_url = null;
-  record.report_docx_url = null;
+const onRetryReport = async (record) => {
+  try {
+    // 更新状态为 in_progress
+    record.report_generate_status = "in_progress";
+    // 清除之前的报告 URL
+    record.report_pdf_url = null;
+    record.report_docx_url = null;
+
+    // 调用重试生成报告接口
+    await retryGenerateReport({
+      execute_record_id: record.id,
+    });
+  } catch (error) {
+    console.error("重试生成报告失败:", error);
+    // 如果接口调用失败，将状态设置为失败
+    record.report_generate_status = "failed";
+  }
 };
 
 const onReportStatusFail = (record) => {

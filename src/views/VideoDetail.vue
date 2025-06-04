@@ -1,19 +1,32 @@
 <template>
   <div style="height: 100vh; display: flex; overflow: auto">
     <a-layout>
-      <a-layout-header class="header_css">
-        <div style="display: flex; align-items: center; gap: 16px">
-          <icon-left
-            style="cursor: pointer; font-size: 24px; color: #101010"
-            @click="goBack"
-          />
-          <span
-            style="cursor: pointer; display: flex; align-items: center"
-            @click="goPath('home')"
-          >
-            <img :src="menuIcon" style="margin-right: 12px" />
-            自由巡检
+      <a-layout-header class="header_css" @click="goBack">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 44px;
+            border-bottom: 1px solid #f5f5f5;
+            padding-left: 16px;
+          "
+        >
+          <span style="cursor: pointer">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path
+                d="M15 18l-6-6 6-6"
+                stroke="#101010"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </span>
+          <span style="font-size: 20px; color: #101010; font-weight: 500">{{
+            detailInfo.task.task_name
+          }}</span>
         </div>
       </a-layout-header>
       <a-layout>
@@ -370,7 +383,10 @@ const changeShow = (index) => {
 };
 
 const goBack = () => {
-  router.push("/execution-record");
+  router.push({
+    name: "ViewVideo",
+    query: { id: route.query.id },
+  });
 };
 
 onMounted(async () => {
@@ -396,6 +412,8 @@ onMounted(async () => {
       detailInfo.value.task.video_url = res.data.item_detail.video_url;
       detailInfo.value.task.task_name = res.data.item_detail.task_name;
       detailInfo.value.stt_content = res.data.item_detail.stt_content;
+      detailInfo.value.result.report.inspection_chunks =
+        res.data.item_detail.inspection_chunks;
     } else {
       Message.error(res.message || "获取视频详情失败");
     }
@@ -410,19 +428,21 @@ onMounted(async () => {
 
 <style scoped>
 .header_css {
-  height: 84px;
+  height: 44px;
   display: flex;
   align-items: center;
-  padding: 0 32px;
   border-bottom: 1px solid #f5f5f5;
   box-sizing: border-box;
+  margin-bottom: 32px;
+  font-weight: bold;
 }
 
 .header_css span {
   color: #101010;
   font-weight: 500;
   font-size: 20px;
-  line-height: 30px;
+  line-height: 0;
+  cursor: pointer;
 }
 
 .layout_left {
