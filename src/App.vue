@@ -47,6 +47,9 @@ const quickEntries = ref([]);
 const arQRCodeUrl = ref("");
 
 const fetchUserInfo = async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return;
+
   try {
     const res = await getUserInfo();
     let resData = res.data;
