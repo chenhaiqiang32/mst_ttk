@@ -18,18 +18,7 @@
           >保存</a-button
         >
       </template>
-      <a-form
-        layout="vertical"
-        :model="form"
-        class="upload-form"
-        style="
-          height: calc(100vh - 240px);
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-          padding-bottom: 24px;
-        "
-      >
+      <a-form layout="vertical" :model="form" class="upload-form">
         <a-form-item label="模型名称" required>
           <a-input
             v-model="form.name"
@@ -39,14 +28,7 @@
           />
           <span class="char-counter">{{ form.name.length }}/20</span>
         </a-form-item>
-        <div
-          style="
-            flex: 1;
-            overflow-y: auto;
-            padding-right: 16px;
-            margin-right: -16px;
-          "
-        >
+        <div class="scroll-container">
           <a-form-item label="模型描述">
             <div
               style="
@@ -504,6 +486,43 @@ onMounted(async () => {
   font-style: normal;
   text-transform: none;
 }
+
+.upload-form {
+  height: calc(100vh - 240px);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+/* Scroll container styles */
+.scroll-container {
+  flex: 1;
+  overflow-y: scroll;
+  padding-right: 16px;
+  margin-right: -16px;
+  min-height: 0;
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  display: block;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #c9cdd4;
+}
+
 .object-recognition-upload-container {
   min-height: 100vh;
   background: #ffffff;
@@ -513,9 +532,6 @@ onMounted(async () => {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-}
-.upload-form {
-  margin-top: 24px;
 }
 .upload-area {
   display: flex;

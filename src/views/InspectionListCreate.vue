@@ -31,18 +31,7 @@
           >保存</a-button
         >
       </template>
-      <a-form
-        layout="vertical"
-        :model="form"
-        class="upload-form"
-        style="
-          height: calc(100vh - 240px);
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-          padding-bottom: 24px;
-        "
-      >
+      <a-form layout="vertical" :model="form" class="upload-form">
         <a-form-item label="模版名称" required>
           <a-input
             v-model="form.name"
@@ -52,14 +41,7 @@
           />
           <span class="char-counter">{{ form.name.length }}/20</span>
         </a-form-item>
-        <div
-          style="
-            flex: 1;
-            overflow-y: auto;
-            padding-right: 16px;
-            margin-right: -16px;
-          "
-        >
+        <div class="scroll-container">
           <a-form-item label="模版描述">
             <div
               style="
@@ -1138,30 +1120,66 @@ onMounted(async () => {
   overflow-y: auto;
 }
 
+.upload-form {
+  height: calc(100vh - 240px);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+/* Scroll container styles */
+.scroll-container {
+  flex: 1;
+  overflow-y: scroll;
+  padding-right: 16px;
+  margin-right: -16px;
+  min-height: 0;
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  display: block;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #c9cdd4;
+}
+
 /* Add scrollbar styles */
 :deep(.arco-scrollbar) {
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #c9cdd4 #f2f3f5;
+  scrollbar-color: #e5e6eb #f7f8fa;
 }
 
 :deep(.arco-scrollbar::-webkit-scrollbar) {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 
 :deep(.arco-scrollbar::-webkit-scrollbar-track) {
-  background: #f2f3f5;
-  border-radius: 3px;
+  background: #f7f8fa;
+  border-radius: 2px;
 }
 
 :deep(.arco-scrollbar::-webkit-scrollbar-thumb) {
-  background: #c9cdd4;
-  border-radius: 3px;
+  background: #e5e6eb;
+  border-radius: 2px;
 }
 
 :deep(.arco-scrollbar::-webkit-scrollbar-thumb:hover) {
-  background: #86909c;
+  background: #c9cdd4;
 }
 
 .hot-tag {

@@ -17,26 +17,8 @@
           >保存</a-button
         >
       </template>
-      <a-form
-        layout="vertical"
-        :model="form"
-        class="upload-form"
-        style="
-          height: calc(100vh - 240px);
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-          padding-bottom: 24px;
-        "
-      >
-        <div
-          style="
-            flex: 1;
-            overflow-y: auto;
-            padding-right: 16px;
-            margin-right: -16px;
-          "
-        >
+      <a-form layout="vertical" :model="form" class="upload-form">
+        <div class="scroll-container">
           <a-form-item label="任务名称" required>
             <a-input
               v-model="form.name"
@@ -844,8 +826,41 @@ const handleViewDetail = () => {
   border-radius: 8px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
+
 .upload-form {
-  margin-top: 24px;
+  height: calc(100vh - 240px);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+/* Scroll container styles */
+.scroll-container {
+  flex: 1;
+  overflow-y: scroll;
+  padding-right: 16px;
+  margin-right: -16px;
+  min-height: 0;
+}
+
+.scroll-container::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  display: block;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #c9cdd4;
 }
 
 .char-counter {
