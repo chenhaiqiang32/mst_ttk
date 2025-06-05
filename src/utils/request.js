@@ -7,8 +7,8 @@ import router from "@/router";
 // Create axios instance
 const service = axios.create({
   baseURL: import.meta.env.PROD
-    ? "https://ucenter.teamhelper.cn/api" // Production environment
-    : "http://192.168.1.38:7775/", // Development environment
+    ? window.config.originApiUrl // Production environment
+    : window.config.localApiUrl, // Development environment
   timeout: 15000, // Request timeout
   headers: {
     "Content-Type": "application/json",

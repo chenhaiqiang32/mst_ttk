@@ -17,10 +17,15 @@ export function useVideoProgressSocket(
     }
     if (!id || !shouldConnect.value) return;
     console.log("我建立了websocket订阅,id是" + id, shouldConnect.value);
+    const socketUrl =
+      process.env.NODE_ENV === "development"
+        ? window.config.localSocketUrl
+        : window.config.originSocketUrl;
+
     const wsPath =
       type === "video"
-        ? `ws://192.168.1.38:7775/ws/video_parse_progress/${id}`
-        : `ws://192.168.1.38:7775/ws/report_generate_progress/${id}`;
+        ? `${socketUrl}/ws/video_parse_progress/${id}`
+        : `${socketUrl}/ws/report_generate_progress/${id}`;
 
     ws = new WebSocket(wsPath);
     ws.onopen = () => {
