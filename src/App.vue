@@ -67,6 +67,9 @@ const fetchUserInfo = async () => {
 };
 
 const fetchQuickEntries = async () => {
+  const token = localStorage.getItem("token");
+  if (!token) return;
+
   try {
     const res = await getQuickEntryList();
     if (Array.isArray(res.data)) {
