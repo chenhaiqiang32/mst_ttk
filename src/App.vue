@@ -202,6 +202,7 @@ const onMenuItemClick = (key) => {
 };
 
 const isLoginPage = computed(() => route.path === "/login");
+const isAgreementPage = computed(() => route.path === "/agreement");
 
 const breadcrumbItems = computed(() => {
   const items = [];
@@ -392,7 +393,7 @@ watch(showARModal, async (newVal) => {
 </script>
 
 <template>
-  <router-view v-if="isLoginPage" />
+  <router-view v-if="isLoginPage || isAgreementPage" />
   <a-layout class="layout-wrapper" v-else>
     <div v-if="isLoading" class="global-loading">
       <div class="loading-spinner"></div>

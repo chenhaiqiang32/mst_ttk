@@ -85,6 +85,11 @@ const routes = [
     name: "VideoDetail",
     component: () => import("../views/VideoDetail.vue"),
   },
+  {
+    path: "/agreement",
+    name: "Agreement",
+    component: () => import("../views/Agreement.vue"),
+  },
 ];
 
 const router = createRouter({
@@ -97,10 +102,10 @@ router.beforeEach((to, from, next) => {
   // 获取token
   const token = localStorage.getItem("token");
 
-  // 如果访问登录页面
-  if (to.path === "/login") {
-    // 如果已登录，重定向到首页
-    if (token) {
+  // 如果访问登录页面或用户协议页面
+  if (to.path === "/login" || to.path === "/agreement") {
+    // 如果已登录且访问登录页，重定向到首页
+    if (token && to.path === "/login") {
       next("/");
     } else {
       next();

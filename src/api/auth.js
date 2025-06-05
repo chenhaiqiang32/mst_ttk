@@ -226,3 +226,13 @@ export function retryVideoParse(data) {
     data,
   });
 }
+
+export function getAgreement() {
+  return request({
+    url: "/brand/info/localhost",
+    method: "get",
+    headers: {
+      Authorization: "", // 不添加token
+    },
+  });
+}

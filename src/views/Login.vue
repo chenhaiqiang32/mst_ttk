@@ -48,7 +48,9 @@
                 text-transform: none;
               "
               >我已阅读并同意
-              <a-link>《用户协议与隐私政策》</a-link></a-checkbox
+              <a-link @click.prevent="goToAgreement"
+                >《用户协议与隐私政策》</a-link
+              ></a-checkbox
             >
           </a-form-item>
         </a-form>
@@ -79,6 +81,11 @@ const form = reactive({
   password: "123456",
   agree: false,
 });
+
+const goToAgreement = () => {
+  router.push("/agreement");
+};
+
 const handleLogin = async () => {
   if (!form.agree) {
     Message.error("请先同意用户协议与隐私政策");
