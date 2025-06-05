@@ -3,6 +3,12 @@
     <div class="object-table-header">
       <div class="object-table-cell object-table-index">序号</div>
       <div class="object-table-cell object-table-name">{{ title }}</div>
+      <div
+        v-if="showDescription"
+        class="object-table-cell object-table-description"
+      >
+        巡检描述
+      </div>
     </div>
     <div v-for="(line, idx) in inputLines" :key="idx" class="object-table-row">
       <div class="object-table-cell object-table-index">
@@ -20,6 +26,17 @@
           :ref="(el) => setInputRef(el, idx)"
         />
       </div>
+      <div
+        v-if="showDescription"
+        class="object-table-cell object-table-description"
+      >
+        <input
+          v-model="descriptionLines[idx]"
+          @input="onDescriptionInput"
+          class="object-table-input"
+          placeholder="请输入巡检描述"
+        />
+      </div>
     </div>
     <div class="object-table-row" v-if="showLastInput">
       <div class="object-table-cell object-table-index">
@@ -35,12 +52,22 @@
           :placeholder="placeholder"
         />
       </div>
+      <div
+        v-if="showDescription"
+        class="object-table-cell object-table-description"
+      >
+        <input
+          v-model="newDescriptionValue"
+          class="object-table-input"
+          placeholder="请输入巡检描述"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, watchEffect, nextTick } from "vue";
+import { ref, computed, watchEffect, nextTick, onBeforeUnmount } from "vue";
 
 const props = defineProps({
   modelValue: {
@@ -55,36 +82,77 @@ const props = defineProps({
     type: String,
     default: "请输入",
   },
+  showDescription: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(["update:modelValue"]);
 
 const inputLines = ref([]);
+const descriptionLines = ref([]);
 const newInputValue = ref("");
+const newDescriptionValue = ref("");
 const showLastInput = ref(true);
 const inputRefs = ref([]);
+
+// 添加处理最后一行数据的方法
+const processLastLine = () => {
+  if (newInputValue.value.trim()) {
+    inputLines.value.push(newInputValue.value.trim());
+    descriptionLines.value.push(newDescriptionValue.value.trim());
+    newInputValue.value = "";
+    newDescriptionValue.value = "";
+  }
+};
+
+// 在组件卸载前处理最后一行数据
+onBeforeUnmount(() => {
+  processLastLine();
+});
 
 watchEffect(() => {
   if (props.modelValue && Array.isArray(props.modelValue)) {
     if (props.modelValue.length === 0) {
       inputLines.value = [""];
+      descriptionLines.value = [""];
     } else {
-      inputLines.value = [...props.modelValue];
+      inputLines.value = props.modelValue.map((item) => item.name || "");
+      descriptionLines.value = props.modelValue.map(
+        (item) => item.description || ""
+      );
     }
-    console.log("MultiLineInput - modelValue changed:", props.modelValue);
   }
 });
 
 const ensureAtLeastOneLine = () => {
   if (inputLines.value.length === 0) {
     inputLines.value.push("");
+    descriptionLines.value.push("");
   }
 };
 
 const onInput = () => {
-  const filteredLines = inputLines.value.filter((label) => label.trim() !== "");
-  console.log("MultiLineInput - emitting update:", filteredLines);
-  emit("update:modelValue", filteredLines);
+  processLastLine();
+  const result = inputLines.value
+    .map((name, index) => ({
+      name: name.trim(),
+      description: descriptionLines.value[index]?.trim() || "",
+    }))
+    .filter((item) => item.name !== "");
+  emit("update:modelValue", result);
+};
+
+const onDescriptionInput = () => {
+  processLastLine();
+  const result = inputLines.value
+    .map((name, index) => ({
+      name: name.trim(),
+      description: descriptionLines.value[index]?.trim() || "",
+    }))
+    .filter((item) => item.name !== "");
+  emit("update:modelValue", result);
 };
 
 const setInputRef = (el, idx) => {
@@ -95,11 +163,16 @@ const setInputRef = (el, idx) => {
 const addLine = () => {
   if (newInputValue.value.trim()) {
     inputLines.value.push(newInputValue.value.trim());
-    emit(
-      "update:modelValue",
-      inputLines.value.filter((label) => label.trim() !== "")
-    );
+    descriptionLines.value.push(newDescriptionValue.value.trim());
+    const result = inputLines.value
+      .map((name, index) => ({
+        name: name.trim(),
+        description: descriptionLines.value[index]?.trim() || "",
+      }))
+      .filter((item) => item.name !== "");
+    emit("update:modelValue", result);
     newInputValue.value = "";
+    newDescriptionValue.value = "";
     showLastInput.value = true;
   }
   ensureAtLeastOneLine();
@@ -107,6 +180,7 @@ const addLine = () => {
 
 const insertLine = (idx) => {
   inputLines.value.splice(idx + 1, 0, "");
+  descriptionLines.value.splice(idx + 1, 0, "");
   nextTick(() => {
     const refInput = inputRefs.value[idx + 1];
     if (refInput) {
@@ -134,11 +208,15 @@ const deleteLine = (idx, e) => {
   ) {
     e.preventDefault();
     inputLines.value.splice(idx, 1);
+    descriptionLines.value.splice(idx, 1);
     ensureAtLeastOneLine();
-    emit(
-      "update:modelValue",
-      inputLines.value.filter((label) => label.trim() !== "")
-    );
+    const result = inputLines.value
+      .map((name, index) => ({
+        name: name.trim(),
+        description: descriptionLines.value[index]?.trim() || "",
+      }))
+      .filter((item) => item.name !== "");
+    emit("update:modelValue", result);
 
     nextTick(() => {
       setTimeout(() => {
@@ -158,11 +236,15 @@ const onPasteLine = (idx, e) => {
     e.preventDefault();
     const lines = paste.split(/\r?\n/).map((l) => l.trim());
     inputLines.value.splice(idx + 1, 0, ...lines);
+    descriptionLines.value.splice(idx + 1, 0, ...Array(lines.length).fill(""));
     ensureAtLeastOneLine();
-    emit(
-      "update:modelValue",
-      inputLines.value.filter((label) => label.trim() !== "")
-    );
+    const result = inputLines.value
+      .map((name, index) => ({
+        name: name.trim(),
+        description: descriptionLines.value[index]?.trim() || "",
+      }))
+      .filter((item) => item.name !== "");
+    emit("update:modelValue", result);
     nextTick(() => {
       if (inputRefs.value[idx + 1]) {
         inputRefs.value[idx + 1].focus();
@@ -181,12 +263,17 @@ const onPasteNewValue = (e) => {
       .filter(Boolean);
     if (lines.length) {
       inputLines.value.push(...lines);
+      descriptionLines.value.push(...Array(lines.length).fill(""));
       ensureAtLeastOneLine();
-      emit(
-        "update:modelValue",
-        inputLines.value.filter((label) => label.trim() !== "")
-      );
+      const result = inputLines.value
+        .map((name, index) => ({
+          name: name.trim(),
+          description: descriptionLines.value[index]?.trim() || "",
+        }))
+        .filter((item) => item.name !== "");
+      emit("update:modelValue", result);
       newInputValue.value = "";
+      newDescriptionValue.value = "";
     }
   }
 };
@@ -196,6 +283,7 @@ const handleLastLineBackspace = (e) => {
     e.preventDefault();
     if (newInputValue.value !== "") {
       newInputValue.value = "";
+      newDescriptionValue.value = "";
     } else if (inputLines.value.length > 0) {
       const lastIndex = inputLines.value.length - 1;
       showLastInput.value = false;
@@ -258,6 +346,11 @@ const handleLastLineBackspace = (e) => {
 }
 
 .object-table-name {
+  flex: 1;
+  border-right: 1px solid #e5e6eb;
+}
+
+.object-table-description {
   flex: 1;
 }
 

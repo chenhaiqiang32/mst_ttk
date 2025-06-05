@@ -979,6 +979,22 @@ const handleSaveDraft = async () => {
   }
   loading.value = true;
   try {
+    // 获取 MultiLineInput 组件的引用
+    const multiLineInputRef = document.querySelector(".object-table-multiline");
+    if (multiLineInputRef) {
+      // 获取最后一行的输入值
+      const lastInput = multiLineInputRef.querySelector(
+        ".object-table-row:last-child input"
+      );
+      if (lastInput && lastInput.value.trim()) {
+        // 如果最后一行有数据，添加到 hot_words_tags 中
+        form.value.hot_words_tags.push({
+          name: lastInput.value.trim(),
+          description: "",
+        });
+      }
+    }
+
     form.value.status = "draft";
     await submitForm(form.value, "inspection_template");
     await router.push("/inspection-list");
@@ -1002,6 +1018,22 @@ const handleSave = async () => {
   }
   loading.value = true;
   try {
+    // 获取 MultiLineInput 组件的引用
+    const multiLineInputRef = document.querySelector(".object-table-multiline");
+    if (multiLineInputRef) {
+      // 获取最后一行的输入值
+      const lastInput = multiLineInputRef.querySelector(
+        ".object-table-row:last-child input"
+      );
+      if (lastInput && lastInput.value.trim()) {
+        // 如果最后一行有数据，添加到 hot_words_tags 中
+        form.value.hot_words_tags.push({
+          name: lastInput.value.trim(),
+          description: "",
+        });
+      }
+    }
+
     form.value.status = "enabled";
     await submitForm(form.value, "inspection_template");
     await router.push("/inspection-list");
@@ -1104,6 +1136,32 @@ onMounted(async () => {
 :deep(.arco-select-dropdown-list) {
   max-height: 200px;
   overflow-y: auto;
+}
+
+/* Add scrollbar styles */
+:deep(.arco-scrollbar) {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd4 #f2f3f5;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar) {
+  width: 6px;
+  height: 6px;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar-track) {
+  background: #f2f3f5;
+  border-radius: 3px;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar-thumb) {
+  background: #c9cdd4;
+  border-radius: 3px;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar-thumb:hover) {
+  background: #86909c;
 }
 
 .hot-tag {

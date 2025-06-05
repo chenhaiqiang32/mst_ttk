@@ -37,7 +37,7 @@
         v-for="(tag, index) in templateInfo.hot_words_tags"
         :key="index"
         style="margin-right: 8px; margin-bottom: 8px"
-        >{{ tag }}</a-tag
+        >{{ tag.name }}</a-tag
       >
     </div>
     <div>

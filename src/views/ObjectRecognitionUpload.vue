@@ -100,6 +100,7 @@
               v-model="form.objects_labels"
               title="物体名称"
               placeholder="请输入物体名称"
+              :showDescription="true"
             />
           </a-form-item>
           <a-form-item label="上传bin格式模型" required>
@@ -188,6 +189,7 @@ const form = ref({
   name: "",
   description: "",
   objects_labels: [],
+  inspection_descriptions: [],
   model_bin_file_url: "",
   model_param_file_url: "",
 });
@@ -367,12 +369,39 @@ const onSubmit = async () => {
       return;
     }
 
+    // 获取 MultiLineInput 组件的引用
+    const multiLineInputRef = document.querySelector(".object-table-multiline");
+    if (multiLineInputRef) {
+      // 获取最后一行的输入值
+      const lastInput = multiLineInputRef.querySelector(
+        ".object-table-row:last-child input"
+      );
+      const lastDescription = multiLineInputRef.querySelector(
+        ".object-table-row:last-child .object-table-description input"
+      );
+
+      if (lastInput && lastInput.value.trim()) {
+        // 如果最后一行有数据，添加到 objects_labels 中
+        form.value.objects_labels.push({
+          name: lastInput.value.trim(),
+          description: lastDescription ? lastDescription.value.trim() : "",
+        });
+      }
+    }
+
+    // 确保objects_labels的每个元素都有name和description
+    const processedObjectsLabels = form.value.objects_labels.map((item) => ({
+      name: item.name || "",
+      description: item.description || "",
+    }));
+
     const requestData = {
       list: "recognition_model",
       method: form.value.id ? "update" : "new",
       detail: {
         recognition_model: {
           ...form.value,
+          objects_labels: processedObjectsLabels,
         },
       },
     };
@@ -412,10 +441,18 @@ const fetchItemDetail = async (id) => {
         ...detail,
         id,
       };
-      // 确保objects_labels是数组
+      // 确保objects_labels是数组，并且每个元素都有name和description
       if (detail.objects_labels) {
         form.value.objects_labels = Array.isArray(detail.objects_labels)
-          ? [...detail.objects_labels]
+          ? detail.objects_labels.map((item) => {
+              if (typeof item === "string") {
+                return { name: item, description: "" };
+              }
+              return {
+                name: item.name || "",
+                description: item.description || "",
+              };
+            })
           : [];
         console.log("Set objects_labels:", form.value.objects_labels);
       }
