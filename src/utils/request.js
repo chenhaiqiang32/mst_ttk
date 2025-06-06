@@ -59,7 +59,7 @@ service.interceptors.response.use(
     console.log(res, "response.data");
     // You can customize this based on your API response structure
     if (res.code && res.code !== 200) {
-      if (res.code === 401 || res.code === 20401) {
+      if (res.code === 401 || res.code === 20401 || res.code === 20408) {
         request401(res);
       } else {
         Message.error(res.message || "Error");
