@@ -542,6 +542,7 @@ const form = ref({
   is_datatime_in_information: false,
   is_location_in_information: false,
   is_lat_long_in_information: false,
+  is_gps_record: false,
 });
 
 const objectsText = ref("");
@@ -723,6 +724,7 @@ const modelList = ref([]);
 const reportOptions = ref([
   { key: "is_inspection_table", label: "巡检表", desc: "生成巡检表" },
   { key: "is_summary_report", label: "总结报告", desc: "生成总结报告" },
+  { key: "is_gps_record", label: "GPS记录", desc: "生成GPS轨迹记录" },
   { key: "is_flash_memo_record", label: "实时记录", desc: "生成实时记录" },
   { key: "is_picture_watermark", label: "图片水印", desc: "生成带水印的图片" },
 ]);
@@ -733,6 +735,7 @@ const reportSettings = ref({
   realTimeRecord: true,
   globalVideo: true,
   is_picture_watermark: false,
+  is_gps_record: false,
 });
 
 const watermarkSettings = ref({
@@ -872,12 +875,20 @@ watch(
     () => form.value.is_summary_report,
     () => form.value.is_flash_memo_record,
     () => form.value.is_picture_watermark,
+    () => form.value.is_gps_record,
   ],
-  ([inspectionTable, summaryReport, flashMemo, pictureWatermark]) => {
+  ([
+    inspectionTable,
+    summaryReport,
+    flashMemo,
+    pictureWatermark,
+    gpsRecord,
+  ]) => {
     reportSettings.value.is_inspection_table = inspectionTable;
     reportSettings.value.is_summary_report = summaryReport;
     reportSettings.value.is_flash_memo_record = flashMemo;
     reportSettings.value.is_picture_watermark = pictureWatermark;
+    reportSettings.value.is_gps_record = gpsRecord;
   }
 );
 

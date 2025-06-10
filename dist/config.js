@@ -1,6 +1,6 @@
 window.config = {
-  localApiUrl: "http://192.168.1.134:7775/",
+  localApiUrl: "https://ucenter-test.teamhelper.cn/freeinspection-api/",
   originApiUrl: "https://ucenter-test.teamhelper.cn/freeinspection-api/",
-  localSocketUrl: "ws://192.168.1.134:7775",
+  localSocketUrl: "wss://ucenter-test.teamhelper.cn/freeinspection-api/",
   originSocketUrl: "wss://ucenter-test.teamhelper.cn/freeinspection-api/",
 };

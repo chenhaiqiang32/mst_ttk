@@ -236,3 +236,11 @@ export function getAgreement() {
     },
   });
 }
+
+export function getExecuteTaskDetails(data) {
+  return request({
+    url: "/glass/get_execute_task_details",
+    method: "post",
+    data,
+  });
+}

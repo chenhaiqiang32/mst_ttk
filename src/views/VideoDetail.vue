@@ -159,6 +159,28 @@
                 </div>
                 <span>重要数据</span>
               </div>
+              <div
+                :class="['menu_item', selectShowView === 5 ? 'select' : '']"
+                @click="changeShow(5)"
+              >
+                <div class="icon">
+                  <a-image
+                    :width="24"
+                    :height="24"
+                    :src="Time"
+                    :preview="false"
+                  ></a-image>
+                </div>
+                <div class="icon_s">
+                  <a-image
+                    :width="24"
+                    :height="24"
+                    :src="TimeSe"
+                    :preview="false"
+                  ></a-image>
+                </div>
+                <span>抓拍</span>
+              </div>
             </div>
             <img
               :src="Retract"
@@ -236,6 +258,29 @@
                 </div>
               </div>
             </div>
+            <!-- 抓拍 -->
+            <div v-if="selectShowView === 5" class="time_show snapshot_show">
+              <div
+                v-for="(item, index) in detailInfo.result.snapshots"
+                :key="index"
+                class="time_item snapshot_item"
+              >
+                <div class="snapshot_image">
+                  <a-image
+                    :width="160"
+                    :height="92"
+                    :src="item.url"
+                    :preview="true"
+                  ></a-image>
+                </div>
+                <div class="time_info">
+                  <div class="time_top">{{ item.shoot_datetime }}</div>
+                  <a-tooltip :content="item.name">
+                    <div class="time_bottom">{{ item.name }}</div>
+                  </a-tooltip>
+                </div>
+              </div>
+            </div>
             <div v-if="showNoData" class="show_container">
               <div class="no_data">
                 <a-image :width="38" :height="38" :src="NoData"></a-image>
@@ -292,6 +337,7 @@ const detailInfo = ref({
   result: {
     dataGroups: [],
     importantMoments: [],
+    snapshots: [],
     report: {
       inspection_chunks: [],
     },
@@ -355,17 +401,6 @@ const changeShow = (index) => {
       showNoData.value = false;
     }
   }
-  // if (index === 2) {
-  //   if (detailInfo.value.attachments) {
-  //     if (detailInfo.value.attachments.attachment_urls.length === 0) {
-  //       showNoData.value = true;
-  //     } else {
-  //       showNoData.value = false;
-  //     }
-  //   } else {
-  //     showNoData.value = true;
-  //   }
-  // }
   if (index === 3) {
     if (detailInfo.value.result.importantMoments.length === 0) {
       showNoData.value = true;
@@ -375,6 +410,13 @@ const changeShow = (index) => {
   }
   if (index === 4) {
     if (detailInfo.value.result.dataGroups.length === 0) {
+      showNoData.value = true;
+    } else {
+      showNoData.value = false;
+    }
+  }
+  if (index === 5) {
+    if (detailInfo.value.result.snapshots.length === 0) {
       showNoData.value = true;
     } else {
       showNoData.value = false;
@@ -414,6 +456,8 @@ onMounted(async () => {
       detailInfo.value.stt_content = res.data.item_detail.stt_content;
       detailInfo.value.result.report.inspection_chunks =
         res.data.item_detail.inspection_chunks;
+      // 初始化抓拍数据
+      detailInfo.value.result.snapshots = res.data.item_detail.snapshots || [];
     } else {
       Message.error(res.message || "获取视频详情失败");
     }
@@ -834,5 +878,62 @@ onMounted(async () => {
 
 :deep(.arco-layout-sider-children) {
   flex: 1;
+}
+
+.snapshot_show {
+  padding: 16px;
+}
+
+.snapshot_item {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #e7e7e7;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.snapshot_item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.snapshot_image {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.snapshot_image img {
+  transition: transform 0.3s ease;
+}
+
+.snapshot_image:hover img {
+  transform: scale(1.05);
+}
+
+.snapshot_item .time_info {
+  margin-left: 16px;
+  justify-content: center;
+}
+
+.snapshot_item .time_top {
+  font-size: 16px;
+  color: #165dff;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.snapshot_item .time_bottom {
+  font-size: 14px;
+  color: #1d2129;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>
