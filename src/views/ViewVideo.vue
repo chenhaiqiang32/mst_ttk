@@ -39,12 +39,12 @@
         <div
           :class="[
             'project-status',
-            detailData.status === 'enabled'
+            detailData.task_status === 'enabled'
               ? 'project-status-enabled'
               : 'project-status-disabled',
           ]"
         >
-          {{ detailData.status === "enabled" ? "启用中" : "已禁用" }}
+          {{ detailData.task_status === "enabled" ? "启用中" : "已禁用" }}
         </div>
       </div>
       <!-- <div class="project-contacts">
