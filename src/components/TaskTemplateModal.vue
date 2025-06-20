@@ -75,6 +75,7 @@ const emit = defineEmits(["update:visible", "cancel"]);
 const modalColumns = [
   { title: "巡检项", dataIndex: "name", width: 180 },
   { title: "标准值", dataIndex: "standard_value", width: 180 },
+  { title: "数量", dataIndex: "amount", width: 180 },
   { title: "异常处理建议", dataIndex: "exception_suggestion", width: 220 },
 ];
 
