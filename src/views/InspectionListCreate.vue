@@ -962,31 +962,54 @@ const submitForm = async (formData, listType) => {
 
 const loading = ref(false);
 
+// 添加共用的校验函数
+const validateForm = (isDraft = false) => {
+  // 基础校验 - 两个按钮都需要
+  if (!form.value.name) {
+    Message.error("请输入模版名称");
+    return false;
+  }
+
+  // 非草稿模式需要额外校验
+  if (!isDraft) {
+    if (!form.value.use_model_id) {
+      Message.error("请选择物体识别模型");
+      return false;
+    }
+  }
+
+  return true;
+};
+
+// 添加共用的数据处理函数
+const processFormData = () => {
+  // 获取 MultiLineInput 组件的引用
+  const multiLineInputRef = document.querySelector(".object-table-multiline");
+  if (multiLineInputRef) {
+    // 获取最后一行的输入值
+    const lastInput = multiLineInputRef.querySelector(
+      ".object-table-row:last-child input"
+    );
+    if (lastInput && lastInput.value.trim()) {
+      // 如果最后一行有数据，添加到 hot_words_tags 中
+      form.value.hot_words_tags.push({
+        name: lastInput.value.trim(),
+        description: "",
+      });
+    }
+  }
+};
+
 // 修改保存相关的处理函数
 const handleSaveDraft = async () => {
   if (loading.value) return;
-  // 手动校验
-  if (!form.value.name) {
-    Message.error("请输入模版名称");
-    return;
-  }
+  // 使用共用校验
+  if (!validateForm(false)) return;
+
   loading.value = true;
   try {
-    // 获取 MultiLineInput 组件的引用
-    const multiLineInputRef = document.querySelector(".object-table-multiline");
-    if (multiLineInputRef) {
-      // 获取最后一行的输入值
-      const lastInput = multiLineInputRef.querySelector(
-        ".object-table-row:last-child input"
-      );
-      if (lastInput && lastInput.value.trim()) {
-        // 如果最后一行有数据，添加到 hot_words_tags 中
-        form.value.hot_words_tags.push({
-          name: lastInput.value.trim(),
-          description: "",
-        });
-      }
-    }
+    // 使用共用数据处理
+    processFormData();
 
     form.value.status = "draft";
     await submitForm(form.value, "inspection_template");
@@ -1000,32 +1023,14 @@ const handleSaveDraft = async () => {
 
 const handleSave = async () => {
   if (loading.value) return;
-  // 手动校验
-  if (!form.value.name) {
-    Message.error("请输入模版名称");
-    return;
-  }
-  if (!form.value.use_model_id) {
-    Message.error("请选择物体识别模型");
-    return;
-  }
+
+  // 使用共用校验
+  if (!validateForm(false)) return;
+
   loading.value = true;
   try {
-    // 获取 MultiLineInput 组件的引用
-    const multiLineInputRef = document.querySelector(".object-table-multiline");
-    if (multiLineInputRef) {
-      // 获取最后一行的输入值
-      const lastInput = multiLineInputRef.querySelector(
-        ".object-table-row:last-child input"
-      );
-      if (lastInput && lastInput.value.trim()) {
-        // 如果最后一行有数据，添加到 hot_words_tags 中
-        form.value.hot_words_tags.push({
-          name: lastInput.value.trim(),
-          description: "",
-        });
-      }
-    }
+    // 使用共用数据处理
+    processFormData();
 
     form.value.status = "enabled";
     await submitForm(form.value, "inspection_template");

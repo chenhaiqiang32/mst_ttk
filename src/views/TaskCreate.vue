@@ -279,8 +279,8 @@
             >
               <a-option
                 v-for="executor in executorList"
-                :key="executor.openId"
-                :value="executor.openId"
+                :key="executor.id"
+                :value="executor.id"
               >
                 {{ executor.name }}
               </a-option>
@@ -463,7 +463,7 @@ onMounted(async () => {
 
     const executorRes = await getExecutorList();
     if (executorRes && executorRes.data) {
-      executorList.value = executorRes.data;
+      executorList.value = executorRes.data.items;
     }
 
     // 处理编辑模式

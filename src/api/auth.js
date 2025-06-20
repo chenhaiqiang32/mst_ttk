@@ -118,8 +118,8 @@ export function getVideoDetails(data) {
 export function getExecutorList(data) {
   //执行人的列表
   return request({
-    url: "/user/list",
-    method: "get",
+    url: "/list/get_task_executors",
+    method: "post",
     data,
   });
 }

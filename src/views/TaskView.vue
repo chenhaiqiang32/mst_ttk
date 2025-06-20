@@ -74,7 +74,14 @@
         :filterProjectName="projectId"
       >
         <template #extra>
-          <a-button type="primary" @click="onCreateTask">新增任务计划</a-button>
+          <a-button
+            type="primary"
+            @click="onCreateTask"
+            :disabled="projectDetail.status === 'disabled'"
+            :class="{ 'disabled-button': projectDetail.status === 'disabled' }"
+          >
+            新增任务计划
+          </a-button>
         </template>
         <template #filters>
           <a-select
@@ -97,7 +104,15 @@
                 record.status === "enabled" ? "暂停" : "启用"
               }}</a-doption>
               <a-doption @click="onDetail(record)">任务详情</a-doption>
-              <a-doption @click="onEdit(record)">编辑</a-doption>
+              <a-doption
+                @click="onEdit(record)"
+                :disabled="projectDetail.status === 'disabled'"
+                :class="{
+                  'disabled-option': projectDetail.status === 'disabled',
+                }"
+              >
+                编辑
+              </a-doption>
             </template>
           </a-dropdown>
         </template>
@@ -307,6 +322,10 @@ const onSearch = (value) => {
 };
 
 const onEdit = (record) => {
+  if (projectDetail.value.status === "disabled") {
+    Message.warning("项目已禁用，无法编辑任务");
+    return;
+  }
   router.push({
     path: "/task-create",
     query: {
@@ -320,6 +339,10 @@ const onDelete = (record) => {
 };
 
 const onCreateTask = () => {
+  if (projectDetail.value.status === "disabled") {
+    Message.warning("项目已禁用，无法新增任务计划");
+    return;
+  }
   router.push({
     path: "/task-create",
   });
@@ -472,5 +495,16 @@ const onDetail = (record) => {
   font-size: 12px;
   color: #165dff;
   cursor: pointer;
+}
+
+.disabled-button {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.disabled-option {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: #c9cdd4 !important;
 }
 </style>
