@@ -147,6 +147,10 @@
                     标准值
                     <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
                   </div>
+                  <div style="flex: 1; padding: 12px">
+                    数量
+                    <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
+                  </div>
                   <div style="flex: 3; padding: 12px">
                     异常处理建议
                     <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
@@ -169,6 +173,9 @@
                     <div style="flex: 2; padding: 12px">{{ item.name }}</div>
                     <div style="flex: 2; padding: 12px">
                       {{ item.standard_value }}
+                    </div>
+                    <div style="flex: 1; padding: 12px">
+                      {{ item.amount }}
                     </div>
                     <div style="flex: 3; padding: 12px">
                       {{ item.exception_suggestion }}
@@ -488,6 +495,14 @@
             placeholder="请输入标准值"
           />
         </a-form-item>
+        <a-form-item label="数量" required>
+          <a-input-number
+            v-model="inspectionForm.amount"
+            placeholder="请输入数量"
+            :min="1"
+            style="width: 100%"
+          />
+        </a-form-item>
         <a-form-item label="异常处理建议">
           <a-input
             v-model="inspectionForm.exception_suggestion"
@@ -666,6 +681,7 @@ const showInspectionModal = ref(false);
 const inspectionForm = ref({
   name: "",
   standard_value: "",
+  amount: 1,
   exception_suggestion: "",
 });
 const editIndex = ref(-1);
@@ -677,6 +693,10 @@ const handleInspectionOk = () => {
   }
   if (!inspectionForm.value.standard_value) {
     Message.error("请输入标准值");
+    return;
+  }
+  if (!inspectionForm.value.amount || inspectionForm.value.amount < 1) {
+    Message.error("请输入数量");
     return;
   }
   if (editIndex.value > -1) {
@@ -691,6 +711,7 @@ const handleInspectionOk = () => {
   inspectionForm.value = {
     name: "",
     standard_value: "",
+    amount: 1,
     exception_suggestion: "",
   };
   showInspectionModal.value = false;
@@ -702,13 +723,19 @@ const handleInspectionCancel = () => {
   inspectionForm.value = {
     name: "",
     standard_value: "",
+    amount: 1,
     exception_suggestion: "",
   };
   editIndex.value = -1;
 };
 
 const onEditInspection = (idx) => {
-  inspectionForm.value = { ...inspectionItems.value[idx] };
+  const item = { ...inspectionItems.value[idx] };
+  // 确保amount字段存在，如果没有则设置默认值
+  if (!item.amount || item.amount < 1) {
+    item.amount = 1;
+  }
+  inspectionForm.value = item;
   showInspectionModal.value = true;
   editIndex.value = idx;
 };
@@ -1083,7 +1110,12 @@ const fetchItemDetail = async (id) => {
       };
       // 同步其他相关数据
       if (detail.inspection_items) {
-        inspectionItems.value = [...detail.inspection_items];
+        // 确保每个巡检项都有amount字段
+        const itemsWithAmount = detail.inspection_items.map((item) => ({
+          ...item,
+          amount: item.amount || 1,
+        }));
+        inspectionItems.value = itemsWithAmount;
       }
       if (detail.hot_words_tags) {
         form.value.hot_words_tags = [...detail.hot_words_tags];
