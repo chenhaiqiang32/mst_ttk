@@ -385,9 +385,9 @@ watch(showARModal, async (newVal) => {
   if (newVal) {
     try {
       const res = await getARLoginQRCode();
-      const qrData = JSON.parse(res.data);
+      // const qrData = JSON.parse(res.data);
       // 使用 QRCode.toDataURL 生成二维码
-      arQRCodeUrl.value = await QRCode.toDataURL(qrData.eventValue, {
+      arQRCodeUrl.value = await QRCode.toDataURL(res.data, {
         width: 150,
         margin: 1,
       });
