@@ -3,6 +3,7 @@ import { Message } from "@arco-design/web-vue";
 import { useLoadingStore } from "../stores/loading";
 import { refreshToken } from "@/api/auth";
 import router from "@/router";
+import { isWujie } from "@/utils/wujie/index";
 
 // Create axios instance
 const service = axios.create({
@@ -60,7 +61,9 @@ service.interceptors.response.use(
     // You can customize this based on your API response structure
     if (res.code && res.code !== 200) {
       if (res.code === 401 || res.code === 20401 || res.code === 20408) {
-        request401(res);
+        if (!isWujie()) {
+          request401(res);
+        }
       } else {
         Message.error(res.message || "Error");
         return Promise.reject(new Error(res.message || "Error"));
@@ -72,7 +75,13 @@ service.interceptors.response.use(
     closeLoading();
 
     if (error.response && error.response.status === 401) {
-      request401(error);
+      if (isWujie()) {
+        window?.$wujie?.bus?.$emit('REPEAT_LOGIN', {
+          name: 'login',
+        })
+      } else {
+        request401(error);
+      }
     }
 
     console.error("Response error:", error);

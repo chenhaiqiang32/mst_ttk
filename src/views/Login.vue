@@ -120,12 +120,6 @@ const handleLogin = async () => {
 </script>
 
 <style scoped>
-body,
-html {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
 .login-out {
   display: flex;
   flex-direction: column;

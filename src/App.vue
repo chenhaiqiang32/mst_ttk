@@ -26,12 +26,14 @@ import QRCode from "qrcode";
 import ZiyuanIcon from "./assets/icons/ziyuanguanli.svg?component";
 import XiangmuIcon from "./assets/icons/xiangmuguanli.svg?component";
 import RenwuIcon from "./assets/icons/renwuguanli.svg?component";
+import { useWujieTools } from "@/utils/wujie/hooks.js";
 
 const router = useRouter();
 const route = useRoute();
 const collapsed = ref(false);
 const openKeys = ref([]);
 const { isLoading } = useLoadingStore();
+const { isWujie } = useWujieTools()
 
 const userInfo = ref({
   name: "",
@@ -400,11 +402,14 @@ watch(showARModal, async (newVal) => {
 
 <template>
   <router-view v-if="isLoginPage || isAgreementPage" />
-  <a-layout class="layout-wrapper" v-else>
-    <div v-if="isLoading" class="global-loading">
+  <a-layout :class="{
+    'layout-wrapper': true,
+    'fp-layout-wrapper-wujie': isWujie,
+  }" v-else>
+    <div v-if="isLoading" class="global-loading" v-show="!isWujie">
       <div class="loading-spinner"></div>
     </div>
-    <div class="fixed-header">
+    <div class="fixed-header" v-if="!isWujie">
       <div class="header-bar">
         <div class="header-left">
           <div
@@ -551,7 +556,10 @@ watch(showARModal, async (newVal) => {
         </div>
       </div>
     </div>
-    <div class="main-layout">
+    <div :class="{
+      'main-layout': true,
+      'fp-micro-app-layout': isWujie
+    }">
       <aside class="custom-sider">
         <a-menu
           :selected-keys="[selectedKey]"
@@ -629,16 +637,6 @@ watch(showARModal, async (newVal) => {
 </template>
 
 <style scoped>
-html,
-body,
-#app,
-.layout-wrapper {
-  height: 100%;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 .layout-wrapper {
   height: 100vh;
   width: 100vw;
@@ -663,6 +661,14 @@ body,
   height: 100vh;
   margin-top: 74px;
   min-height: 0;
+}
+.layout-wrapper.fp-layout-wrapper-wujie {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: unset !important;
+}
+.layout-wrapper.fp-layout-wrapper-wujie .main-layout.fp-micro-app-layout {
+  margin-top: 0;
 }
 .custom-sider {
   width: 220px;

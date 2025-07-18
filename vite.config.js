@@ -24,6 +24,7 @@ export default defineConfig({
     },
   },
   server: {
+    port: 7008,
     proxy: {
       "/api": {
         target: "http://192.168.1.53:7775",

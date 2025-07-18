@@ -1,5 +1,5 @@
 {
-  "name": "ttk",
+  "name": "freeinspection",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,6 +11,7 @@
   "dependencies": {
     "@arco-design/web-vue": "^2.57.0",
     "axios": "^1.9.0",
+    "copy-to-clipboard": "^3.3.3",
     "cos-js-sdk-v5": "^1.10.1",
     "pdfjs-dist": "^3.11.174",
     "qrcode": "^1.5.4",
