@@ -33,7 +33,7 @@ const route = useRoute();
 const collapsed = ref(false);
 const openKeys = ref([]);
 const { isLoading } = useLoadingStore();
-const { isWujie } = useWujieTools()
+const { isWujie } = useWujieTools();
 
 const userInfo = ref({
   name: "",
@@ -402,10 +402,13 @@ watch(showARModal, async (newVal) => {
 
 <template>
   <router-view v-if="isLoginPage || isAgreementPage" />
-  <a-layout :class="{
-    'layout-wrapper': true,
-    'fp-layout-wrapper-wujie': isWujie,
-  }" v-else>
+  <a-layout
+    :class="{
+      'layout-wrapper': true,
+      'fp-layout-wrapper-wujie': isWujie,
+    }"
+    v-else
+  >
     <div v-if="isLoading" class="global-loading" v-show="!isWujie">
       <div class="loading-spinner"></div>
     </div>
@@ -486,7 +489,7 @@ watch(showARModal, async (newVal) => {
             </div>
           </div>
           <!-- 语言切换 -->
-          <!-- <a-dropdown trigger="click">
+          <a-dropdown trigger="click">
             <a-button class="header-action-btn" type="text">
               <icon-translate style="color: #8d97a2" />
             </a-button>
@@ -496,7 +499,7 @@ watch(showARModal, async (newVal) => {
                 <a-menu-item @click="setLang('en')">English</a-menu-item>
               </a-menu>
             </template>
-          </a-dropdown> -->
+          </a-dropdown>
 
           <!-- 用户头像 -->
           <div
@@ -556,10 +559,12 @@ watch(showARModal, async (newVal) => {
         </div>
       </div>
     </div>
-    <div :class="{
-      'main-layout': true,
-      'fp-micro-app-layout': isWujie
-    }">
+    <div
+      :class="{
+        'main-layout': true,
+        'fp-micro-app-layout': isWujie,
+      }"
+    >
       <aside class="custom-sider">
         <a-menu
           :selected-keys="[selectedKey]"
