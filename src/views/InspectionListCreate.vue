@@ -1182,8 +1182,13 @@ onMounted(async () => {
   padding-right: 16px;
   margin-right: -16px;
   min-height: 0;
+
+  /* Firefox 滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: #e5e6eb #f7f8fa;
 }
 
+/* Webkit 浏览器滚动条样式 (Chrome, Safari, Edge) */
 .scroll-container::-webkit-scrollbar {
   width: 4px;
   height: 4px;
@@ -1207,6 +1212,7 @@ onMounted(async () => {
 /* Add scrollbar styles */
 :deep(.arco-scrollbar) {
   overflow-y: auto;
+  /* Firefox 滚动条样式 */
   scrollbar-width: thin;
   scrollbar-color: #e5e6eb #f7f8fa;
 }

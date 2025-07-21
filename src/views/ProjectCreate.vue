@@ -24,110 +24,116 @@
         class="project-form"
         :rules="rules"
       >
-        <a-form-item label="项目名称" required>
-          <a-input
-            v-model="form.name"
-            placeholder="请输入项目名称，少于20个字符"
-            maxlength="20"
-            style="width: 614px"
-          />
-          <span class="char-counter">{{ form.name.length }}/20</span>
-        </a-form-item>
-        <a-form-item label="甲方联系人">
-          <div style="display: flex; gap: 16px; width: 614px">
-            <div style="flex: 1; display: flex; align-items: center">
-              <span style="width: 48px">姓名</span>
-              <a-input
-                v-model="form.client_name"
-                placeholder="请输入姓名"
-                style="flex: 1"
-              />
-            </div>
-            <div style="flex: 1; display: flex; align-items: center">
-              <span style="width: 48px">手机号</span>
-              <a-input
-                v-model="form.client_contact"
-                placeholder="请输入手机号"
-                style="flex: 1"
-              />
-            </div>
-          </div>
-        </a-form-item>
-        <a-form-item label="项目经理" required>
-          <a-select
-            v-model="form.project_manager"
-            placeholder="请选择项目经理"
-            style="width: 614px"
-          >
-            <a-option
-              v-for="item in projectManagers"
-              :key="item.id"
-              :value="item.id"
-            >
-              {{ item.name }}
-            </a-option>
-          </a-select>
-        </a-form-item>
-        <a-form-item label="项目地点" required>
-          <a-input
-            v-model="form.location"
-            placeholder="请输入项目地址"
-            style="width: 614px"
-          />
-        </a-form-item>
-        <a-form-item label="项目描述">
-          <div
-            style="border: 1px solid #e5e6eb; border-radius: 6px; width: 614px"
-          >
-            <div
-              style="display: flex; align-items: center; margin-bottom: 12px"
-            >
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  width: 73px;
-                  height: 24px;
-                  border-radius: 4px;
-                  color: #2468f2;
-                  font-size: 16px;
-                  font-weight: 500;
-                  justify-content: center;
-                  margin-right: 12px;
-                  cursor: pointer;
-                  padding: 10px 8px;
-                "
-              >
-                <img
-                  src="@/assets/aifenxi.png"
-                  alt="AI分析"
-                  class="aifenxi-icon"
-                  style="width: 72px; height: auto; margin-right: 4px"
-                  @click="onAIAnalyze"
+        <ScrollContainer height="calc(100vh - 240px)" padding="0 16px 24px 0">
+          <a-form-item label="项目名称" required>
+            <a-input
+              v-model="form.name"
+              placeholder="请输入项目名称，少于20个字符"
+              maxlength="20"
+              style="width: 614px"
+            />
+            <span class="char-counter">{{ form.name.length }}/20</span>
+          </a-form-item>
+          <a-form-item label="甲方联系人">
+            <div style="display: flex; gap: 16px; width: 614px">
+              <div style="flex: 1; display: flex; align-items: center">
+                <span style="width: 48px">姓名</span>
+                <a-input
+                  v-model="form.client_name"
+                  placeholder="请输入姓名"
+                  style="flex: 1"
                 />
               </div>
-              <span style="color: #bdbdbd; font-size: 14px"
-                >请简单描述项目内容，不超过300个字符</span
-              >
+              <div style="flex: 1; display: flex; align-items: center">
+                <span style="width: 48px">手机号</span>
+                <a-input
+                  v-model="form.client_contact"
+                  placeholder="请输入手机号"
+                  style="flex: 1"
+                />
+              </div>
             </div>
-            <a-textarea
-              v-model="form.description"
-              placeholder="请输入项目描述，不超过300个字符"
-              maxlength="300"
-              :auto-size="{ minRows: 3, maxRows: 6 }"
-              style="width: 100%; background: #fff"
+          </a-form-item>
+          <a-form-item label="项目经理" required>
+            <a-select
+              v-model="form.project_manager"
+              placeholder="请选择项目经理"
+              style="width: 614px"
+            >
+              <a-option
+                v-for="item in projectManagers"
+                :key="item.id"
+                :value="item.id"
+              >
+                {{ item.name }}
+              </a-option>
+            </a-select>
+          </a-form-item>
+          <a-form-item label="项目地点" required>
+            <a-input
+              v-model="form.location"
+              placeholder="请输入项目地址"
+              style="width: 614px"
             />
-          </div>
-        </a-form-item>
-        <a-form-item label="是否启用" required>
-          <a-switch
-            v-model="form.status"
-            :checked-value="'enabled'"
-            :unchecked-value="'disabled'"
-            checked-children="启用"
-            un-checked-children="禁用"
-          />
-        </a-form-item>
+          </a-form-item>
+          <a-form-item label="项目描述">
+            <div
+              style="
+                border: 1px solid #e5e6eb;
+                border-radius: 6px;
+                width: 614px;
+              "
+            >
+              <div
+                style="display: flex; align-items: center; margin-bottom: 12px"
+              >
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    width: 73px;
+                    height: 24px;
+                    border-radius: 4px;
+                    color: #2468f2;
+                    font-size: 16px;
+                    font-weight: 500;
+                    justify-content: center;
+                    margin-right: 12px;
+                    cursor: pointer;
+                    padding: 10px 8px;
+                  "
+                >
+                  <img
+                    src="@/assets/aifenxi.png"
+                    alt="AI分析"
+                    class="aifenxi-icon"
+                    style="width: 72px; height: auto; margin-right: 4px"
+                    @click="onAIAnalyze"
+                  />
+                </div>
+                <span style="color: #bdbdbd; font-size: 14px"
+                  >请简单描述项目内容，不超过300个字符</span
+                >
+              </div>
+              <a-textarea
+                v-model="form.description"
+                placeholder="请输入项目描述，不超过300个字符"
+                maxlength="300"
+                :auto-size="{ minRows: 3, maxRows: 6 }"
+                style="width: 100%; background: #fff"
+              />
+            </div>
+          </a-form-item>
+          <a-form-item label="是否启用" required>
+            <a-switch
+              v-model="form.status"
+              :checked-value="'enabled'"
+              :unchecked-value="'disabled'"
+              checked-children="启用"
+              un-checked-children="禁用"
+            />
+          </a-form-item>
+        </ScrollContainer>
       </a-form>
     </a-card>
   </div>
@@ -144,6 +150,7 @@ import {
   getProjectManagers,
 } from "@/api/auth";
 import request from "@/utils/request";
+import ScrollContainer from "@/components/ScrollContainer.vue";
 
 const router = useRouter();
 const route = useRoute();

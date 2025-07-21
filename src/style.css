@@ -13,6 +13,122 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ===== 全局滚动条样式 - 兼容不同浏览器内核 ===== */
+
+/* Firefox 浏览器滚动条样式 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e5e6eb #f7f8fa;
+}
+
+/* Webkit 内核浏览器滚动条样式 (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c9cdd4;
+}
+
+/* 针对特定容器的滚动条样式 */
+.scroll-container,
+.scroll-content,
+.common-list-table-scroll {
+  /* Firefox 滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: #e5e6eb #f7f8fa;
+}
+
+.scroll-container::-webkit-scrollbar,
+.scroll-content::-webkit-scrollbar,
+.common-list-table-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-track,
+.scroll-content::-webkit-scrollbar-track,
+.common-list-table-scroll::-webkit-scrollbar-track {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb,
+.scroll-content::-webkit-scrollbar-thumb,
+.common-list-table-scroll::-webkit-scrollbar-thumb {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover,
+.scroll-content::-webkit-scrollbar-thumb:hover,
+.common-list-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c9cdd4;
+}
+
+/* Arco Design 组件滚动条样式 */
+:deep(.arco-scrollbar) {
+  /* Firefox 滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: #e5e6eb #f7f8fa;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar) {
+  width: 4px;
+  height: 4px;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar-track) {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar-thumb) {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+:deep(.arco-scrollbar::-webkit-scrollbar-thumb:hover) {
+  background: #c9cdd4;
+}
+
+/* 表格滚动条样式 */
+:deep(.arco-table-body-wrapper) {
+  /* Firefox 滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: #e5e6eb #f7f8fa;
+}
+
+:deep(.arco-table-body-wrapper::-webkit-scrollbar) {
+  width: 4px;
+  height: 4px;
+}
+
+:deep(.arco-table-body-wrapper::-webkit-scrollbar-track) {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+:deep(.arco-table-body-wrapper::-webkit-scrollbar-thumb) {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+:deep(.arco-table-body-wrapper::-webkit-scrollbar-thumb:hover) {
+  background: #c9cdd4;
+}
+
 a {
   font-weight: 500;
   color: #646cff;

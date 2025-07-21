@@ -29,267 +29,273 @@
           }}</span>
         </div>
       </a-layout-header>
-      <a-layout>
-        <a-layout-sider
-          :resize-directions="['right']"
-          class="layout_left"
-          :style="{
-            minWidth: hiddenRight ? '90%' : '50%',
-            width: '50%',
-            display: 'flex',
-          }"
-        >
-          <div class="left_title">
-            {{ detailInfo.task.task_name }}
-          </div>
-          <div style="height: 412px">
-            <MyVideo
-              v-if="isLoaded"
-              :videoWidth="vw"
-              :url="detailInfo.task.video_url"
-              :seek-time="selectTime"
-              :sttContent="detailInfo.stt_content"
-            ></MyVideo>
-          </div>
-          <div class="menu_btn">
-            <img :src="menuIcon" />
-            <span>章节</span>
-          </div>
-          <div class="video_list">
-            <div
-              v-for="(item, index) in detailInfo.result.report
-                .inspection_chunks"
-              :key="index"
-              :class="['video_item', selectChunk === index ? 'select' : '']"
-              @click="changeSeTime(item, index)"
-            >
-              <div class="video_box">
-                <a-image
-                  :width="150"
-                  :height="102"
-                  :src="item.snapshot_img"
-                  :preview="false"
-                ></a-image>
+      <ScrollContainer
+        height="calc(100vh - 148px)"
+        class="main-layout-container"
+      >
+        <a-layout>
+          <a-layout-sider
+            :resize-directions="['right']"
+            class="layout_left"
+            :style="{
+              minWidth: hiddenRight ? '90%' : '50%',
+              width: '50%',
+              display: 'flex',
+            }"
+          >
+            <div class="left_title">
+              {{ detailInfo.task.task_name }}
+            </div>
+            <div style="height: 412px">
+              <MyVideo
+                v-if="isLoaded"
+                :videoWidth="vw"
+                :url="detailInfo.task.video_url"
+                :seek-time="selectTime"
+                :sttContent="detailInfo.stt_content"
+              ></MyVideo>
+            </div>
+            <div class="menu_btn">
+              <img :src="menuIcon" />
+              <span>章节</span>
+            </div>
+            <div class="video_list">
+              <div
+                v-for="(item, index) in detailInfo.result.report
+                  .inspection_chunks"
+                :key="index"
+                :class="['video_item', selectChunk === index ? 'select' : '']"
+                @click="changeSeTime(item, index)"
+              >
+                <div class="video_box">
+                  <a-image
+                    :width="150"
+                    :height="102"
+                    :src="item.snapshot_img"
+                    :preview="false"
+                  ></a-image>
+                </div>
+                <div class="video_time">
+                  <div class="time_text">{{ item.snapshot_time }}</div>
+                  <div
+                    v-if="
+                      index + 1 !==
+                      detailInfo.result.report.inspection_chunks.length
+                    "
+                    class="time_line"
+                  ></div>
+                </div>
+                <a-tooltip :content="item.transcribed_text">
+                  <div class="video_title">{{ item.transcribed_text }}</div>
+                </a-tooltip>
               </div>
-              <div class="video_time">
-                <div class="time_text">{{ item.snapshot_time }}</div>
+            </div>
+          </a-layout-sider>
+          <a-layout-content
+            :class="['layout_right', hiddenRight ? 'hidden' : '']"
+          >
+            <div class="right_header">
+              <div class="menu_list">
                 <div
-                  v-if="
-                    index + 1 !==
-                    detailInfo.result.report.inspection_chunks.length
-                  "
-                  class="time_line"
-                ></div>
-              </div>
-              <a-tooltip :content="item.transcribed_text">
-                <div class="video_title">{{ item.transcribed_text }}</div>
-              </a-tooltip>
-            </div>
-          </div>
-        </a-layout-sider>
-        <a-layout-content
-          :class="['layout_right', hiddenRight ? 'hidden' : '']"
-        >
-          <div class="right_header">
-            <div class="menu_list">
-              <div
-                :class="['menu_item', selectShowView === 1 ? 'select' : '']"
-                @click="changeShow(1)"
-              >
-                <div class="icon">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="Write"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <div class="icon_s">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="WriteSe"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <span>转写</span>
-              </div>
-
-              <div
-                :class="['menu_item', selectShowView === 3 ? 'select' : '']"
-                @click="changeShow(3)"
-              >
-                <div class="icon">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="Time"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <div class="icon_s">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="TimeSe"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <span>重要时刻</span>
-              </div>
-              <div
-                :class="['menu_item', selectShowView === 4 ? 'select' : '']"
-                @click="changeShow(4)"
-              >
-                <div class="icon">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="Data"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <div class="icon_s">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="DataSe"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <span>重要数据</span>
-              </div>
-              <div
-                :class="['menu_item', selectShowView === 5 ? 'select' : '']"
-                @click="changeShow(5)"
-              >
-                <div class="icon">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="Time"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <div class="icon_s">
-                  <a-image
-                    :width="24"
-                    :height="24"
-                    :src="TimeSe"
-                    :preview="false"
-                  ></a-image>
-                </div>
-                <span>抓拍</span>
-              </div>
-            </div>
-            <img
-              :src="Retract"
-              style="cursor: pointer; flex-shrink: 0"
-              @click="changeHidden"
-            />
-          </div>
-          <div class="right_show">
-            <!-- 转写 -->
-            <div v-if="selectShowView === 1" class="wirte_show">
-              <div
-                v-for="(item, index) in detailInfo.vttDataList"
-                :key="index"
-                :class="['write_item']"
-              >
-                <!-- <div class="write_avatar">
-                  <a-image :width="44" :height="44"></a-image>
-                </div> -->
-                <div class="write_info">
-                  <div class="top">
-                    <!-- <div class="name">用户名称</div> -->
-                    <div class="time">{{ item.startTime }}</div>
-                  </div>
-                  <div class="desc">
-                    {{ item.content }}
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- 抓拍 -->
-            <div
-              v-if="selectShowView === 2 && detailInfo.attachments"
-              class="photo_show"
-            >
-              <div
-                v-for="(item, index) in detailInfo.attachments.attachment_urls"
-                :key="index"
-                class="photo_item"
-              >
-                <a-image :width="300" :height="164" :src="item"></a-image>
-              </div>
-            </div>
-            <!-- 重要时刻 -->
-            <div v-if="selectShowView === 3" class="time_show">
-              <div
-                v-for="(item, index) in detailInfo.result.importantMoments"
-                :key="index"
-                class="time_item"
-              >
-                <a-image
-                  :width="160"
-                  :height="92"
-                  :src="item.img_url"
-                ></a-image>
-                <div class="time_info">
-                  <div class="time_top">{{ item.shotTime }}</div>
-                  <div class="time_bottom">{{ item.description }}</div>
-                </div>
-              </div>
-            </div>
-            <!-- 重要数据 -->
-            <div v-if="selectShowView === 4" class="data_show">
-              <div
-                v-for="(item, index) in detailInfo.result.dataGroups"
-                :key="index"
-                class="data_item"
-              >
-                <div class="data_title">{{ item.entity }}</div>
-                <div
-                  v-for="(value, num) in item.data"
-                  :key="'num' + num"
-                  class="data_info"
+                  :class="['menu_item', selectShowView === 1 ? 'select' : '']"
+                  @click="changeShow(1)"
                 >
-                  {{ value.prop }}：{{ value.value }}
+                  <div class="icon">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="Write"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <div class="icon_s">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="WriteSe"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <span>转写</span>
+                </div>
+
+                <div
+                  :class="['menu_item', selectShowView === 3 ? 'select' : '']"
+                  @click="changeShow(3)"
+                >
+                  <div class="icon">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="Time"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <div class="icon_s">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="TimeSe"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <span>重要时刻</span>
+                </div>
+                <div
+                  :class="['menu_item', selectShowView === 4 ? 'select' : '']"
+                  @click="changeShow(4)"
+                >
+                  <div class="icon">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="Data"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <div class="icon_s">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="DataSe"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <span>重要数据</span>
+                </div>
+                <div
+                  :class="['menu_item', selectShowView === 5 ? 'select' : '']"
+                  @click="changeShow(5)"
+                >
+                  <div class="icon">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="Time"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <div class="icon_s">
+                    <a-image
+                      :width="24"
+                      :height="24"
+                      :src="TimeSe"
+                      :preview="false"
+                    ></a-image>
+                  </div>
+                  <span>抓拍</span>
                 </div>
               </div>
+              <img
+                :src="Retract"
+                style="cursor: pointer; flex-shrink: 0"
+                @click="changeHidden"
+              />
             </div>
-            <!-- 抓拍 -->
-            <div v-if="selectShowView === 5" class="time_show snapshot_show">
+            <div class="right_show">
+              <!-- 转写 -->
+              <div v-if="selectShowView === 1" class="wirte_show">
+                <div
+                  v-for="(item, index) in detailInfo.vttDataList"
+                  :key="index"
+                  :class="['write_item']"
+                >
+                  <!-- <div class="write_avatar">
+                    <a-image :width="44" :height="44"></a-image>
+                  </div> -->
+                  <div class="write_info">
+                    <div class="top">
+                      <!-- <div class="name">用户名称</div> -->
+                      <div class="time">{{ item.startTime }}</div>
+                    </div>
+                    <div class="desc">
+                      {{ item.content }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- 抓拍 -->
               <div
-                v-for="(item, index) in detailInfo.result.snapshots"
-                :key="index"
-                class="time_item snapshot_item"
+                v-if="selectShowView === 2 && detailInfo.attachments"
+                class="photo_show"
               >
-                <div class="snapshot_image">
+                <div
+                  v-for="(item, index) in detailInfo.attachments
+                    .attachment_urls"
+                  :key="index"
+                  class="photo_item"
+                >
+                  <a-image :width="300" :height="164" :src="item"></a-image>
+                </div>
+              </div>
+              <!-- 重要时刻 -->
+              <div v-if="selectShowView === 3" class="time_show">
+                <div
+                  v-for="(item, index) in detailInfo.result.importantMoments"
+                  :key="index"
+                  class="time_item"
+                >
                   <a-image
                     :width="160"
                     :height="92"
-                    :src="item.url"
-                    :preview="true"
+                    :src="item.img_url"
                   ></a-image>
+                  <div class="time_info">
+                    <div class="time_top">{{ item.shotTime }}</div>
+                    <div class="time_bottom">{{ item.description }}</div>
+                  </div>
                 </div>
-                <div class="time_info">
-                  <div class="time_top">{{ item.shoot_datetime }}</div>
-                  <a-tooltip :content="item.name">
-                    <div class="time_bottom">{{ item.name }}</div>
-                  </a-tooltip>
+              </div>
+              <!-- 重要数据 -->
+              <div v-if="selectShowView === 4" class="data_show">
+                <div
+                  v-for="(item, index) in detailInfo.result.dataGroups"
+                  :key="index"
+                  class="data_item"
+                >
+                  <div class="data_title">{{ item.entity }}</div>
+                  <div
+                    v-for="(value, num) in item.data"
+                    :key="'num' + num"
+                    class="data_info"
+                  >
+                    {{ value.prop }}：{{ value.value }}
+                  </div>
+                </div>
+              </div>
+              <!-- 抓拍 -->
+              <div v-if="selectShowView === 5" class="time_show snapshot_show">
+                <div
+                  v-for="(item, index) in detailInfo.result.snapshots"
+                  :key="index"
+                  class="time_item snapshot_item"
+                >
+                  <div class="snapshot_image">
+                    <a-image
+                      :width="160"
+                      :height="92"
+                      :src="item.url"
+                      :preview="true"
+                    ></a-image>
+                  </div>
+                  <div class="time_info">
+                    <div class="time_top">{{ item.shoot_datetime }}</div>
+                    <a-tooltip :content="item.name">
+                      <div class="time_bottom">{{ item.name }}</div>
+                    </a-tooltip>
+                  </div>
+                </div>
+              </div>
+              <div v-if="showNoData" class="show_container">
+                <div class="no_data">
+                  <a-image :width="38" :height="38" :src="NoData"></a-image>
+                  <span>暂无数据</span>
                 </div>
               </div>
             </div>
-            <div v-if="showNoData" class="show_container">
-              <div class="no_data">
-                <a-image :width="38" :height="38" :src="NoData"></a-image>
-                <span>暂无数据</span>
-              </div>
-            </div>
-          </div>
-        </a-layout-content>
-      </a-layout>
+          </a-layout-content>
+        </a-layout>
+      </ScrollContainer>
     </a-layout>
   </div>
 </template>
@@ -301,6 +307,7 @@ import { Message } from "@arco-design/web-vue";
 import MyVideo from "../components/MyVideo.vue";
 import { getVideoDetails } from "../api/auth";
 import { IconLeft } from "@arco-design/web-vue/es/icon";
+import ScrollContainer from "../components/ScrollContainer.vue";
 
 // Import assets
 import NoData from "../assets/video/no_data.png";
@@ -477,8 +484,12 @@ onMounted(async () => {
   align-items: center;
   border-bottom: 1px solid #f5f5f5;
   box-sizing: border-box;
-  margin-bottom: 32px;
   font-weight: bold;
+  flex-shrink: 0;
+}
+
+.main-layout-container {
+  height: calc(100vh - 44px);
 }
 
 .header_css span {
@@ -872,7 +883,8 @@ onMounted(async () => {
 }
 
 :deep(.arco-layout-has-sider) {
-  width: 100vw;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 

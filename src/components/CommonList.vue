@@ -424,6 +424,30 @@ defineExpose({
   min-height: 0;
   height: 100%;
   position: relative;
+
+  /* Firefox 滚动条样式 */
+  scrollbar-width: thin;
+  scrollbar-color: #e5e6eb #f7f8fa;
+}
+
+/* Webkit 浏览器滚动条样式 */
+.common-list-table-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.common-list-table-scroll::-webkit-scrollbar-track {
+  background: #f7f8fa;
+  border-radius: 2px;
+}
+
+.common-list-table-scroll::-webkit-scrollbar-thumb {
+  background: #e5e6eb;
+  border-radius: 2px;
+}
+
+.common-list-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c9cdd4;
 }
 
 :deep(.arco-card) {
