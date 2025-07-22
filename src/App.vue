@@ -124,11 +124,6 @@ const onCollapse = (val, type) => {
   collapsed.value = val;
   // 缓存 collapsed 状态
   localStorage.setItem("sider-collapsed", String(val));
-  const content = type === "responsive" ? "触发响应式收缩" : "点击触发收缩";
-  Message.info({
-    content,
-    duration: 2000,
-  });
 };
 // 加载缓存的 collapsed 状态
 onMounted(() => {
