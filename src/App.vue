@@ -400,6 +400,14 @@ const setLang = (lang) => {
   Message.success(lang === "zh" ? "已切换到中文" : "Switched to English");
 };
 
+// todo 主应用接受切换语言时
+onMounted(async () => {
+  if (isWujie.value) {
+    window?.$wujie?.bus?.$on('CHANGE_LOCAL', (mainAppLocale) => {
+      locale.value = mainAppLocale;
+    });
+  }
+});
 const toggleFullScreen = () => {
   // Implementation of toggleFullScreen function
 };
@@ -735,6 +743,7 @@ watch(showARModal, async (newVal) => {
   background: #e5e6eb;
   bottom: 49px;
   position: absolute;
+  left: 0;
 }
 .custom-sider.collapsed {
   width: 48px;
