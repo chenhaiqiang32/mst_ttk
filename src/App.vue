@@ -122,6 +122,8 @@ function closeQuickEntry(e) {
 }
 const onCollapse = (val, type) => {
   collapsed.value = val;
+  // 缓存collapsed状态
+  localStorage.setItem("sider-collapsed", String(val));
   const content = type === "responsive" ? "触发响应式收缩" : "点击触发收缩";
   Message.info({
     content,
@@ -129,6 +131,11 @@ const onCollapse = (val, type) => {
   });
 };
 onMounted(() => {
+  // 读取缓存的collapsed状态
+  const cachedCollapsed = localStorage.getItem("sider-collapsed");
+  if (cachedCollapsed !== null) {
+    collapsed.value = cachedCollapsed === "true";
+  }
   fetchUserInfo();
   fetchQuickEntries();
   document.addEventListener("click", closeUserCard);
