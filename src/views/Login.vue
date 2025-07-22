@@ -3,36 +3,44 @@
     <img class="login-icon" src="@/assets/login-icon.png" alt="登录图标" />
     <div class="login-container">
       <div class="login-illustration">
-        <h2 class="illustration-title">自由巡检系统</h2>
-        <p class="illustration-subtitle">巡行无束，检入微</p>
+        <h2 class="illustration-title">{{ t("login.title") }}</h2>
+        <p class="illustration-subtitle">{{ t("login.subtitle") }}</p>
         <LoginIllustration class="illustration-img" />
       </div>
       <div class="login-form">
-        <h1 class="form-title">欢迎登录</h1>
+        <h1 class="form-title">{{ t("login.welcome") }}</h1>
         <a-form :model="form" class="arco-form" @submit="handleLogin">
           <a-form-item
             field="companyNo"
-            :rules="[{ required: true, message: '请输入企业ID' }]"
+            :rules="[{ required: true, message: t('login.companyId') }]"
           >
-            <a-input v-model="form.companyNo" placeholder="请输入企业ID" />
+            <a-input
+              v-model="form.companyNo"
+              :placeholder="t('login.companyId')"
+            />
           </a-form-item>
           <a-form-item
             field="username"
-            :rules="[{ required: true, message: '请输入账号' }]"
+            :rules="[{ required: true, message: t('login.username') }]"
           >
-            <a-input v-model="form.username" placeholder="请输入账号" />
+            <a-input
+              v-model="form.username"
+              :placeholder="t('login.username')"
+            />
           </a-form-item>
           <a-form-item
             field="password"
-            :rules="[{ required: true, message: '请输入密码' }]"
+            :rules="[{ required: true, message: t('login.password') }]"
           >
             <a-input-password
               v-model="form.password"
-              placeholder="请输入密码"
+              :placeholder="t('login.password')"
             />
           </a-form-item>
           <a-form-item>
-            <a-button type="primary" html-type="submit" long>登录</a-button>
+            <a-button type="primary" html-type="submit" long>{{
+              t("login.submit")
+            }}</a-button>
           </a-form-item>
           <a-form-item>
             <a-checkbox
@@ -47,10 +55,10 @@
                 font-style: normal;
                 text-transform: none;
               "
-              >我已阅读并同意
-              <a-link @click.prevent="goToAgreement"
-                >《用户协议与隐私政策》</a-link
-              ></a-checkbox
+              >{{ t("login.agree") }}
+              <a-link @click.prevent="goToAgreement">{{
+                t("login.agreement")
+              }}</a-link></a-checkbox
             >
           </a-form-item>
         </a-form>
@@ -58,9 +66,9 @@
     </div>
     <div class="login-bottom">
       <div class="login-bottom-word">
-        <div style="text-align: center">隐私条款</div>
+        <div style="text-align: center">{{ t("login.privacy") }}</div>
         <div style="text-align: center">
-          Copyright ©2020苏ICP备2020070137号-1南京魔数团信息科技有限公司出品
+          {{ t("login.copyright") }}
         </div>
       </div>
     </div>
@@ -73,6 +81,9 @@ import { useRouter } from "vue-router";
 import { Message } from "@arco-design/web-vue";
 import { login } from "@/api/auth";
 import LoginIllustration from "@/assets/login-illustration.svg";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
 
 const router = useRouter();
 const form = reactive({
@@ -88,7 +99,7 @@ const goToAgreement = () => {
 
 const handleLogin = async () => {
   if (!form.agree) {
-    Message.error("请先同意用户协议与隐私政策");
+    Message.error(t("login.agreeError"));
     return;
   }
 
@@ -100,7 +111,7 @@ const handleLogin = async () => {
       userClient: "3",
     });
     if (response.code !== 200) {
-      Message.error(response.message);
+      // Message.error(response.message);
       return;
     }
     let responseData = response.data;
@@ -176,8 +187,11 @@ const handleLogin = async () => {
   font-family: Source Han Sans CN;
   font-weight: 700;
   font-size: 32px;
-  line-height: 0;
+  line-height: 1.2;
   margin-bottom: 10px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
 }
 .illustration-subtitle {
   font-family: Source Han Sans CN;

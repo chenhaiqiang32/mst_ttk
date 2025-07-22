@@ -1,7 +1,7 @@
 <template>
   <div class="object-recognition-upload-container">
     <a-card
-      title="上传模型"
+      :title="$t('objectUpload.title')"
       :bordered="false"
       :header-style="{
         padding: '16px 24px',
@@ -15,21 +15,21 @@
           style="width: 104px; border-radius: 4px"
           :loading="loading"
           @click="onSubmit"
-          >保存</a-button
+          >{{ $t("objectUpload.save") }}</a-button
         >
       </template>
       <a-form layout="vertical" :model="form" class="upload-form">
-        <a-form-item label="模型名称" required>
+        <a-form-item :label="$t('objectUpload.modelName')" required>
           <a-input
             v-model="form.name"
-            placeholder="请输入模型名称，少于20个字符"
+            :placeholder="$t('objectUpload.modelNamePlaceholder')"
             maxlength="20"
             style="width: 614px"
           />
           <span class="char-counter">{{ form.name.length }}/20</span>
         </a-form-item>
         <div class="scroll-container">
-          <a-form-item label="模型描述">
+          <a-form-item :label="$t('objectUpload.modelDescription')">
             <div
               style="
                 border: 1px solid #e5e6eb;
@@ -64,9 +64,9 @@
                     @click="onAIAnalyze"
                   />
                 </div>
-                <span style="color: #bdbdbd; font-size: 14px"
-                  >请输入模型描述，不能超过300个字符</span
-                >
+                <span style="color: #bdbdbd; font-size: 14px">{{
+                  $t("objectUpload.modelDescriptionPlaceholder")
+                }}</span>
               </div>
               <a-textarea
                 v-model="form.description"
@@ -77,15 +77,15 @@
               />
             </div>
           </a-form-item>
-          <a-form-item label="识别物体名称" required>
+          <a-form-item :label="$t('objectUpload.objectLabels')" required>
             <MultiLineInput
               v-model="form.objects_labels"
-              title="物体名称"
-              placeholder="请输入物体名称"
+              :title="$t('objectUpload.objectName')"
+              :placeholder="$t('objectUpload.objectNamePlaceholder')"
               :showDescription="true"
             />
           </a-form-item>
-          <a-form-item label="上传bin格式模型" required>
+          <a-form-item :label="$t('objectUpload.uploadBin')" required>
             <a-upload
               :before-upload="beforeUploadBin"
               :file-list="binFileList"
@@ -102,13 +102,15 @@
               <div class="upload-area">
                 <icon-upload class="upload-icon" />
                 <div class="upload-main-text">
-                  点击或拖拽上传bin格式模型文件
+                  {{ $t("objectUpload.uploadBinTip") }}
                 </div>
-                <div class="upload-sub-text">支持.bin格式文件</div>
+                <div class="upload-sub-text">
+                  {{ $t("objectUpload.supportBin") }}
+                </div>
               </div>
             </a-upload>
           </a-form-item>
-          <a-form-item label="上传param格式模型" required>
+          <a-form-item :label="$t('objectUpload.uploadParam')" required>
             <a-upload
               :before-upload="beforeUploadParam"
               :file-list="paramFileList"
@@ -125,9 +127,11 @@
               <div class="upload-area">
                 <icon-upload class="upload-icon" />
                 <div class="upload-main-text">
-                  点击或拖拽上传param格式模型文件
+                  {{ $t("objectUpload.uploadParamTip") }}
                 </div>
-                <div class="upload-sub-text">支持.param格式文件</div>
+                <div class="upload-sub-text">
+                  {{ $t("objectUpload.supportParam") }}
+                </div>
               </div>
             </a-upload>
           </a-form-item>
@@ -139,6 +143,7 @@
 
 <script setup>
 import { ref, computed, watchEffect, nextTick, onMounted, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import {
   getCosToken,
   llmRecognitionModelRequest,
@@ -230,10 +235,10 @@ const handleBinChange = async (_, returnObject) => {
       },
     ];
     form.value.model_bin_file_url = result.Location;
-    Message.success("bin文件上传成功");
+    Message.success($t("objectUpload.binUploadSuccess"));
   } catch (error) {
     console.error("Upload failed:", error);
-    Message.error("bin文件上传失败");
+    Message.error($t("objectUpload.binUploadFail"));
     binFileList.value = [];
     form.value.model_bin_file_url = "";
   } finally {
@@ -273,10 +278,10 @@ const handleParamChange = async (_, returnObject) => {
       },
     ];
     form.value.model_param_file_url = result.Location;
-    Message.success("param文件上传成功");
+    Message.success($t("objectUpload.paramUploadSuccess"));
   } catch (error) {
     console.error("Upload failed:", error);
-    Message.error("param文件上传失败");
+    Message.error($t("objectUpload.paramUploadFail"));
     paramFileList.value = [];
     form.value.model_param_file_url = "";
   } finally {
@@ -287,7 +292,7 @@ const handleParamChange = async (_, returnObject) => {
 const beforeUploadBin = (file) => {
   const isBin = file.name.endsWith(".bin");
   if (!isBin) {
-    Message.error("仅支持.bin格式文件");
+    Message.error($t("objectUpload.onlyBin"));
   }
   return isBin;
 };
@@ -295,7 +300,7 @@ const beforeUploadBin = (file) => {
 const beforeUploadParam = (file) => {
   const isParam = file.name.endsWith(".param");
   if (!isParam) {
-    Message.error("仅支持.param格式文件");
+    Message.error($t("objectUpload.onlyParam"));
   }
   return isParam;
 };
@@ -305,7 +310,7 @@ const customRequest = async ({ file, onSuccess, onError }) => {};
 const analyzeWithAI = async (name, type = "recognition_model") => {
   try {
     if (!name) {
-      Message.warning("请先输入名称");
+      Message.warning($t("objectUpload.inputNameFirst"));
       return;
     }
     const res = await llmRecognitionModelRequest({
@@ -314,11 +319,11 @@ const analyzeWithAI = async (name, type = "recognition_model") => {
     });
     if (res && res.data && res.data.content) {
       form.value.description = res.data.content;
-      Message.success("AI分析完成");
+      Message.success($t("objectUpload.aiAnalyzeSuccess"));
     }
   } catch (error) {
     console.error("AI analysis failed:", error);
-    Message.error("AI分析失败");
+    Message.error($t("objectUpload.aiAnalyzeFail"));
   }
 };
 
@@ -335,19 +340,19 @@ const onSubmit = async () => {
   try {
     // Validate required fields
     if (!form.value.name) {
-      Message.error("请输入模型名称");
+      Message.error($t("objectUpload.inputModelName"));
       return;
     }
     if (!form.value.objects_labels.length) {
-      Message.error("请添加识别物体名称");
+      Message.error($t("objectUpload.inputObjectLabels"));
       return;
     }
     if (!form.value.model_bin_file_url) {
-      Message.error("请上传bin格式模型文件");
+      Message.error($t("objectUpload.uploadBinFile"));
       return;
     }
     if (!form.value.model_param_file_url) {
-      Message.error("请上传param格式模型文件");
+      Message.error($t("objectUpload.uploadParamFile"));
       return;
     }
 
@@ -389,11 +394,19 @@ const onSubmit = async () => {
     };
 
     await saveRecognitionModel(requestData);
-    Message.success(form.value.id ? "更新成功" : "创建成功");
+    Message.success(
+      form.value.id
+        ? $t("objectUpload.updateSuccess")
+        : $t("objectUpload.createSuccess")
+    );
     await router.push("/object-recognition");
   } catch (error) {
     console.error("Save failed:", error);
-    Message.error(form.value.id ? "更新失败" : "创建失败");
+    Message.error(
+      form.value.id
+        ? $t("objectUpload.updateFail")
+        : $t("objectUpload.createFail")
+    );
   } finally {
     loading.value = false;
   }
@@ -460,7 +473,7 @@ const fetchItemDetail = async (id) => {
     }
   } catch (error) {
     console.error("Failed to fetch detail:", error);
-    Message.error("获取数据失败");
+    Message.error($t("objectUpload.fetchFail"));
   }
 };
 

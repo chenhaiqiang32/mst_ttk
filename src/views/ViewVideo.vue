@@ -14,23 +14,23 @@
         >
           <div class="project-title">{{ detailData.project_name }}</div>
           <div class="project-meta">
-            <span>任务名称：</span>
+            <span>{{ t("viewVideo.taskName") }}：</span>
             <span style="color: #1d2129">{{
               detailData.task_name || "-"
             }}</span>
-            ｜<span>任务执行人：</span>
+            ｜<span>{{ t("viewVideo.executor") }}：</span>
             <span style="color: #1d2129">{{
               (detailData.executor && detailData.executor.name) || "-"
             }}</span>
-            ｜<span>任务地址：</span>
+            ｜<span>{{ t("viewVideo.taskAddress") }}：</span>
             <span style="color: #1d2129">{{
               detailData.execute_address || "-"
             }}</span>
           </div>
           <div class="project-meta">
-            <span>任务时长：</span>
+            <span>{{ t("viewVideo.duration") }}：</span>
             <span style="color: #1d2129">{{ detailData.duration || "-" }}</span>
-            ｜<span>实际开始时间：</span>
+            ｜<span>{{ t("viewVideo.actualStartTime") }}：</span>
             <span style="color: #1d2129">{{
               detailData.actual_start_datetime || "-"
             }}</span>
@@ -44,7 +44,11 @@
               : 'project-status-disabled',
           ]"
         >
-          {{ detailData.task_status === "enabled" ? "启用中" : "已禁用" }}
+          {{
+            detailData.task_status === "enabled"
+              ? t("viewVideo.enabled")
+              : t("viewVideo.disabled")
+          }}
         </div>
       </div>
       <!-- <div class="project-contacts">
@@ -67,8 +71,8 @@
       <CommonList
         :columns="columns"
         :data="videoData"
-        :title="`视频片段 共 ${pagination.total} 个视频 （注：巡检过程中暂停会产生多个视频）`"
-        searchPlaceholder="搜索视频名称"
+        :title="t('viewVideo.videoClipsTitle', { total: pagination.total })"
+        :searchPlaceholder="t('viewVideo.searchPlaceholder')"
         :pagination="pagination"
         :onSearch="onSearch"
         :customFetchList="fetchVideoList"
@@ -89,9 +93,9 @@
           />
         </template>
         <template #operations="{ record }">
-          <a-button type="text" size="small" @click="onViewDetail(record)"
-            >查看详情</a-button
-          >
+          <a-button type="text" size="small" @click="onViewDetail(record)">{{
+            t("viewVideo.viewDetail")
+          }}</a-button>
         </template>
         <template #file="{ record }">
           <div
@@ -124,9 +128,11 @@
 </template>
 
 <script setup>
-import { h, ref, onMounted, watch, reactive, nextTick } from "vue";
+import { h, ref, onMounted, watch, reactive, nextTick, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 import { DatePicker, Progress, Button } from "@arco-design/web-vue";
 import videoImg from "@/assets/videoImg.png";
 import videoStatus from "@/assets/videoStatus.svg";
@@ -137,28 +143,37 @@ import {
 } from "@/api/auth";
 import VideoProgressStatus from "@/components/VideoProgressStatus.vue";
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "文件",
+    title: t("viewVideo.column.file"),
     dataIndex: "cover_file_url file_name duration",
     slotName: "file",
     width: 260,
   },
-  { title: "上传时间", dataIndex: "upload_datetime", width: 180 },
+  {
+    title: t("viewVideo.column.uploadTime"),
+    dataIndex: "upload_datetime",
+    width: 180,
+  },
   {
     title: () =>
       h("span", { style: "display: flex; align-items: center;" }, [
         h(videoStatus, {
           style: "width: 16px; height: 16px; margin-right: 4px;",
         }),
-        "AI处理状态",
+        t("viewVideo.aiStatus"),
       ]),
     dataIndex: "analyze_status",
     slotName: "analyze_status",
     width: 180,
   },
-  { title: "操作", slotName: "operations", width: 120, fixed: "right" },
-];
+  {
+    title: t("viewVideo.column.operations"),
+    slotName: "operations",
+    width: 120,
+    fixed: "right",
+  },
+]);
 
 const pagination = ref({ total: 0, current: 1, pageSize: 10 });
 const videoData = ref([]);

@@ -4,9 +4,9 @@
       :columns="columns"
       v-model:data="modelData"
       v-model:pagination="pagination"
-      title="模型管理"
-      subTitle="管理和配置您的所有模型资源"
-      searchPlaceholder="搜索模型名称"
+      :title="t('object.title')"
+      :subTitle="t('object.subTitle')"
+      :searchPlaceholder="t('object.searchPlaceholder')"
       :onSearch="onSearch"
       :onEdit="onEdit"
       :onDelete="onDelete"
@@ -14,49 +14,53 @@
       :filterStatus="filterType"
     >
       <template #extra>
-        <a-button type="primary" @click="onUploadModel">上传模型</a-button>
+        <a-button type="primary" @click="onUploadModel">{{
+          t("object.uploadModel")
+        }}</a-button>
       </template>
     </CommonList>
   </div>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { useRouter } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "模型名称",
+    title: t("object.column.name"),
     dataIndex: "name",
     width: 200,
     render: ({ record }) => record.name || "-",
   },
   {
-    title: "版本号",
+    title: t("object.column.version"),
     dataIndex: "version_code",
     width: 200,
     render: ({ record }) => record.version_code || "-",
   },
   {
-    title: "描述信息",
+    title: t("object.column.description"),
     dataIndex: "description",
     width: 300,
     render: ({ record }) => record.description || "-",
   },
   {
-    title: "创建时间",
+    title: t("object.column.createTime"),
     dataIndex: "create_time",
     width: 200,
     render: ({ record }) => record.create_time || "-",
   },
   {
-    title: "操作",
+    title: t("object.column.operations"),
     slotName: "operations",
     width: 160,
     fixed: "right",
   },
-];
+]);
 
 const pagination = ref({ total: 0, current: 1, pageSize: 10 });
 const modelData = ref([]);

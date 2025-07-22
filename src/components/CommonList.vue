@@ -36,25 +36,7 @@
       </div>
       <div class="common-list-table-scroll">
         <a-table
-          :columns="[
-            {
-              title: '序号',
-              width: 80,
-              align: 'center',
-              render: ({ rowIndex }) => {
-                const index = rowIndex + 1;
-                return String(index).padStart(2, '0');
-              },
-            },
-            ...columns.map((col) => ({
-              ...col,
-              ellipsis: true,
-              tooltip: true,
-              // align:
-              //   col.slotName === 'operations' ? 'center' : col.align || 'left',
-              align: 'center',
-            })),
-          ]"
+          :columns="tableColumns"
           :data="data"
           :loading="loading"
           :pagination="false"
@@ -78,7 +60,7 @@
                   size="small"
                   @click="() => onEdit && onEdit(record)"
                 >
-                  编辑
+                  {{ t("common.edit") }}
                 </a-button>
                 <a-button
                   type="text"
@@ -86,7 +68,7 @@
                   status="danger"
                   @click="() => handleDelete(record)"
                 >
-                  删除
+                  {{ t("common.delete") }}
                 </a-button>
               </a-space>
             </slot>
@@ -105,8 +87,10 @@
     :show-page-size="true"
     :page-size-options="[10, 20, 50, 100]"
     :page-size-position="'right'"
-    :total-text="'共 {total} 条'"
-    :page-size-text="'{pageSize} 条/页'"
+    :total-text="t('commonList.totalText', { total: pagination.total })"
+    :page-size-text="
+      t('commonList.pageSizeText', { pageSize: pagination.pageSize })
+    "
     @change="handlePageChange"
     @page-size-change="handlePageSizeChange"
   />
@@ -137,6 +121,8 @@ import {
 } from "@arco-design/web-vue";
 import { getList, deleteItem, duplicateTemplate } from "@/api/auth";
 import ConfirmDeleteModal from "./ConfirmDeleteModal.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
 // 防抖函数
 const debounce = (fn, delay) => {
@@ -353,6 +339,26 @@ const handleCopy = async (record) => {
     Message.error("创建副本失败");
   }
 };
+
+const serialNumberColumn = computed(() => ({
+  title: t("commonList.serialNumber"),
+  width: 80,
+  align: "center",
+  render: ({ rowIndex }) => {
+    const index = rowIndex + 1;
+    return String(index).padStart(2, "0");
+  },
+}));
+
+const tableColumns = computed(() => [
+  serialNumberColumn.value,
+  ...props.columns.map((col) => ({
+    ...col,
+    ellipsis: true,
+    tooltip: true,
+    align: "center",
+  })),
+]);
 
 // 在组件挂载时获取列表数据
 onMounted(() => {

@@ -27,6 +27,9 @@ import ZiyuanIcon from "./assets/icons/ziyuanguanli.svg?component";
 import XiangmuIcon from "./assets/icons/xiangmuguanli.svg?component";
 import RenwuIcon from "./assets/icons/renwuguanli.svg?component";
 import { useWujieTools } from "@/utils/wujie/hooks.js";
+import { useI18n } from "vue-i18n";
+import enUS from "@arco-design/web-vue/es/locale/lang/en-us";
+import zhCN from "@arco-design/web-vue/es/locale/lang/zh-cn";
 
 const router = useRouter();
 const route = useRoute();
@@ -34,6 +37,8 @@ const collapsed = ref(false);
 const openKeys = ref([]);
 const { isLoading } = useLoadingStore();
 const { isWujie } = useWujieTools();
+const { t, locale } = useI18n();
+const arcoLocale = computed(() => (locale.value === "en-US" ? enUS : zhCN));
 
 const userInfo = ref({
   name: "",
@@ -115,7 +120,14 @@ function closeQuickEntry(e) {
     showQuickEntry.value = false;
   }
 }
-
+const onCollapse = (val, type) => {
+  collapsed.value = val;
+  const content = type === "responsive" ? "触发响应式收缩" : "点击触发收缩";
+  Message.info({
+    content,
+    duration: 2000,
+  });
+};
 onMounted(() => {
   fetchUserInfo();
   fetchQuickEntries();
@@ -217,99 +229,99 @@ const breadcrumbItems = computed(() => {
 
   if (route.path === "/object-recognition/upload") {
     items.push({
-      title: "资源管理",
+      title: t("app.resourceManagement"),
       path: "/object-recognition",
     });
     items.push({
-      title: "物体识别模型",
+      title: t("app.objectRecognition"),
       path: "/object-recognition",
     });
     items.push({
-      title: "上传模型",
+      title: t("app.uploadModel"),
       path: "/object-recognition/upload",
     });
   } else if (route.path.startsWith("/inspection-list/create")) {
     items.push({
-      title: "资源管理",
+      title: t("app.resourceManagement"),
       path: "/object-recognition",
     });
     items.push({
-      title: "巡检模板",
+      title: t("app.inspectionTemplate"),
       path: "/inspection-list",
     });
     items.push({
-      title: "新建模版",
+      title: t("app.newTemplate"),
       path: "/inspection-list/create",
     });
   } else if (route.path === "/project-list/create") {
     items.push({
-      title: "项目管理",
+      title: t("app.projectManagement"),
       path: "/project-list",
     });
     items.push({
-      title: "新建项目",
+      title: t("app.newProject"),
       path: "/project-list/create",
     });
   } else if (route.path.startsWith("/object-recognition")) {
     items.push({
-      title: "资源管理",
+      title: t("app.resourceManagement"),
       path: "/object-recognition",
     });
     items.push({
-      title: "物体识别模型",
+      title: t("app.objectRecognition"),
       path: "/object-recognition",
     });
   } else if (route.path.startsWith("/inspection-list")) {
     items.push({
-      title: "资源管理",
+      title: t("app.resourceManagement"),
       path: "/object-recognition",
     });
     items.push({
-      title: "巡检模板",
+      title: t("app.inspectionTemplate"),
       path: "/inspection-list",
     });
   } else if (route.path === "/") {
     items.push({
-      title: "首页",
+      title: t("app.home"),
       path: "/",
     });
   } else if (route.path.startsWith("/task-plan-list")) {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "任务规划",
+      title: t("app.taskPlanning"),
       path: "/task-plan-list",
     });
   } else if (route.path === "/task-view") {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "任务规划",
+      title: t("app.taskPlanning"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "查看任务",
+      title: t("app.viewTask"),
       path: "/task-view",
     });
   } else if (route.path === "/task-create") {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "任务规划",
+      title: t("app.taskPlanning"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "查看任务",
+      title: t("app.viewTask"),
       path: "/task-view",
     });
     items.push({
-      title: "新建任务",
+      title: t("app.newTask"),
       path: "/task-create",
     });
   } else if (
@@ -317,50 +329,50 @@ const breadcrumbItems = computed(() => {
     route.path.startsWith("/task-detail")
   ) {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "任务规划",
+      title: t("app.taskPlanning"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "查看任务",
+      title: t("app.viewTask"),
       path: "/task-view",
     });
     items.push({
-      title: "任务详情",
+      title: t("app.taskDetail"),
       path: route.fullPath,
     });
   } else if (route.path === "/task-list") {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "任务清单",
+      title: t("app.taskList"),
       path: "/task-list",
     });
   } else if (route.path === "/execution-record") {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "执行记录",
+      title: t("app.executionRecord"),
       path: "/execution-record",
     });
   } else if (route.path === "/view-video") {
     items.push({
-      title: "任务管理",
+      title: t("app.taskManagement"),
       path: "/task-plan-list",
     });
     items.push({
-      title: "执行记录",
+      title: t("app.executionRecord"),
       path: "/execution-record",
     });
     items.push({
-      title: "查看视频",
+      title: t("app.viewVideo"),
       path: "/view-video",
     });
   }
@@ -375,7 +387,10 @@ const openExternal = (url) => {
 };
 
 const setLang = (lang) => {
-  // Implementation of setLang function
+  const newLocale = lang === "zh" ? "zh-CN" : "en-US";
+  locale.value = newLocale;
+  localStorage.setItem("arco-locale", newLocale);
+  Message.success(lang === "zh" ? "已切换到中文" : "Switched to English");
 };
 
 const toggleFullScreen = () => {
@@ -401,244 +416,263 @@ watch(showARModal, async (newVal) => {
 </script>
 
 <template>
-  <router-view v-if="isLoginPage || isAgreementPage" />
-  <a-layout
-    :class="{
-      'layout-wrapper': true,
-      'fp-layout-wrapper-wujie': isWujie,
-    }"
-    v-else
-  >
-    <div v-if="isLoading" class="global-loading" v-show="!isWujie">
-      <div class="loading-spinner"></div>
-    </div>
-    <div class="fixed-header" v-if="!isWujie">
-      <div class="header-bar">
-        <div class="header-left">
-          <div
-            class="header-logo-title"
-            @click="router.push('/')"
-            style="cursor: pointer"
-          >
-            <img src="./assets/logo.png" alt="logo" class="header-logo" />
-            <span class="header-title">自由巡检系统</span>
-          </div>
-        </div>
-        <div class="header-actions">
-          <!-- 快捷入口 -->
-          <div
-            class="dropdown-wrapper"
-            style="position: relative; display: inline-block"
-          >
-            <button
-              class="header-action-btn"
-              type="button"
-              @click="showQuickEntry = !showQuickEntry"
-            >
-              <icon-apps style="color: #8d97a2" />
-            </button>
+  <a-config-provider :locale="arcoLocale">
+    <router-view v-if="isLoginPage || isAgreementPage" />
+    <a-layout
+      :class="{
+        'layout-wrapper': true,
+        'fp-layout-wrapper-wujie': isWujie,
+      }"
+      v-else
+    >
+      <div v-if="isLoading" class="global-loading" v-show="!isWujie">
+        <div class="loading-spinner"></div>
+      </div>
+      <div class="fixed-header" v-if="!isWujie">
+        <div class="header-bar">
+          <div class="header-left">
             <div
-              v-if="showQuickEntry"
-              class="quick-entry-dropdown-grid"
-              style="position: absolute; right: 0; top: 40px; z-index: 2000"
+              class="header-logo-title"
+              @click="router.push('/')"
+              style="cursor: pointer"
             >
-              <div
-                class="quick-entry-item-grid"
-                v-for="item in quickEntries"
-                :key="item.label"
-                @click="
-                  openExternal(item.url);
-                  showQuickEntry = false;
-                "
-              >
-                <img :src="item.icon" class="quick-entry-icon-grid" />
-                <div class="quick-entry-label-grid">{{ item.label }}</div>
-              </div>
+              <img src="./assets/logo.png" alt="logo" class="header-logo" />
+              <span class="header-title">{{ t("app.freeInspection") }}</span>
             </div>
           </div>
-          <!-- AR扫码 -->
-          <a-button
-            class="header-action-btn"
-            type="text"
-            @click="showARModal = true"
-          >
-            <icon-qrcode style="color: #8d97a2" />
-          </a-button>
-          <!-- 纯HTML+CSS弹窗 -->
-          <div
-            v-if="showARModal"
-            class="ar-modal-mask"
-            @click="showARModal = false"
-          >
-            <div class="ar-modal-box" @click.stop>
-              <button class="ar-modal-close" @click="showARModal = false">
-                ×
+          <div class="header-actions">
+            <!-- 快捷入口 -->
+            <div
+              class="dropdown-wrapper"
+              style="position: relative; display: inline-block"
+            >
+              <button
+                class="header-action-btn"
+                type="button"
+                @click="showQuickEntry = !showQuickEntry"
+              >
+                <icon-apps style="color: #8d97a2" />
               </button>
-              <div class="ar-modal-title">AR设备扫码登录</div>
-              <div class="ar-modal-center">
-                <div class="ar-modal-qrcode-wrap">
-                  <img
-                    :src="arQRCodeUrl"
-                    alt="AR二维码"
-                    class="ar-modal-qrcode-img"
-                  />
-                  <div class="ar-modal-username">{{ userInfo.name }}</div>
+              <div
+                v-if="showQuickEntry"
+                class="quick-entry-dropdown-grid"
+                style="position: absolute; right: 0; top: 40px; z-index: 2000"
+              >
+                <div
+                  class="quick-entry-item-grid"
+                  v-for="item in quickEntries"
+                  :key="item.label"
+                  @click="
+                    openExternal(item.url);
+                    showQuickEntry = false;
+                  "
+                >
+                  <img :src="item.icon" class="quick-entry-icon-grid" />
+                  <div class="quick-entry-label-grid">{{ item.label }}</div>
                 </div>
-                <div class="ar-modal-tip">请使用AR设备进行扫码登录</div>
               </div>
             </div>
-          </div>
-          <!-- 语言切换 -->
-          <a-dropdown trigger="click">
-            <a-button class="header-action-btn" type="text">
-              <icon-translate style="color: #8d97a2" />
-            </a-button>
-            <template #content>
-              <a-menu>
-                <a-menu-item @click="setLang('zh')">中文</a-menu-item>
-                <a-menu-item @click="setLang('en')">English</a-menu-item>
-              </a-menu>
-            </template>
-          </a-dropdown>
-
-          <!-- 用户头像 -->
-          <div
-            class="avatar-trigger"
-            style="margin: 0 24px"
-            @click.stop="showUserCard = !showUserCard"
-          >
-            <a-avatar
-              :src="userInfo.avatarUrl"
-              style="cursor: pointer; border-radius: 50%; overflow: hidden"
+            <!-- AR扫码 -->
+            <a-button
+              class="header-action-btn"
+              type="text"
+              @click="showARModal = true"
             >
-              <img
-                v-if="userInfo.avatarUrl"
+              <icon-qrcode style="color: #8d97a2" />
+            </a-button>
+            <!-- 纯HTML+CSS弹窗 -->
+            <div
+              v-if="showARModal"
+              class="ar-modal-mask"
+              @click="showARModal = false"
+            >
+              <div class="ar-modal-box" @click.stop>
+                <button class="ar-modal-close" @click="showARModal = false">
+                  ×
+                </button>
+                <div class="ar-modal-title">{{ t("app.arLogin") }}</div>
+                <div class="ar-modal-center">
+                  <div class="ar-modal-qrcode-wrap">
+                    <img
+                      :src="arQRCodeUrl"
+                      alt="AR二维码"
+                      class="ar-modal-qrcode-img"
+                    />
+                    <div class="ar-modal-username">{{ userInfo.name }}</div>
+                  </div>
+                  <div class="ar-modal-tip">{{ t("app.arTip") }}</div>
+                </div>
+              </div>
+            </div>
+            <!-- 语言切换 -->
+            <a-dropdown trigger="click">
+              <a-button class="header-action-btn" type="text">
+                <icon-translate style="color: #8d97a2" />
+              </a-button>
+              <template #content>
+                <a-menu>
+                  <a-menu-item @click="setLang('zh')">{{
+                    t("app.chinese")
+                  }}</a-menu-item>
+                  <a-menu-item @click="setLang('en')">{{
+                    t("app.english")
+                  }}</a-menu-item>
+                </a-menu>
+              </template>
+            </a-dropdown>
+
+            <!-- 用户头像 -->
+            <div
+              class="avatar-trigger"
+              style="margin: 0 24px"
+              @click.stop="showUserCard = !showUserCard"
+            >
+              <a-avatar
                 :src="userInfo.avatarUrl"
-                alt="avatar"
-                style="border-radius: 50%"
-              />
-              <icon-user v-else />
-            </a-avatar>
-          </div>
-          <div v-if="showUserCard" class="user-card-pop" @click.stop>
-            <div class="user-card-custom">
-              <div class="user-card-avatar-row">
-                <a-avatar
-                  :size="80"
-                  :src="userInfo.avatarUrl"
-                  class="user-card-avatar-img"
-                >
-                  <img
-                    v-if="userInfo.avatarUrl"
-                    :src="userInfo.avatarUrl"
-                    alt="avatar"
-                  />
-                  <icon-user v-else />
-                </a-avatar>
-              </div>
-              <div class="user-card-info-row">
-                <div class="user-card-name-custom">{{ userInfo.name }}</div>
-                <div class="user-card-id-custom">
-                  用户ID：{{ userInfo.userId }}
-                </div>
-                <div class="user-card-company-custom">
-                  {{ userInfo.companyName }}
-                </div>
-              </div>
-              <div class="user-card-divider"></div>
-              <a-button
-                type="primary"
-                status="danger"
-                long
-                class="user-card-logout-btn"
-                @click="handleLogout"
-                >退出登录</a-button
+                style="cursor: pointer; border-radius: 50%; overflow: hidden"
               >
+                <img
+                  v-if="userInfo.avatarUrl"
+                  :src="userInfo.avatarUrl"
+                  alt="avatar"
+                  style="border-radius: 50%"
+                />
+                <icon-user v-else />
+              </a-avatar>
+            </div>
+            <div v-if="showUserCard" class="user-card-pop" @click.stop>
+              <div class="user-card-custom">
+                <div class="user-card-avatar-row">
+                  <a-avatar
+                    :size="80"
+                    :src="userInfo.avatarUrl"
+                    class="user-card-avatar-img"
+                  >
+                    <img
+                      v-if="userInfo.avatarUrl"
+                      :src="userInfo.avatarUrl"
+                      alt="avatar"
+                    />
+                    <icon-user v-else />
+                  </a-avatar>
+                </div>
+                <div class="user-card-info-row">
+                  <div class="user-card-name-custom">{{ userInfo.name }}</div>
+                  <div class="user-card-id-custom">
+                    {{ t("app.userId") }}：{{ userInfo.userId }}
+                  </div>
+                  <div class="user-card-company-custom">
+                    {{ userInfo.companyName }}
+                  </div>
+                </div>
+                <div class="user-card-divider"></div>
+                <a-button
+                  type="primary"
+                  status="danger"
+                  long
+                  class="user-card-logout-btn"
+                  @click="handleLogout"
+                  >{{ t("app.logout") }}</a-button
+                >
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <div
-      :class="{
-        'main-layout': true,
-        'fp-micro-app-layout': isWujie,
-      }"
-    >
-      <aside class="custom-sider">
-        <a-menu
-          :selected-keys="[selectedKey]"
-          :open-keys="openKeys"
-          :style="{ width: '100%' }"
-          @menu-item-click="onMenuItemClick"
-          @sub-menu-click="subMenuClick"
-        >
-          <a-sub-menu key="sub1">
-            <template #icon>
-              <ZiyuanIcon
-                :style="{
-                  color:
-                    selectedKey === 'object-recognition' ||
-                    selectedKey === 'inspection-list'
+      <div
+        :class="{
+          'main-layout': true,
+          'fp-micro-app-layout': isWujie,
+        }"
+      >
+        <aside :class="['custom-sider', { collapsed: collapsed }]">
+          <a-menu
+            :selected-keys="[selectedKey]"
+            :open-keys="openKeys"
+            :style="{ width: '100%', height: '100%' }"
+            @menu-item-click="onMenuItemClick"
+            @sub-menu-click="subMenuClick"
+            show-collapse-button
+            breakpoint="xl"
+            @collapse="onCollapse"
+          >
+            <a-sub-menu key="sub1">
+              <template #icon>
+                <ZiyuanIcon
+                  :style="{
+                    color:
+                      selectedKey === 'object-recognition' ||
+                      selectedKey === 'inspection-list'
+                        ? '#165dff'
+                        : '#4E5969',
+                  }"
+                />
+              </template>
+              <template #title>{{ t("app.resourceManagement") }}</template>
+              <a-menu-item key="object-recognition">{{
+                t("app.objectRecognition")
+              }}</a-menu-item>
+              <a-menu-item key="inspection-list">{{
+                t("app.inspectionTemplate")
+              }}</a-menu-item>
+            </a-sub-menu>
+            <a-menu-item key="project-list">
+              <template #icon>
+                <XiangmuIcon
+                  :style="{
+                    color:
+                      selectedKey === 'project-list' ? '#165dff' : '#4E5969',
+                  }"
+                />
+              </template>
+              {{ t("app.projectManagement") }}
+            </a-menu-item>
+            <a-sub-menu key="task-manage">
+              <template #icon>
+                <RenwuIcon
+                  :style="{
+                    color: [
+                      'task-plan-list',
+                      'task-list',
+                      'execution-record',
+                    ].includes(selectedKey)
                       ? '#165dff'
                       : '#4E5969',
-                }"
-              />
-            </template>
-            <template #title>资源管理</template>
-            <a-menu-item key="object-recognition">物体识别模型</a-menu-item>
-            <a-menu-item key="inspection-list">巡检模板</a-menu-item>
-          </a-sub-menu>
-          <a-menu-item key="project-list">
-            <template #icon>
-              <XiangmuIcon
-                :style="{
-                  color: selectedKey === 'project-list' ? '#165dff' : '#4E5969',
-                }"
-              />
-            </template>
-            项目管理
-          </a-menu-item>
-          <a-sub-menu key="task-manage">
-            <template #icon>
-              <RenwuIcon
-                :style="{
-                  color: [
-                    'task-plan-list',
-                    'task-list',
-                    'execution-record',
-                  ].includes(selectedKey)
-                    ? '#165dff'
-                    : '#4E5969',
-                }"
-              />
-            </template>
-            <template #title>任务管理</template>
-            <a-menu-item key="task-plan-list">任务规划</a-menu-item>
-            <a-menu-item key="task-list">任务清单</a-menu-item>
-            <a-menu-item key="execution-record">执行记录</a-menu-item>
-          </a-sub-menu>
-        </a-menu>
-      </aside>
-      <section class="main-content-area">
-        <div class="content-wrapper">
-          <a-breadcrumb class="breadcrumb">
-            <a-breadcrumb-item
-              v-for="item in breadcrumbItems"
-              :key="item.path"
-              @click="router.push(item.path)"
-              :style="{ cursor: 'pointer', float: 'left' }"
-            >
-              {{ item.title }}
-            </a-breadcrumb-item>
-          </a-breadcrumb>
-          <div class="scroll-content">
-            <router-view></router-view>
+                  }"
+                />
+              </template>
+              <template #title>{{ t("app.taskManagement") }}</template>
+              <a-menu-item key="task-plan-list">{{
+                t("app.taskPlanning")
+              }}</a-menu-item>
+              <a-menu-item key="task-list">{{ t("app.taskList") }}</a-menu-item>
+              <a-menu-item key="execution-record">{{
+                t("app.executionRecord")
+              }}</a-menu-item>
+            </a-sub-menu>
+            <div class="custom-sider-divider"></div>
+          </a-menu>
+        </aside>
+        <section class="main-content-area">
+          <div class="content-wrapper">
+            <a-breadcrumb class="breadcrumb">
+              <a-breadcrumb-item
+                v-for="item in breadcrumbItems"
+                :key="item.path"
+                @click="router.push(item.path)"
+                :style="{ cursor: 'pointer', float: 'left' }"
+              >
+                {{ item.title }}
+              </a-breadcrumb-item>
+            </a-breadcrumb>
+            <div class="scroll-content">
+              <router-view></router-view>
+            </div>
           </div>
-        </div>
-      </section>
-    </div>
-  </a-layout>
+        </section>
+      </div>
+    </a-layout>
+  </a-config-provider>
 </template>
 
 <style scoped>
@@ -685,6 +719,19 @@ watch(showARModal, async (newVal) => {
   overflow-y: auto;
   position: relative;
   z-index: 1000;
+  transition: width 0.2s ease;
+}
+.custom-sider-divider {
+  width: 100%;
+  height: 1px;
+  background: #e5e6eb;
+  bottom: 49px;
+  position: absolute;
+}
+.custom-sider.collapsed {
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
 }
 .main-content-area {
   flex: 1 1 0;
@@ -694,6 +741,7 @@ watch(showARModal, async (newVal) => {
   min-width: 0;
   background: #f7f8fa;
   position: relative;
+  transition: margin-left 0.2s ease;
 }
 .content-wrapper {
   flex: 1 1 0;
@@ -704,6 +752,7 @@ watch(showARModal, async (newVal) => {
   padding: 0 24px 0 24px;
   box-sizing: border-box;
   background: var(--color-fill-2);
+  width: 100%;
 }
 .breadcrumb {
   padding: 16px 0;

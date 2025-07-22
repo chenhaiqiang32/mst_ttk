@@ -1,13 +1,15 @@
 <template>
   <div class="object-table-multiline">
     <div class="object-table-header">
-      <div class="object-table-cell object-table-index">序号</div>
-      <div class="object-table-cell object-table-name">{{ title }}</div>
+      <div class="object-table-cell object-table-index">
+        {{ $t("multiLineInput.index") }}
+      </div>
+      <div class="object-table-cell object-table-name">{{ computedTitle }}</div>
       <div
         v-if="showDescription"
         class="object-table-cell object-table-description"
       >
-        巡检描述
+        {{ $t("multiLineInput.description") }}
       </div>
     </div>
     <div v-for="(line, idx) in inputLines" :key="idx" class="object-table-row">
@@ -22,7 +24,7 @@
           @keydown.backspace="deleteLine(idx, $event)"
           @paste="onPasteLine(idx, $event)"
           class="object-table-input"
-          :placeholder="placeholder"
+          :placeholder="computedPlaceholder"
           :ref="(el) => setInputRef(el, idx)"
         />
       </div>
@@ -34,7 +36,7 @@
           v-model="descriptionLines[idx]"
           @input="onDescriptionInput"
           class="object-table-input"
-          placeholder="请输入巡检描述"
+          :placeholder="$t('multiLineInput.descriptionPlaceholder')"
         />
       </div>
     </div>
@@ -49,7 +51,7 @@
           @paste="onPasteNewValue"
           @keydown.backspace="handleLastLineBackspace"
           class="object-table-input"
-          :placeholder="placeholder"
+          :placeholder="computedPlaceholder"
         />
       </div>
       <div
@@ -59,7 +61,7 @@
         <input
           v-model="newDescriptionValue"
           class="object-table-input"
-          placeholder="请输入巡检描述"
+          :placeholder="$t('multiLineInput.descriptionPlaceholder')"
         />
       </div>
     </div>
@@ -68,25 +70,26 @@
 
 <script setup>
 import { ref, computed, watchEffect, nextTick, onBeforeUnmount } from "vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
 const props = defineProps({
   modelValue: {
     type: Array,
     default: () => [],
   },
-  title: {
-    type: String,
-    default: "输入项",
-  },
-  placeholder: {
-    type: String,
-    default: "请输入",
-  },
+  title: String,
+  placeholder: String,
   showDescription: {
     type: Boolean,
     default: false,
   },
 });
+
+const computedTitle = computed(() => props.title ?? t("multiLineInput.title"));
+const computedPlaceholder = computed(
+  () => props.placeholder ?? t("multiLineInput.placeholder")
+);
 
 const emit = defineEmits(["update:modelValue"]);
 

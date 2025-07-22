@@ -3,28 +3,28 @@
     <a-row :gutter="16">
       <a-col :span="6">
         <a-card class="stat-card">
-          <template #title>总任务数</template>
+          <template #title>{{ t("home.totalTasks") }}</template>
           <div class="stat-value">128</div>
           <div class="stat-desc">较昨日 +12</div>
         </a-card>
       </a-col>
       <a-col :span="6">
         <a-card class="stat-card">
-          <template #title>进行中任务</template>
+          <template #title>{{ t("home.inProgressTasks") }}</template>
           <div class="stat-value">45</div>
           <div class="stat-desc">较昨日 +5</div>
         </a-card>
       </a-col>
       <a-col :span="6">
         <a-card class="stat-card">
-          <template #title>已完成任务</template>
+          <template #title>{{ t("home.completedTasks") }}</template>
           <div class="stat-value">83</div>
           <div class="stat-desc">较昨日 +7</div>
         </a-card>
       </a-col>
       <a-col :span="6">
         <a-card class="stat-card">
-          <template #title>异常任务</template>
+          <template #title>{{ t("home.exceptionTasks") }}</template>
           <div class="stat-value">3</div>
           <div class="stat-desc">较昨日 -2</div>
         </a-card>
@@ -32,22 +32,24 @@
     </a-row>
 
     <a-card class="chart-card" style="margin-top: 16px">
-      <template #title>任务趋势</template>
+      <template #title>{{ t("home.taskTrend") }}</template>
       <div class="chart-placeholder">
         <!-- 这里可以集成图表组件 -->
-        图表区域
+        {{ t("home.chartArea") }}
       </div>
     </a-card>
 
     <a-row :gutter="16" style="margin-top: 16px">
       <a-col :span="12">
         <a-card class="list-card">
-          <template #title>最近任务</template>
+          <template #title>{{ t("home.recentTasks") }}</template>
           <a-list :bordered="false">
             <a-list-item v-for="i in 5" :key="i">
               <a-list-item-meta
-                :title="'任务 #' + i"
-                :description="'创建于 ' + new Date().toLocaleDateString()"
+                :title="t('home.task') + ' #' + i"
+                :description="
+                  t('home.createdAt') + ' ' + new Date().toLocaleDateString()
+                "
               >
                 <template #avatar>
                   <a-avatar :style="{ backgroundColor: '#165DFF' }">
@@ -61,12 +63,12 @@
       </a-col>
       <a-col :span="12">
         <a-card class="list-card">
-          <template #title>系统通知</template>
+          <template #title>{{ t('home.systemNotifications') }}</template>
           <a-list :bordered="false">
             <a-list-item v-for="i in 5" :key="i">
               <a-list-item-meta
-                :title="'通知 #' + i"
-                :description="'发布于 ' + new Date().toLocaleDateString()"
+                :title="t('home.notification') + ' #' + i"
+                :description="t('home.publishedAt') + ' ' + new Date().toLocaleDateString()"
               >
                 <template #avatar>
                   <a-avatar :style="{ backgroundColor: '#0FC6C2' }">
@@ -84,6 +86,9 @@
 
 <script setup>
 import { IconFile, IconNotification } from "@arco-design/web-vue/es/icon";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
 </script>
 
 <style scoped>

@@ -5,8 +5,8 @@
       :columns="columns"
       v-model:data="projectData"
       v-model:pagination="pagination"
-      title="我的项目"
-      searchPlaceholder="搜索项目名称"
+      :title="t('project.myProjects')"
+      :searchPlaceholder="t('project.searchPlaceholder')"
       :onSearch="onSearch"
       :onEdit="onEdit"
       :onDelete="onDelete"
@@ -17,28 +17,34 @@
         <a-select
           v-model="filterType"
           style="width: 120px"
-          placeholder="选择状态"
+          :placeholder="t('project.selectStatus')"
           @change="onFilterChange"
         >
-          <a-option value="">全部</a-option>
-          <a-option value="draft">已暂停</a-option>
-          <a-option value="enabled">启用中</a-option>
+          <a-option value="">{{ t("project.all") }}</a-option>
+          <a-option value="draft">{{ t("project.paused") }}</a-option>
+          <a-option value="enabled">{{ t("project.enabled") }}</a-option>
         </a-select>
       </template>
       <template #extra>
-        <a-button type="primary" @click="onCreateProject">新建项目</a-button>
+        <a-button type="primary" @click="onCreateProject">{{
+          t("project.newProject")
+        }}</a-button>
       </template>
       <template #operations="{ record }">
         <a-dropdown trigger="click">
           <a-button type="text" size="small">...</a-button>
           <template #content>
-            <a-dropdown-menu>
-              <a-doption @click="onPause(record)">{{
-                record.status === "enabled" ? "暂停" : "启用"
-              }}</a-doption>
-              <a-doption @click="onEdit(record)">编辑</a-doption>
-              <a-doption @click="onDelete(record)">删除</a-doption>
-            </a-dropdown-menu>
+            <a-doption @click="onPause(record)">{{
+              record.status === "enabled"
+                ? t("project.pause")
+                : t("project.enable")
+            }}</a-doption>
+            <a-doption @click="onEdit(record)">{{
+              t("common.edit")
+            }}</a-doption>
+            <a-doption @click="onDelete(record)">{{
+              t("common.delete")
+            }}</a-doption>
           </template>
         </a-dropdown>
       </template>
@@ -77,9 +83,11 @@
               record.status === 'enabled' ? 'dot-enabled' : 'dot-disabled'
             "
           ></span>
-          <span class="status-text">
-            {{ record.status === "enabled" ? "启用中" : "已暂停" }}
-          </span>
+          <span class="status-text">{{
+            record.status === "enabled"
+              ? t("project.enabled")
+              : t("project.paused")
+          }}</span>
         </span>
       </template>
     </CommonList>
@@ -87,63 +95,65 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { useRouter } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 import { projectPause, projectStart } from "@/api/auth";
 
 const commonListRef = ref(null);
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "项目信息",
+    title: t("project.column.info"),
     dataIndex: "name",
     width: 120,
     render: ({ record }) => record.name || "-",
   },
   {
-    title: "项目描述",
+    title: t("project.column.description"),
     dataIndex: "description",
     width: 240,
     render: ({ record }) => record.description || "-",
   },
   {
-    title: "项目地点",
+    title: t("project.column.location"),
     dataIndex: "location",
     width: 120,
     render: ({ record }) => record.location || "-",
   },
   {
-    title: "甲方联系人",
+    title: t("project.column.clientContact"),
     dataIndex: "clientContact",
     slotName: "clientContact",
     width: 160,
   },
   {
-    title: "项目负责人",
+    title: t("project.column.projectManager"),
     dataIndex: "project_manager",
     slotName: "projectManager",
     width: 160,
   },
   {
-    title: "项目状态",
+    title: t("project.column.status"),
     dataIndex: "status",
     slotName: "status",
     width: 100,
   },
   {
-    title: "创建时间",
+    title: t("project.column.createTime"),
     dataIndex: "create_time",
     width: 160,
     render: ({ record }) => record.create_time || "-",
   },
   {
-    title: "操作",
+    title: t("project.column.operations"),
     slotName: "operations",
     width: 150,
     fixed: "right",
   },
-];
+]);
 
 const pagination = ref({ total: 0, current: 1, pageSize: 10 });
 const projectData = ref([]);

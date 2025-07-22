@@ -13,20 +13,20 @@
         >
           <div class="project-title">{{ projectDetail.name }}</div>
           <div class="project-meta">
-            <span>项目负责人：</span
+            <span>{{ t("taskView.projectManager") }}：</span
             ><span style="color: #1d2129">{{
               projectDetail.project_manager?.name || "-"
             }}</span
-            >｜<span>项目地址：</span
+            >｜<span>{{ t("taskView.projectLocation") }}：</span
             ><span style="color: #1d2129">{{ projectDetail.location }}</span
             >｜
             <span
-              >总任务数：<span class="link">{{
+              >{{ t("taskView.totalTasks") }}：<span class="link">{{
                 projectDetail.task_amount || 0
               }}</span></span
             >｜
             <span
-              >已完成：<span class="link">{{
+              >{{ t("taskView.completedTasks") }}：<span class="link">{{
                 projectDetail.task_completed_amount || 0
               }}</span></span
             >
@@ -40,18 +40,22 @@
               : 'project-status-disabled',
           ]"
         >
-          {{ projectDetail.status === "enabled" ? "启用中" : "已禁用" }}
+          {{
+            projectDetail.status === "enabled"
+              ? t("taskView.enabled")
+              : t("taskView.disabled")
+          }}
         </div>
       </div>
       <div class="project-contacts">
         <div>
-          <div>甲方联系人：</div>
+          <div>{{ t("taskView.clientName") }}：</div>
           <div style="font-size: 14px; color: #1d2129">
             {{ projectDetail.client_name || "-" }}
           </div>
         </div>
         <div>
-          <div>联系方式：</div>
+          <div>{{ t("taskView.clientContact") }}：</div>
           <div style="font-size: 14px; color: #1d2129">
             {{ projectDetail.client_contact || "-" }}
           </div>
@@ -64,8 +68,8 @@
         :columns="columns"
         v-model:data="taskData"
         v-model:pagination="pagination"
-        title="任务规划"
-        searchPlaceholder="搜索任务名称"
+        :title="t('taskView.title')"
+        :searchPlaceholder="t('taskView.searchPlaceholder')"
         :onSearch="onSearch"
         :onEdit="onEdit"
         :onDelete="onDelete"
@@ -80,30 +84,36 @@
             :disabled="projectDetail.status === 'disabled'"
             :class="{ 'disabled-button': projectDetail.status === 'disabled' }"
           >
-            新增任务计划
+            {{ t("taskView.createTaskPlan") }}
           </a-button>
         </template>
         <template #filters>
           <a-select
             v-model="filterType"
             style="width: 120px"
-            placeholder="选择类型"
+            :placeholder="t('taskView.selectType')"
             @change="onFilterChange"
           >
-            <a-option value="">全部</a-option>
-            <a-option value="enabled">启用中</a-option>
-            <a-option value="disabled">已禁用</a-option>
+            <a-option value="">{{ t("taskView.all") }}</a-option>
+            <a-option value="enabled">{{ t("taskView.enabled") }}</a-option>
+            <a-option value="disabled">{{ t("taskView.disabled") }}</a-option>
           </a-select>
         </template>
         <template #operations="{ record }">
           <a-dropdown>
             <a-button type="text" size="small">...</a-button>
             <template #content>
-              <a-doption @click="onDelete(record)">删除</a-doption>
-              <a-doption @click="onPause(record)">{{
-                record.status === "enabled" ? "暂停" : "启用"
+              <a-doption @click="onDelete(record)">{{
+                t("common.delete")
               }}</a-doption>
-              <a-doption @click="onDetail(record)">任务详情</a-doption>
+              <a-doption @click="onPause(record)">{{
+                record.status === "enabled"
+                  ? t("taskView.pause")
+                  : t("taskView.enable")
+              }}</a-doption>
+              <a-doption @click="onDetail(record)">{{
+                t("taskView.detail")
+              }}</a-doption>
               <a-doption
                 @click="onEdit(record)"
                 :disabled="projectDetail.status === 'disabled'"
@@ -111,7 +121,7 @@
                   'disabled-option': projectDetail.status === 'disabled',
                 }"
               >
-                编辑
+                {{ t("common.edit") }}
               </a-doption>
             </template>
           </a-dropdown>
@@ -131,9 +141,9 @@
             ></span>
             {{
               record.status === "enabled"
-                ? "启用中"
+                ? t("taskView.enabled")
                 : record.status === "disabled"
-                ? "已禁用"
+                ? t("taskView.disabled")
                 : record.status
             }}
           </span>
@@ -144,7 +154,9 @@
           }}</span>
         </template>
         <template #recurringTaskType="{ record }">
-          <span v-if="!record.is_recurring_task">单次任务</span>
+          <span v-if="!record.is_recurring_task">{{
+            t("taskView.onceTask")
+          }}</span>
           <template v-else>
             <!-- 周期任务 -->
             <template
@@ -155,9 +167,10 @@
               "
             >
               <span v-for="(day, idx) in record.weekdays" :key="day">
-                每周{{
-                  ["一", "二", "三", "四", "五", "六", "日"][day - 1]
-                }}执行<span v-if="idx < record.weekdays.length - 1">，</span>
+                {{ t("taskView.everyWeek")
+                }}{{ t("taskView.weekdays." + (day - 1))
+                }}{{ t("taskView.execute")
+                }}<span v-if="idx < record.weekdays.length - 1">，</span>
               </span>
             </template>
             <template
@@ -168,10 +181,9 @@
               "
             >
               <span v-for="(day, idx) in record.monthdays" :key="day">
-                每月{{ day }}号执行<span
-                  v-if="idx < record.monthdays.length - 1"
-                  >，</span
-                >
+                {{ t("taskView.everyMonth") }}{{ day }}{{ t("taskView.day")
+                }}{{ t("taskView.execute")
+                }}<span v-if="idx < record.monthdays.length - 1">，</span>
               </span>
             </template>
             <template
@@ -181,7 +193,8 @@
                 record.interval_days > 1
               "
             >
-              每隔{{ record.interval_days }}天执行
+              {{ t("taskView.every") }}{{ record.interval_days
+              }}{{ t("taskView.days") }}{{ t("taskView.execute") }}
             </template>
             <template
               v-else-if="
@@ -191,13 +204,12 @@
               "
             >
               <span v-for="(t, idx) in record.execute_time" :key="idx">
-                每日{{ t.start }}到{{ t.end }}执行<span
-                  v-if="idx < record.execute_time.length - 1"
-                  >，</span
-                >
+                {{ t("taskView.everyDay") }}{{ t.start }}{{ t("taskView.to")
+                }}{{ t.end }}{{ t("taskView.execute")
+                }}<span v-if="idx < record.execute_time.length - 1">，</span>
               </span>
             </template>
-            <template v-else> 周期任务 </template>
+            <template v-else> {{ t("taskView.recurringTask") }} </template>
           </template>
         </template>
       </CommonList>
@@ -206,71 +218,73 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
 import { getItemDetail, taskPause, taskStart } from "@/api/auth";
 import { Message } from "@arco-design/web-vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
 const commonListRef = ref(null);
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "任务名称",
+    title: t("taskView.column.name"),
     dataIndex: "name",
     width: 160,
     render: ({ record }) => record.name || "-",
   },
   {
-    title: "任务描述",
+    title: t("taskView.column.description"),
     dataIndex: "description",
     width: 200,
     render: ({ record }) => record.description || "-",
   },
   {
-    title: "执行人",
+    title: t("taskView.column.executors"),
     dataIndex: "executors",
     width: 200,
     slotName: "executor",
   },
   {
-    title: "执行频次",
+    title: t("taskView.column.recurringTaskType"),
     dataIndex: "is_recurring_task",
     slotName: "recurringTaskType",
     width: 200,
   },
   {
-    title: "开始时间",
+    title: t("taskView.column.startTime"),
     dataIndex: "execute_date.start",
     width: 150,
     render: ({ record }) => record.execute_date?.start || "-",
   },
   {
-    title: "结束时间",
+    title: t("taskView.column.endTime"),
     dataIndex: "execute_date.end",
     width: 150,
     render: ({ record }) =>
       record.execute_date?.end || record.execute_date?.start || "-",
   },
   {
-    title: "任务状态",
+    title: t("taskView.column.status"),
     dataIndex: "status",
     slotName: "status",
     width: 120,
   },
   {
-    title: "创建时间",
+    title: t("taskView.column.createTime"),
     dataIndex: "create_time",
     width: 120,
     render: ({ record }) => record.create_time || "-",
   },
   {
-    title: "操作",
+    title: t("taskView.column.operations"),
     slotName: "operations",
     width: 150,
     fixed: "right",
   },
-];
+]);
 
 const pagination = ref({ total: 0, current: 1, pageSize: 10 });
 const taskData = ref([]);

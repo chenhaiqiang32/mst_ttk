@@ -4,9 +4,9 @@
       :columns="columns"
       v-model:data="allTasks"
       v-model:pagination="pagination"
-      title="执行记录"
-      subTitle="查看和管理任务执行记录"
-      search-placeholder="搜索任务名称"
+      :title="t('execution.title')"
+      :subTitle="t('execution.subTitle')"
+      :search-placeholder="t('execution.searchPlaceholder')"
       :onSearch="onSearch"
       listType="task_execute_result"
       :filterDateKeyword="filterDateKeyword"
@@ -25,15 +25,15 @@
                 <span class="date-text">{{ formattedDate }}</span>
               </div>
             </template>
-            <a-tab-pane key="today" title="今日任务" />
-            <a-tab-pane key="history" title="历史任务" />
+            <a-tab-pane key="today" :title="t('execution.tab.today')" />
+            <a-tab-pane key="history" :title="t('execution.tab.history')" />
           </a-tabs>
         </div>
       </template>
       <template #filters>
         <a-select
           v-model="selectedProject"
-          placeholder="选择项目"
+          :placeholder="t('execution.selectProject')"
           style="width: 140px; margin-right: 16px"
           allow-clear
         >
@@ -47,7 +47,7 @@
         </a-select>
         <a-select
           v-model="selectedResult"
-          placeholder="执行结果"
+          :placeholder="t('execution.selectResult')"
           style="width: 120px; margin-right: 16px"
           allow-clear
         >
@@ -56,7 +56,7 @@
             :key="item.value"
             :value="item.value"
           >
-            {{ item.label }}
+            {{ t("execution." + item.label) }}
           </a-option>
         </a-select>
       </template>
@@ -77,15 +77,15 @@
         >
           {{
             record.execute_result === "complete"
-              ? "已完成"
+              ? t("execution.done")
               : record.execute_result === "in_progress"
-              ? "执行中"
+              ? t("execution.doing")
               : record.execute_result === "to_do"
-              ? "待执行"
+              ? t("execution.todo")
               : record.execute_result === "incomplete"
-              ? "未完成"
+              ? t("execution.incomplete")
               : record.execute_result === "paused"
-              ? "已暂停"
+              ? t("execution.paused")
               : ""
           }}
         </span>
@@ -95,7 +95,9 @@
           <a-button type="text" size="small">...</a-button>
           <template #content>
             <a-dropdown-menu>
-              <a-doption @click="onViewVideo(record)">查看视频</a-doption>
+              <a-doption @click="onViewVideo(record)">{{
+                t("execution.viewVideo")
+              }}</a-doption>
             </a-dropdown-menu>
           </template>
         </a-dropdown>
@@ -111,10 +113,12 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { IconCalendar } from "@arco-design/web-vue/es/icon";
 import { useRouter } from "vue-router";
 import CommonList from "../components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t, locale } = useI18n();
 import { getProjectList, retryGenerateReport } from "@/api/auth";
 import ReportDialog from "@/components/ReportDialog.vue";
 import { h } from "vue";
@@ -129,33 +133,33 @@ const completedTasks = ref(0);
 const filterDateKeyword = ref("today");
 const commonListRef = ref(null);
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "项目名称",
+    title: t("execution.column.projectName"),
     dataIndex: "project_name",
     width: 100,
     render: ({ record }) => record.project_name || "-",
   },
   {
-    title: "任务名称",
+    title: t("execution.column.taskName"),
     dataIndex: "task_name",
     width: 120,
     render: ({ record }) => record.task_name || "-",
   },
   {
-    title: "任务描述",
+    title: t("execution.column.taskDescription"),
     dataIndex: "task_description",
     width: 120,
     render: ({ record }) => record.task_description || "-",
   },
   {
-    title: "执行人",
+    title: t("execution.column.executors"),
     dataIndex: "executors",
     width: 100,
     slotName: "executor",
   },
   {
-    title: "计划起止时间",
+    title: t("execution.column.planTime"),
     dataIndex: "planTime",
     width: 140,
     render: ({ record }) =>
@@ -166,7 +170,7 @@ const columns = [
         : "-",
   },
   {
-    title: "实际起止时间",
+    title: t("execution.column.actualTime"),
     dataIndex: "actualTime",
     width: 140,
     render: ({ record }) =>
@@ -175,19 +179,19 @@ const columns = [
         : "-",
   },
   {
-    title: "耗时",
+    title: t("execution.column.duration"),
     dataIndex: "duration",
     width: 80,
     render: ({ record }) => record.duration || "-",
   },
   {
-    title: "执行结果",
+    title: t("execution.column.result"),
     dataIndex: "execute_result",
     slotName: "result",
     width: 100,
   },
   {
-    title: "报告",
+    title: t("execution.column.report"),
     dataIndex: "report_status",
     width: 220,
     render: ({ record }) => {
@@ -199,7 +203,7 @@ const columns = [
             style: { color: "#165dff", cursor: "pointer" },
             onClick: () => onShowReportDialog(record),
           },
-          "查看报告"
+          t("execution.viewReport")
         );
       }
       return h(VideoProgressStatus, {
@@ -209,7 +213,6 @@ const columns = [
         "onOn-retry": () => onRetryReport(record),
         "onOn-status-fail": () => onReportStatusFail(record),
         onClose: () => {
-          // 重新获取列表数据
           if (commonListRef.value) {
             commonListRef.value.fetchList();
           }
@@ -217,9 +220,13 @@ const columns = [
       });
     },
   },
-  // { title: "创建时间", dataIndex: "task_create_time", width: 120 },
-  { title: "操作", slotName: "operations", width: 100, fixed: "right" },
-];
+  {
+    title: t("execution.column.operations"),
+    slotName: "operations",
+    width: 100,
+    fixed: "right",
+  },
+]);
 
 const allTasks = ref([
   {
@@ -368,10 +375,10 @@ const resultClass = (result) => {
 
 function updateDate() {
   const now = new Date();
-  const weekMap = ["日", "一", "二", "三", "四", "五", "六"];
+  const weekDay = t(`common.weekdays.${now.getDay()}`);
   formattedDate.value = `${now.getFullYear()}-${
     now.getMonth() + 1
-  }-${now.getDate()} 周${weekMap[now.getDay()]}`;
+  }-${now.getDate()} ${t("common.week")}${weekDay}`;
 }
 
 const reportDialogVisible = ref(false);
@@ -407,6 +414,10 @@ const onRetryReport = async (record) => {
 const onReportStatusFail = (record) => {
   record.report_generate_status = "failed";
 };
+
+watch(locale, () => {
+  updateDate();
+});
 
 onMounted(async () => {
   updateDate();

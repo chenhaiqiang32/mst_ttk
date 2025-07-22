@@ -1,7 +1,7 @@
 <template>
   <div class="object-recognition-upload-container">
     <a-card
-      title="新建任务规划"
+      :title="t('taskCreate.title')"
       :bordered="false"
       :header-style="{
         padding: '16px 24px',
@@ -14,24 +14,24 @@
           style="width: 104px; border-radius: 4px"
           :loading="loading"
           @click="handleSave"
-          >保存</a-button
+          >{{ t("taskCreate.save") }}</a-button
         >
       </template>
       <a-form layout="vertical" :model="form" class="upload-form">
         <div class="scroll-container">
-          <a-form-item label="任务名称" required>
+          <a-form-item :label="t('taskCreate.taskName')" required>
             <a-input
               v-model="form.name"
-              placeholder="请输入任务名称，少于20个字符"
+              :placeholder="t('taskCreate.taskNamePlaceholder')"
               maxlength="20"
               style="width: 614px"
             />
             <span class="char-counter">{{ form.name.length }}/20</span>
           </a-form-item>
-          <a-form-item label="选择模板" required>
+          <a-form-item :label="t('taskCreate.selectTemplate')" required>
             <a-select
               v-model="form.template_id"
-              placeholder="请选择模板"
+              :placeholder="t('taskCreate.templatePlaceholder')"
               allow-search
               :trigger-props="{
                 position: 'bottom',
@@ -49,15 +49,15 @@
             </a-select>
           </a-form-item>
           <div>
-            <span style="margin-right: 12px; color: #1d2129; font-size: 16px"
-              >模板信息</span
-            >
+            <span style="margin-right: 12px; color: #1d2129; font-size: 16px">{{
+              t("taskCreate.templateInfo")
+            }}</span>
             <a-button
               type="outline"
               style="
                 border-radius: 20px;
                 padding: 0 16px;
-                width: 76px;
+                width: auto;
                 height: 24px;
 
                 font-family: PingFang SC, PingFang SC;
@@ -72,14 +72,14 @@
                 margin-bottom: 24px;
               "
               @click="handleViewDetail"
-              >查看详情</a-button
+              >{{ t("taskCreate.viewDetail") }}</a-button
             >
           </div>
           <TaskTemplateModal
             v-model:visible="showModal"
             :template_id="form.template_id"
           />
-          <a-form-item label="任务描述">
+          <a-form-item :label="t('taskCreate.taskDescription')">
             <div
               style="
                 border: 1px solid #e5e6eb;
@@ -114,9 +114,9 @@
                     style="width: 72px; height: auto; margin-right: 4px"
                   />
                 </div>
-                <span style="color: #bdbdbd; font-size: 14px"
-                  >请简单描述任务内容，不超过300个字符</span
-                >
+                <span style="color: #bdbdbd; font-size: 14px">{{
+                  t("taskCreate.taskDescriptionTip")
+                }}</span>
               </div>
               <a-textarea
                 v-model="form.description"
@@ -129,7 +129,7 @@
           </a-form-item>
           <div
             style="
-              width: 64px;
+              width: aouto;
               height: 24px;
               font-size: 16px;
               font-weight: bold;
@@ -138,16 +138,18 @@
               text-align: left;
             "
           >
-            执行设置
+            {{ t("taskCreate.executionSettings") }}
           </div>
-          <a-form-item label="执行频率" required>
+          <a-form-item :label="t('taskCreate.executionFrequency')" required>
             <a-radio-group v-model="form.is_recurring_task">
-              <a-radio :value="false">单次任务</a-radio>
-              <a-radio :value="true">周期任务</a-radio>
+              <a-radio :value="false">{{ t("taskCreate.singleTask") }}</a-radio>
+              <a-radio :value="true">{{
+                t("taskCreate.recurringTask")
+              }}</a-radio>
             </a-radio-group>
           </a-form-item>
           <template v-if="!form.is_recurring_task">
-            <a-form-item label="执行日期" required>
+            <a-form-item :label="t('taskCreate.executionDate')" required>
               <a-date-picker
                 v-model="form.execute_date.start"
                 style="width: 200px"
@@ -156,7 +158,7 @@
           </template>
           <template v-else>
             <div v-if="form.is_recurring_task">
-              <a-form-item label="执行日期" required>
+              <a-form-item :label="t('taskCreate.executionDate')" required>
                 <a-range-picker
                   :model-value="[
                     form.execute_date.start,
@@ -167,11 +169,11 @@
                 />
               </a-form-item>
 
-              <a-form-item label="重复" required>
+              <a-form-item :label="t('taskCreate.repeat')" required>
                 <a-select v-model="form.frequency" style="width: 360px">
-                  <a-option value="day">日</a-option>
-                  <a-option value="week">周</a-option>
-                  <a-option value="month">月</a-option>
+                  <a-option value="day">{{ t("taskCreate.day") }}</a-option>
+                  <a-option value="week">{{ t("taskCreate.week") }}</a-option>
+                  <a-option value="month">{{ t("taskCreate.month") }}</a-option>
                 </a-select>
               </a-form-item>
               <div v-if="form.frequency === 'day'" style="margin-bottom: 8px">
@@ -181,9 +183,11 @@
                   style="width: 120px; margin-bottom: 8px"
                   required
                 />
-                <span style="color: #f53f3f; margin-left: 8px"
-                  >注：计划每隔{{ form.interval_days || 1 }}天执行一次</span
-                >
+                <span style="color: #f53f3f; margin-left: 8px">{{
+                  t("taskCreate.intervalDaysNote", {
+                    days: form.interval_days || 1,
+                  })
+                }}</span>
               </div>
               <div v-if="form.frequency === 'month'" style="margin-bottom: 8px">
                 <div
@@ -235,7 +239,7 @@
               </div>
             </div>
           </template>
-          <a-form-item label="执行时间" required>
+          <a-form-item :label="t('taskCreate.executionTime')" required>
             <div style="display: flex; flex-direction: column; gap: 8px">
               <div
                 v-for="(range, idx) in form.execute_time"
@@ -256,20 +260,20 @@
                   type="text"
                   status="danger"
                   style="margin-left: 8px"
-                  >删除</a-button
+                  >{{ t("taskCreate.delete") }}</a-button
                 >
               </div>
               <a-link
                 @click="addExecuteTime"
                 style="color: #165dff; font-size: 15px"
-                >增加时间段</a-link
+                >{{ t("taskCreate.addTimeSlot") }}</a-link
               >
             </div>
           </a-form-item>
-          <a-form-item label="执行人" required>
+          <a-form-item :label="t('taskCreate.executor')" required>
             <a-select
               v-model="form.executors"
-              placeholder="请选择执行人"
+              :placeholder="t('taskCreate.executorPlaceholder')"
               allow-search
               :trigger-props="{
                 position: 'bottom',
@@ -288,10 +292,10 @@
           </a-form-item>
           <div v-if="form.is_recurring_task">
             <div style="font-size: 18px; font-weight: bold; margin-bottom: 8px">
-              节假日
+              {{ t("taskCreate.holiday") }}
             </div>
             <div style="margin-bottom: 8px; color: #4e5969; font-size: 15px">
-              排除以下节假日
+              {{ t("taskCreate.excludeHoliday") }}
             </div>
             <div
               v-for="(item, idx) in form.excluded_dates"
@@ -309,7 +313,7 @@
               />
               <a-input
                 v-model="item.explanation"
-                placeholder="请填写备注"
+                :placeholder="t('taskCreate.remark')"
                 style="
                   width: 420px;
                   background: #fff;
@@ -322,7 +326,7 @@
                 type="text"
                 status="danger"
                 style="margin-left: 8px; color: #f53f3f"
-                >删除</a-button
+                >{{ t("taskCreate.delete") }}</a-button
               >
             </div>
             <a-button
@@ -334,7 +338,7 @@
                 style="width: 12px; margin-right: 4px"
                 src="@/assets/addIcon.png"
                 alt=""
-              />添加
+              />{{ t("taskCreate.add") }}
             </a-button>
           </div>
           <div
@@ -349,10 +353,10 @@
           ></div>
           <div v-if="form.is_recurring_task">
             <div style="font-size: 18px; font-weight: bold; margin-bottom: 8px">
-              追加
+              {{ t("taskCreate.additional") }}
             </div>
             <div style="margin-bottom: 8px; color: #4e5969; font-size: 15px">
-              追加以下日期
+              {{ t("taskCreate.additionalDate") }}
             </div>
             <div
               v-for="(item, idx) in form.additional_dates"
@@ -370,7 +374,7 @@
               />
               <a-input
                 v-model="item.explanation"
-                placeholder="请填写备注"
+                :placeholder="t('taskCreate.remark')"
                 style="
                   width: 420px;
                   background: #fff;
@@ -383,7 +387,7 @@
                 type="text"
                 status="danger"
                 style="margin-left: 8px; color: #f53f3f"
-                >删除</a-button
+                >{{ t("taskCreate.delete") }}</a-button
               >
             </div>
             <a-button
@@ -395,7 +399,7 @@
                 style="width: 12px; margin-right: 4px"
                 src="@/assets/addIcon.png"
                 alt=""
-              />添加
+              />{{ t("taskCreate.add") }}
             </a-button>
           </div>
         </div>
@@ -424,6 +428,9 @@ import {
 import { Message } from "@arco-design/web-vue";
 import { useRoute, useRouter } from "vue-router";
 import dayjs from "dayjs";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
 
 const form = ref({
   id: "",
@@ -473,7 +480,7 @@ onMounted(async () => {
   } catch (e) {
     templateList.value = [];
     executorList.value = [];
-    Message.error("获取数据失败");
+    Message.error(t("common.error"));
   }
 });
 
@@ -520,7 +527,15 @@ const addAdditionalDate = () => {
 const removeAdditionalDate = (idx) => {
   form.value.additional_dates.splice(idx, 1);
 };
-const weekOptions = ["周一", "周二", "周三", "周四", "周五", "周六", "周天"];
+const weekOptions = computed(() => [
+  t("taskCreate.weekOptions.0"),
+  t("taskCreate.weekOptions.1"),
+  t("taskCreate.weekOptions.2"),
+  t("taskCreate.weekOptions.3"),
+  t("taskCreate.weekOptions.4"),
+  t("taskCreate.weekOptions.5"),
+  t("taskCreate.weekOptions.6"),
+]);
 const toggleWeek = (idx) => {
   const arr = form.value.weekdays;
   const i = arr.indexOf(idx);
@@ -532,7 +547,7 @@ const toggleWeek = (idx) => {
 const analyzeWithAI = async (name, type = "recognition_model") => {
   try {
     if (!name) {
-      Message.warning("请先输入任务名称");
+      Message.warning(t("taskCreate.inputNameFirst"));
       return;
     }
     const res = await llmRecognitionModelRequest({
@@ -541,11 +556,11 @@ const analyzeWithAI = async (name, type = "recognition_model") => {
     });
     if (res && res.data && res.data.content) {
       form.value.description = res.data.content;
-      Message.success("AI分析完成");
+      Message.success(t("taskCreate.aiAnalyzeSuccess"));
     }
   } catch (error) {
     console.error("AI analysis failed:", error);
-    Message.error("AI分析失败");
+    Message.error(t("taskCreate.aiAnalyzeFail"));
   }
 };
 
@@ -661,7 +676,7 @@ const fetchItemDetail = async (id) => {
     }
   } catch (error) {
     console.error("Failed to fetch detail:", error);
-    Message.error("获取数据失败");
+    Message.error(t("common.error"));
   }
 };
 
@@ -672,25 +687,25 @@ const handleSave = async () => {
   try {
     // 表单校验
     if (!form.value.name) {
-      Message.error("请输入任务名称");
+      Message.error(t("taskCreate.inputTaskName"));
       loading.value = false;
       return;
     }
     if (!form.value.template_id) {
-      Message.error("请选择模板");
+      Message.error(t("taskCreate.selectTemplateFirst"));
       loading.value = false;
       return;
     }
     console.log(form.value.execute_time, "form.value.execute_time");
     // 校验执行时间
     if (!form.value.execute_time || form.value.execute_time.length === 0) {
-      Message.error("请设置执行时间");
+      Message.error(t("taskCreate.setExecutionTime"));
       loading.value = false;
       return;
     }
     for (const time of form.value.execute_time) {
       if (!time.start || !time.end) {
-        Message.error("请完整设置执行时间");
+        Message.error(t("taskCreate.completeExecutionTime"));
         loading.value = false;
         return;
       }
@@ -699,24 +714,24 @@ const handleSave = async () => {
     // 如果是单次任务
     if (!form.value.is_recurring_task) {
       if (!form.value.execute_date.start) {
-        Message.error("请选择执行日期");
+        Message.error(t("taskCreate.selectExecutionDate"));
         loading.value = false;
         return;
       }
     } else {
       // 如果是周期任务，需要额外校验
       if (!form.value.execute_date.start || !form.value.execute_date.end) {
-        Message.error("请选择周期任务的开始和结束日期");
+        Message.error(t("taskCreate.selectStartEndDate"));
         loading.value = false;
         return;
       }
       if (!form.value.frequency) {
-        Message.error("请选择重复频率");
+        Message.error(t("taskCreate.selectFrequency"));
         loading.value = false;
         return;
       }
       if (form.value.frequency === "week" && form.value.weekdays.length === 0) {
-        Message.error("请选择重复的星期");
+        Message.error(t("taskCreate.selectWeekdays"));
         loading.value = false;
         return;
       }
@@ -724,7 +739,7 @@ const handleSave = async () => {
         form.value.frequency === "month" &&
         form.value.monthdays.length === 0
       ) {
-        Message.error("请选择重复的日期");
+        Message.error(t("taskCreate.selectMonthdays"));
         loading.value = false;
         return;
       }
@@ -732,13 +747,13 @@ const handleSave = async () => {
         form.value.frequency === "day" &&
         (!form.value.interval_days || form.value.interval_days < 1)
       ) {
-        Message.error("请设置正确的间隔天数");
+        Message.error(t("taskCreate.setIntervalDays"));
         loading.value = false;
         return;
       }
     }
     if (!form.value.executors) {
-      Message.error("请选择执行人");
+      Message.error(t("taskCreate.selectExecutor"));
       loading.value = false;
       return;
     }
@@ -800,11 +815,17 @@ const handleSave = async () => {
     };
 
     await saveRecognitionModel(requestData);
-    Message.success(submitData.id ? "更新成功" : "创建成功");
+    Message.success(
+      submitData.id
+        ? t("taskCreate.updateSuccess")
+        : t("taskCreate.createSuccess")
+    );
     await router.push("/task-view");
   } catch (error) {
     console.error("Save failed:", error);
-    Message.error(submitData.id ? "更新失败" : "创建失败");
+    Message.error(
+      submitData.id ? t("taskCreate.updateFail") : t("taskCreate.createFail")
+    );
   } finally {
     loading.value = false;
   }
@@ -812,7 +833,7 @@ const handleSave = async () => {
 
 const handleViewDetail = () => {
   if (!form.value.template_id) {
-    Message.warning("请先选择模板");
+    Message.warning(t("taskCreate.selectTemplateFirst"));
     return;
   }
   showModal.value = true;

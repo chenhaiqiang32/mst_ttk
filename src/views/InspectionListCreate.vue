@@ -1,7 +1,7 @@
 <template>
   <div class="object-recognition-upload-container">
     <a-card
-      title="新建模版"
+      :title="$t('inspectionCreate.title')"
       :bordered="false"
       :header-style="{
         padding: '16px 24px',
@@ -21,28 +21,28 @@
           "
           :loading="loading"
           @click="handleSaveDraft"
-          >保存为草稿</a-button
+          >{{ $t("inspectionCreate.saveDraft") }}</a-button
         >
         <a-button
           type="primary"
           style="width: 104px; border-radius: 4px"
           :loading="loading"
           @click="handleSave"
-          >保存</a-button
+          >{{ $t("inspectionCreate.save") }}</a-button
         >
       </template>
       <a-form layout="vertical" :model="form" class="upload-form">
-        <a-form-item label="模版名称" required>
+        <a-form-item :label="$t('inspectionCreate.name')" required>
           <a-input
             v-model="form.name"
-            placeholder="请输入模型名称，少于20个字符"
+            :placeholder="$t('inspectionCreate.namePlaceholder')"
             maxlength="20"
             style="width: 614px"
           />
           <span class="char-counter">{{ form.name.length }}/20</span>
         </a-form-item>
         <div class="scroll-container">
-          <a-form-item label="模版描述">
+          <a-form-item :label="$t('inspectionCreate.description')">
             <div
               style="
                 border: 1px solid #e5e6eb;
@@ -77,20 +77,20 @@
                     style="width: 72px; height: auto; margin-right: 4px"
                   />
                 </div>
-                <span style="color: #bdbdbd; font-size: 14px"
-                  >该模板适用于全部消防器材巡检</span
-                >
+                <span style="color: #bdbdbd; font-size: 14px">{{
+                  $t("inspectionCreate.descriptionTip")
+                }}</span>
               </div>
               <a-textarea
                 v-model="form.description"
-                placeholder=""
+                :placeholder="$t('inspectionCreate.descriptionPlaceholder')"
                 maxlength="300"
                 :auto-size="{ minRows: 3, maxRows: 6 }"
                 style="width: 100%; background: #fff"
               />
             </div>
           </a-form-item>
-          <a-form-item label="">
+          <a-form-item :label="$t('inspectionCreate.inspectionConfig')">
             <div
               style="
                 width: 100%;
@@ -108,19 +108,20 @@
                   margin-bottom: 8px;
                 "
               >
-                <span style="font-size: 16px; font-weight: 600; color: #1d2129"
-                  >巡检项配置</span
+                <span
+                  style="font-size: 16px; font-weight: 600; color: #1d2129"
+                  >{{ $t("inspectionCreate.inspectionConfig") }}</span
                 >
                 <a-button
                   type="primary"
-                  style="width: 120px"
+                  style="width: auto"
                   @click="
                     () => {
                       showInspectionModal = true;
                       editIndex = -1;
                     }
                   "
-                  >添加巡检项</a-button
+                  >{{ $t("inspectionCreate.addInspection") }}</a-button
                 >
               </div>
               <div
@@ -140,23 +141,23 @@
                   "
                 >
                   <div style="flex: 2; padding: 12px">
-                    巡检项
+                    {{ $t("inspectionCreate.inspectionItem") }}
                     <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
                   </div>
                   <div style="flex: 2; padding: 12px">
-                    标准值
+                    {{ $t("inspectionCreate.standardValue") }}
                     <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
                   </div>
                   <div style="flex: 1; padding: 12px">
-                    数量
+                    {{ $t("inspectionCreate.amount") }}
                     <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
                   </div>
                   <div style="flex: 3; padding: 12px">
-                    异常处理建议
+                    {{ $t("inspectionCreate.exceptionSuggestion") }}
                     <IconInfoCircle style="margin-left: 4px; color: #bdbdbd" />
                   </div>
                   <div style="width: 80px; padding: 12px; text-align: center">
-                    操作
+                    {{ $t("inspectionCreate.operation") }}
                   </div>
                 </div>
                 <template v-if="inspectionItems.length">
@@ -181,11 +182,13 @@
                       {{ item.exception_suggestion }}
                     </div>
                     <div style="width: 80px; padding: 12px; text-align: center">
-                      <a-link @click="onEditInspection(idx)">编辑</a-link>
+                      <a-link @click="onEditInspection(idx)">{{
+                        $t("inspectionCreate.edit")
+                      }}</a-link>
                       <a-link
                         style="color: #f53f3f; margin-left: 8px"
                         @click="onDeleteInspection(idx)"
-                        >删除</a-link
+                        >{{ $t("inspectionCreate.delete") }}</a-link
                       >
                     </div>
                   </div>
@@ -202,24 +205,24 @@
                       background: #fff;
                     "
                   >
-                    请添加巡检项
+                    {{ $t("inspectionCreate.noInspection") }}
                   </div>
                 </template>
               </div>
             </div>
           </a-form-item>
-          <a-form-item label="热词标签">
+          <a-form-item :label="$t('inspectionCreate.hotWords')">
             <MultiLineInput
               v-model="form.hot_words_tags"
-              title="热词标签"
-              placeholder="请输入热词标签"
+              :title="$t('inspectionCreate.hotWords')"
+              :placeholder="$t('inspectionCreate.hotWordsPlaceholder')"
             />
           </a-form-item>
           <div style="margin-top: 24px">
-            <a-form-item label="物体识别模型" required>
+            <a-form-item :label="$t('inspectionCreate.model')" required>
               <a-select
                 v-model="form.use_model_id"
-                placeholder="请选择物体识别模型"
+                :placeholder="$t('inspectionCreate.modelPlaceholder')"
                 allow-search
                 :trigger-props="{
                   position: 'bottom',
@@ -236,7 +239,7 @@
               </a-select>
             </a-form-item>
           </div>
-          <a-form-item label="报告格式设置">
+          <a-form-item :label="$t('inspectionCreate.reportSetting')">
             <div
               style="
                 background: #fafbfc;
@@ -289,18 +292,18 @@
                     margin-bottom: 18px;
                   "
                 >
-                  图片水印
+                  {{ $t("inspectionCreate.pictureWatermarkTitle") }}
                 </div>
                 <a-checkbox
                   v-model="form.is_watermark_word"
                   style="margin-bottom: 12px"
                   @change="handleWatermarkWordChange"
-                  >水印文字</a-checkbox
+                  >{{ $t("inspectionCreate.watermarkWord") }}</a-checkbox
                 >
                 <a-input
                   v-model="form.watermark_word"
                   :disabled="!form.is_watermark_word"
-                  placeholder="请输入水印文字"
+                  :placeholder="$t('inspectionCreate.watermarkWordPlaceholder')"
                   style="width: 240px; margin-left: 12px; margin-bottom: 12px"
                 />
                 <div
@@ -310,7 +313,9 @@
                     margin-bottom: 18px;
                   "
                 >
-                  <span style="width: 60px; color: #8c8c8c">不透明度</span>
+                  <span style="width: 60px; color: #8c8c8c">{{
+                    $t("inspectionCreate.opacity")
+                  }}</span>
                   <a-slider
                     v-model="form.watermark_opacity"
                     :min="0"
@@ -323,22 +328,30 @@
                 <div style="display: flex; flex-wrap: wrap; gap: 24px">
                   <div style="flex: 1; min-width: 220px">
                     <div style="font-weight: 500; margin-bottom: 8px">
-                      信息项
+                      {{ $t("inspectionCreate.infoItem") }}
                     </div>
                     <a-checkbox-group
                       v-model="watermarkSettings.infoFields"
                       direction="vertical"
                       @change="handleInfoFieldsChange"
                     >
-                      <a-checkbox value="executor">执行人</a-checkbox>
-                      <a-checkbox value="datetime">日期时间</a-checkbox>
-                      <a-checkbox value="location">位置信息</a-checkbox>
-                      <a-checkbox value="longitude">经纬度</a-checkbox>
+                      <a-checkbox value="executor">{{
+                        $t("inspectionCreate.executor")
+                      }}</a-checkbox>
+                      <a-checkbox value="datetime">{{
+                        $t("inspectionCreate.datetime")
+                      }}</a-checkbox>
+                      <a-checkbox value="location">{{
+                        $t("inspectionCreate.location")
+                      }}</a-checkbox>
+                      <a-checkbox value="longitude">{{
+                        $t("inspectionCreate.longitude")
+                      }}</a-checkbox>
                     </a-checkbox-group>
                   </div>
                   <div style="flex: 1; min-width: 220px">
                     <div style="font-weight: 500; margin-bottom: 8px">
-                      信息位置
+                      {{ $t("inspectionCreate.infoPosition") }}
                     </div>
                     <div
                       style="
@@ -381,7 +394,7 @@
                   </div>
                   <div style="flex: 2; min-width: 320px">
                     <div style="font-weight: 500; margin-bottom: 8px">
-                      水印预览
+                      {{ $t("inspectionCreate.watermarkPreview") }}
                     </div>
                     <div
                       style="
@@ -405,28 +418,28 @@
                             watermarkSettings.infoFields.includes('executor')
                           "
                         >
-                          执行人: 测试
+                          {{ $t("inspectionCreate.previewExecutor") }}
                         </div>
                         <div
                           v-if="
                             watermarkSettings.infoFields.includes('datetime')
                           "
                         >
-                          日期: 2023-06-21 12:56:23
+                          {{ $t("inspectionCreate.previewDatetime") }}
                         </div>
                         <div
                           v-if="
                             watermarkSettings.infoFields.includes('location')
                           "
                         >
-                          地址: 南京市雨花台区某某路123号
+                          {{ $t("inspectionCreate.previewLocation") }}
                         </div>
                         <div
                           v-if="
                             watermarkSettings.infoFields.includes('longitude')
                           "
                         >
-                          经纬度: 31.589N, 117.248E
+                          {{ $t("inspectionCreate.previewLongitude") }}
                         </div>
                       </div>
                       <div
@@ -464,7 +477,10 @@
                               opacity: watermarkOpacity,
                             }"
                           >
-                            {{ form.watermark_word || "水印文字" }}
+                            {{
+                              form.watermark_word ||
+                              $t("inspectionCreate.previewWord")
+                            }}
                           </div>
                         </div>
                       </div>
@@ -479,51 +495,65 @@
     </a-card>
     <a-modal
       v-model:visible="showInspectionModal"
-      title="添加巡检项"
+      :title="$t('inspectionCreate.addInspectionModal')"
       width="420px"
     >
       <a-form layout="vertical" :model="inspectionForm">
-        <a-form-item label="巡检项名称" required>
+        <a-form-item :label="$t('inspectionCreate.inspectionName')" required>
           <a-input
             v-model="inspectionForm.name"
-            placeholder="请输入巡检项名称，如烟感报警器"
+            :placeholder="$t('inspectionCreate.inspectionNamePlaceholder')"
           />
         </a-form-item>
-        <a-form-item label="标准值" required>
+        <a-form-item :label="$t('inspectionCreate.standardValue')" required>
           <a-input
             v-model="inspectionForm.standard_value"
-            placeholder="请输入标准值"
+            :placeholder="$t('inspectionCreate.standardValuePlaceholder')"
           />
         </a-form-item>
-        <a-form-item label="数量" required>
+        <a-form-item :label="$t('inspectionCreate.amount')" required>
           <a-input-number
             v-model="inspectionForm.amount"
-            placeholder="请输入数量"
+            :placeholder="$t('inspectionCreate.amountPlaceholder')"
             :min="1"
             style="width: 100%"
           />
         </a-form-item>
-        <a-form-item label="异常处理建议">
+        <a-form-item :label="$t('inspectionCreate.exceptionSuggestion')">
           <a-input
             v-model="inspectionForm.exception_suggestion"
-            placeholder="请输入异常处理建议"
-            suffix="AI分析"
+            :placeholder="$t('inspectionCreate.exceptionSuggestionPlaceholder')"
+            :suffix="$t('inspectionCreate.aiAnalyze')"
           />
         </a-form-item>
       </a-form>
       <template #footer>
-        <a-button @click="handleInspectionCancel">取消</a-button>
-        <a-button type="primary" @click="handleInspectionOk"
-          >保存并新建</a-button
-        >
+        <a-button @click="handleInspectionCancel">{{
+          $t("inspectionCreate.cancel")
+        }}</a-button>
+        <a-button type="primary" @click="handleInspectionOk">{{
+          $t("inspectionCreate.saveAndNew")
+        }}</a-button>
       </template>
     </a-modal>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, watchEffect, nextTick, onMounted, watch } from "vue";
+import {
+  ref,
+  computed,
+  watchEffect,
+  nextTick,
+  onMounted,
+  watch,
+  getCurrentInstance,
+} from "vue";
 import { IconCheck, IconInfoCircle } from "@arco-design/web-vue/es/icon";
+import { useI18n } from "vue-i18n";
+const { proxy } = getCurrentInstance();
+const $t = proxy.$t;
+const { t } = useI18n();
 import {
   getModelList,
   saveRecognitionModel,
@@ -663,7 +693,7 @@ const fileList = ref([]);
 const beforeUpload = (file) => {
   const isPt = file.name.endsWith(".pt");
   if (!isPt) {
-    $message.error("仅支持.pt格式文件");
+    Message.error($t("inspectionCreate.onlySupportPt"));
   }
   return isPt;
 };
@@ -688,15 +718,15 @@ const editIndex = ref(-1);
 
 const handleInspectionOk = () => {
   if (!inspectionForm.value.name) {
-    Message.error("请输入巡检项名称");
+    Message.error($t("inspectionCreate.inspectionNameRequired"));
     return;
   }
   if (!inspectionForm.value.standard_value) {
-    Message.error("请输入标准值");
+    Message.error($t("inspectionCreate.standardValueRequired"));
     return;
   }
   if (!inspectionForm.value.amount || inspectionForm.value.amount < 1) {
-    Message.error("请输入数量");
+    Message.error($t("inspectionCreate.amountRequired"));
     return;
   }
   if (editIndex.value > -1) {
@@ -748,12 +778,32 @@ const onDeleteInspection = (idx) => {
 const modelList = ref([]);
 
 // 添加报告设置相关的变量
-const reportOptions = ref([
-  { key: "is_inspection_table", label: "巡检表", desc: "生成巡检表" },
-  { key: "is_summary_report", label: "总结报告", desc: "生成总结报告" },
-  { key: "is_gps_record", label: "GPS记录", desc: "生成GPS轨迹记录" },
-  { key: "is_flash_memo_record", label: "实时记录", desc: "生成实时记录" },
-  { key: "is_picture_watermark", label: "图片水印", desc: "生成带水印的图片" },
+const reportOptions = computed(() => [
+  {
+    key: "is_inspection_table",
+    label: t("inspectionCreate.inspectionTable"),
+    desc: t("inspectionCreate.inspectionTableDesc"),
+  },
+  {
+    key: "is_summary_report",
+    label: t("inspectionCreate.summaryReport"),
+    desc: t("inspectionCreate.summaryReportDesc"),
+  },
+  {
+    key: "is_gps_record",
+    label: t("inspectionCreate.gpsRecord"),
+    desc: t("inspectionCreate.gpsRecordDesc"),
+  },
+  {
+    key: "is_flash_memo_record",
+    label: t("inspectionCreate.flashMemo"),
+    desc: t("inspectionCreate.flashMemoDesc"),
+  },
+  {
+    key: "is_picture_watermark",
+    label: t("inspectionCreate.pictureWatermark"),
+    desc: t("inspectionCreate.pictureWatermarkDesc"),
+  },
 ]);
 
 const reportSettings = ref({
@@ -949,7 +999,7 @@ watch(
 const analyzeWithAI = async (name, type = "recognition_model") => {
   try {
     if (!name) {
-      Message.warning("请先输入名称");
+      Message.warning($t("inspectionCreate.pleaseInputName"));
       return;
     }
     const res = await llmRecognitionModelRequest({
@@ -958,11 +1008,11 @@ const analyzeWithAI = async (name, type = "recognition_model") => {
     });
     if (res && res.data && res.data.content) {
       form.value.description = res.data.content;
-      Message.success("AI分析完成");
+      Message.success($t("inspectionCreate.aiAnalyzeSuccess"));
     }
   } catch (error) {
     console.error("AI analysis failed:", error);
-    Message.error("AI分析失败");
+    Message.error($t("inspectionCreate.aiAnalyzeFailed"));
   }
 };
 
@@ -984,7 +1034,11 @@ const submitForm = async (formData, listType) => {
   };
 
   await saveRecognitionModel(requestData);
-  Message.success(formData.id ? "更新成功" : "创建成功");
+  Message.success(
+    formData.id
+      ? $t("inspectionCreate.updateSuccess")
+      : $t("inspectionCreate.createSuccess")
+  );
 };
 
 const loading = ref(false);
@@ -993,14 +1047,14 @@ const loading = ref(false);
 const validateForm = (isDraft = false) => {
   // 基础校验 - 两个按钮都需要
   if (!form.value.name) {
-    Message.error("请输入模版名称");
+    Message.error($t("inspectionCreate.templateNameRequired"));
     return false;
   }
 
   // 非草稿模式需要额外校验
   if (!isDraft) {
     if (!form.value.use_model_id) {
-      Message.error("请选择物体识别模型");
+      Message.error($t("inspectionCreate.modelRequired"));
       return false;
     }
   }
@@ -1042,7 +1096,7 @@ const handleSaveDraft = async () => {
     await submitForm(form.value, "inspection_template");
     await router.push("/inspection-list");
   } catch (error) {
-    Message.error("保存失败");
+    Message.error($t("inspectionCreate.saveFailed"));
   } finally {
     loading.value = false;
   }
@@ -1063,7 +1117,7 @@ const handleSave = async () => {
     await submitForm(form.value, "inspection_template");
     await router.push("/inspection-list");
   } catch (error) {
-    Message.error("保存失败");
+    Message.error($t("inspectionCreate.saveFailed"));
   } finally {
     loading.value = false;
   }
@@ -1123,7 +1177,7 @@ const fetchItemDetail = async (id) => {
     }
   } catch (error) {
     console.error("Failed to fetch detail:", error);
-    Message.error("获取数据失败");
+    Message.error($t("inspectionCreate.fetchDataFailed"));
   }
 };
 
@@ -1140,7 +1194,7 @@ onMounted(async () => {
     }
   } catch (e) {
     modelList.value = [];
-    Message.error("获取数据失败");
+    Message.error($t("inspectionCreate.fetchDataFailed"));
   }
 });
 </script>

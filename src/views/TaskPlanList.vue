@@ -8,8 +8,8 @@
         :columns="columns"
         v-model:data="taskPlanData"
         v-model:pagination="pagination"
-        title="任务规划"
-        searchPlaceholder="搜索项目名称"
+        :title="t('taskPlan.title')"
+        :searchPlaceholder="t('taskPlan.searchPlaceholder')"
         :onSearch="onSearch"
         :onEdit="onEdit"
         :onDelete="onDelete"
@@ -20,19 +20,19 @@
           <a-select
             v-model="filterType"
             style="width: 120px"
-            placeholder="选择类型"
+            :placeholder="t('taskPlan.selectType')"
             @change="onFilterChange"
             allow-clear
           >
-            <a-option value="">全部</a-option>
-            <a-option value="enabled">启用中</a-option>
-            <a-option value="disabled">已暂停</a-option>
+            <a-option value="">{{ t("taskPlan.all") }}</a-option>
+            <a-option value="enabled">{{ t("taskPlan.enabled") }}</a-option>
+            <a-option value="disabled">{{ t("taskPlan.paused") }}</a-option>
           </a-select>
         </template>
         <template #operations="{ record }">
-          <a-button type="text" size="small" @click="onPlan(record)"
-            >查看任务</a-button
-          >
+          <a-button type="text" size="small" @click="onPlan(record)">{{
+            t("taskPlan.viewTask")
+          }}</a-button>
         </template>
         <template #projectInfo="{ record }">
           <div
@@ -64,9 +64,11 @@
                 record.status === 'enabled' ? 'dot-enabled' : 'dot-disabled'
               "
             ></span>
-            <span class="status-text">
-              {{ record.status === "enabled" ? "启用中" : "已暂停" }}
-            </span>
+            <span class="status-text">{{
+              record.status === "enabled"
+                ? t("taskPlan.enabled")
+                : t("taskPlan.paused")
+            }}</span>
           </span>
         </template>
       </CommonList>
@@ -75,44 +77,46 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { useRouter } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
 const router = useRouter();
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "项目信息",
+    title: t("taskPlan.column.projectInfo"),
     dataIndex: "name",
     slotName: "projectInfo",
     width: 200,
   },
   {
-    title: "项目状态",
+    title: t("taskPlan.column.status"),
     dataIndex: "status",
     slotName: "status",
     width: 220,
   },
   {
-    title: "任务总数量",
+    title: t("taskPlan.column.taskAmount"),
     dataIndex: "task_amount",
     width: 200,
     render: ({ record }) => record.task_amount || "-",
   },
   {
-    title: "任务启用数量",
+    title: t("taskPlan.column.taskEnabledAmount"),
     dataIndex: "task_enabled_amount",
     width: 240,
     render: ({ record }) => record.task_enabled_amount || "-",
   },
   {
-    title: "操作",
+    title: t("taskPlan.column.operations"),
     slotName: "operations",
     width: 150,
     fixed: "right",
   },
-];
+]);
 
 const pagination = ref({ total: 0, current: 1, pageSize: 10 });
 const taskPlanData = ref([]);

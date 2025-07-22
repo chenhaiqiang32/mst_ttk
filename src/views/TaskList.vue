@@ -4,9 +4,9 @@
       :columns="columns"
       v-model:data="data"
       v-model:pagination="pagination"
-      title="任务管理"
-      subTitle="管理和配置您的所有任务"
-      search-placeholder="搜索任务名称"
+      :title="t('taskList.title')"
+      :subTitle="t('taskList.subTitle')"
+      :search-placeholder="t('taskList.searchPlaceholder')"
       :onSearch="onSearch"
       listType="inspection_task_item"
       :filterStatus="selectedStatus"
@@ -26,17 +26,19 @@
                 <span class="date-text">{{ formattedDate }}</span>
               </div>
             </template>
-            <a-tab-pane key="today" title="今日任务" />
-            <a-tab-pane key="month" title="当月任务" />
-            <a-tab-pane key="history" title="历史任务" />
+            <a-tab-pane key="today" :title="t('taskList.tab.today')" />
+            <a-tab-pane key="month" :title="t('taskList.tab.month')" />
+            <a-tab-pane key="history" :title="t('taskList.tab.history')" />
           </a-tabs>
         </div>
       </template>
       <template #stats>
         <span class="tasklist-stats" style="margin-right: 40px">
-          总任务数：<span class="stat-blue">{{ taskAmount }}</span>
+          {{ t("taskList.totalTasks") }}：<span class="stat-blue">{{
+            taskAmount
+          }}</span>
           <span style="margin-left: 16px"
-            >已完成：<span class="stat-blue">{{
+            >{{ t("taskList.completed") }}：<span class="stat-blue">{{
               taskCompletedAmount
             }}</span></span
           >
@@ -45,7 +47,7 @@
       <template #filters>
         <a-select
           v-model="selectedProject"
-          placeholder="选择项目"
+          :placeholder="t('taskList.selectProject')"
           style="width: 140px; margin-right: 16px"
           allow-clear
         >
@@ -59,7 +61,7 @@
         </a-select>
         <a-select
           v-model="selectedStatus"
-          placeholder="任务状态"
+          :placeholder="t('taskList.status')"
           style="width: 120px; margin-right: 16px"
           allow-clear
         >
@@ -68,12 +70,12 @@
             :key="item.value"
             :value="item.value"
           >
-            {{ item.label }}
+            {{ t("taskList." + item.label) }}
           </a-option>
         </a-select>
         <a-select
           v-model="selectedExecutor"
-          placeholder="选择执行人"
+          :placeholder="t('taskList.selectExecutor')"
           style="width: 120px; margin-right: 16px"
           allow-clear
         >
@@ -100,7 +102,11 @@
                 record.task_status === 'enabled' ? '#00b42a' : '#ff4d4f',
             }"
           ></span>
-          {{ record.task_status === "enabled" ? "启用中" : "已暂停" }}
+          {{
+            record.task_status === "enabled"
+              ? t("taskList.enabled")
+              : t("taskList.paused")
+          }}
         </span>
       </template>
       <template #execute_result="{ record }">
@@ -115,15 +121,15 @@
         >
           {{
             record.execute_result === "complete"
-              ? "已完成"
+              ? t("taskList.done")
               : record.execute_result === "in_progress"
-              ? "执行中"
+              ? t("taskList.doing")
               : record.execute_result === "to_do"
-              ? "待执行"
+              ? t("taskList.todo")
               : record.execute_result === "incomplete"
-              ? "未完成"
+              ? t("taskList.incomplete")
               : record.execute_result === "paused"
-              ? "已暂停"
+              ? t("taskList.stopped")
               : ""
           }}
         </span>
@@ -137,9 +143,13 @@
           <template #content>
             <a-dropdown-menu>
               <a-doption @click="onPause(record)">{{
-                record.task_status === "enabled" ? "暂停" : "启用"
+                record.task_status === "enabled"
+                  ? t("taskList.pause")
+                  : t("taskList.enable")
               }}</a-doption>
-              <a-doption @click="onDelete(record)">删除</a-doption>
+              <a-doption @click="onDelete(record)">{{
+                t("taskList.delete")
+              }}</a-doption>
             </a-dropdown-menu>
           </template>
         </a-dropdown>
@@ -153,6 +163,8 @@ import { ref, computed, onMounted, watch } from "vue";
 import { IconCalendar } from "@arco-design/web-vue/es/icon";
 import { useRouter } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t, locale } = useI18n();
 import {
   getProjectList,
   getExecutorList,
@@ -168,33 +180,33 @@ const data = ref([]);
 const pagination = ref({ total: 0, current: 1, pageSize: 10 });
 const filterDateKeyword = ref("today");
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "项目名称",
+    title: t("taskList.column.projectName"),
     dataIndex: "project_name",
     width: 160,
     render: ({ record }) => record.project_name || "-",
   },
   {
-    title: "任务名称",
+    title: t("taskList.column.taskName"),
     dataIndex: "task_name",
     width: 180,
     render: ({ record }) => record.task_name || "-",
   },
   {
-    title: "任务描述",
+    title: t("taskList.column.taskDescription"),
     dataIndex: "task_description",
     width: 220,
     render: ({ record }) => record.task_description || "-",
   },
   {
-    title: "执行人",
+    title: t("taskList.column.executors"),
     dataIndex: "executors",
     width: 100,
     slotName: "executor",
   },
   {
-    title: "计划执行时间",
+    title: t("taskList.column.planTime"),
     dataIndex: "plan_execute_date",
     slotName: "planTime",
     width: 180,
@@ -210,24 +222,29 @@ const columns = [
     },
   },
   {
-    title: "任务状态",
+    title: t("taskList.column.status"),
     dataIndex: "task_status",
     slotName: "task_status",
     width: 100,
   },
   {
-    title: "执行结果",
+    title: t("taskList.column.result"),
     dataIndex: "execute_result",
     slotName: "execute_result",
     width: 100,
   },
-  { title: "操作", slotName: "operations", width: 100, fixed: "right" },
-];
+  {
+    title: t("taskList.column.operations"),
+    slotName: "operations",
+    width: 100,
+    fixed: "right",
+  },
+]);
 
 const projectOptions = ref([]);
 const statusOptions = ref([
-  { label: "启用中", value: "enabled" },
-  { label: "已暂停", value: "disabled" },
+  { label: "enabled", value: "enabled" },
+  { label: "paused", value: "disabled" },
 ]);
 const executorOptions = ref([]);
 
@@ -301,11 +318,14 @@ const statusColor = (status) => {
 };
 function updateDate() {
   const now = new Date();
-  const weekMap = ["日", "一", "二", "三", "四", "五", "六"];
+  const weekDay = t(`common.weekdays.${now.getDay()}`);
   formattedDate.value = `${now.getFullYear()}-${
     now.getMonth() + 1
-  }-${now.getDate()} 周${weekMap[now.getDay()]}`;
+  }-${now.getDate()} ${t("common.week")}${weekDay}`;
 }
+watch(locale, () => {
+  updateDate();
+});
 onMounted(async () => {
   updateDate();
   setInterval(updateDate, 1000 * 60);

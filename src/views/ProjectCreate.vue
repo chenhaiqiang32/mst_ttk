@@ -1,7 +1,7 @@
 <template>
   <div class="project-create-container">
     <a-card
-      title="新建项目"
+      :title="$t('projectCreate.title')"
       :bordered="false"
       :header-style="{
         padding: '16px 24px',
@@ -15,7 +15,7 @@
           style="width: 104px; border-radius: 4px"
           :loading="loading"
           @click="onSubmit"
-          >保存</a-button
+          >{{ $t("projectCreate.save") }}</a-button
         >
       </template>
       <a-form
@@ -25,39 +25,43 @@
         :rules="rules"
       >
         <ScrollContainer height="calc(100vh - 240px)" padding="0 16px 24px 0">
-          <a-form-item label="项目名称" required>
+          <a-form-item :label="$t('projectCreate.name')" required>
             <a-input
               v-model="form.name"
-              placeholder="请输入项目名称，少于20个字符"
+              :placeholder="$t('projectCreate.namePlaceholder')"
               maxlength="20"
               style="width: 614px"
             />
             <span class="char-counter">{{ form.name.length }}/20</span>
           </a-form-item>
-          <a-form-item label="甲方联系人">
+          <a-form-item :label="$t('projectCreate.client')">
             <div style="display: flex; gap: 16px; width: 614px">
               <div style="flex: 1; display: flex; align-items: center">
-                <span style="width: 48px">姓名</span>
+                <span style="width: 48px">{{
+                  $t("projectCreate.clientName")
+                }}</span>
                 <a-input
                   v-model="form.client_name"
-                  placeholder="请输入姓名"
+                  :placeholder="$t('projectCreate.clientNamePlaceholder')"
                   style="flex: 1"
                 />
               </div>
               <div style="flex: 1; display: flex; align-items: center">
-                <span style="width: 48px">手机号</span>
+                <span style="width: 48px">{{
+                  $t("projectCreate.clientContact")
+                }}</span>
                 <a-input
                   v-model="form.client_contact"
-                  placeholder="请输入手机号"
+                  :placeholder="$t('projectCreate.clientContactPlaceholder')"
                   style="flex: 1"
                 />
               </div>
             </div>
           </a-form-item>
-          <a-form-item label="项目经理" required>
+          <a-form-item :label="$t('projectCreate.manager')" required>
             <a-select
               v-model="form.project_manager"
-              placeholder="请选择项目经理"
+              :placeholder="$t('projectCreate.managerPlaceholder')"
               style="width: 614px"
             >
               <a-option
@@ -69,14 +73,14 @@
               </a-option>
             </a-select>
           </a-form-item>
-          <a-form-item label="项目地点" required>
+          <a-form-item :label="$t('projectCreate.location')" required>
             <a-input
               v-model="form.location"
-              placeholder="请输入项目地址"
+              :placeholder="$t('projectCreate.locationPlaceholder')"
               style="width: 614px"
             />
           </a-form-item>
-          <a-form-item label="项目描述">
+          <a-form-item :label="$t('projectCreate.description')">
             <div
               style="
                 border: 1px solid #e5e6eb;
@@ -111,26 +115,26 @@
                     @click="onAIAnalyze"
                   />
                 </div>
-                <span style="color: #bdbdbd; font-size: 14px"
-                  >请简单描述项目内容，不超过300个字符</span
-                >
+                <span style="color: #bdbdbd; font-size: 14px">{{
+                  $t("projectCreate.descriptionTip")
+                }}</span>
               </div>
               <a-textarea
                 v-model="form.description"
-                placeholder="请输入项目描述，不超过300个字符"
+                :placeholder="$t('projectCreate.descriptionPlaceholder')"
                 maxlength="300"
                 :auto-size="{ minRows: 3, maxRows: 6 }"
                 style="width: 100%; background: #fff"
               />
             </div>
           </a-form-item>
-          <a-form-item label="是否启用" required>
+          <a-form-item :label="$t('projectCreate.status')" required>
             <a-switch
               v-model="form.status"
               :checked-value="'enabled'"
               :unchecked-value="'disabled'"
-              checked-children="启用"
-              un-checked-children="禁用"
+              :checked-children="$t('projectCreate.enabled')"
+              :un-checked-children="$t('projectCreate.disabled')"
             />
           </a-form-item>
         </ScrollContainer>
@@ -140,9 +144,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, getCurrentInstance } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { Message } from "@arco-design/web-vue";
+const { proxy } = getCurrentInstance();
+const $t = proxy.$t;
+import { useI18n } from "vue-i18n";
 import {
   llmRecognitionModelRequest,
   saveRecognitionModel,
@@ -177,18 +184,20 @@ const form = ref({
 // 添加表单校验规则
 const rules = {
   name: [
-    { required: true, message: "请输入项目名称" },
-    { maxLength: 20, message: "项目名称不能超过20个字符" },
+    { required: true, message: $t("projectCreate.nameRequired") },
+    { maxLength: 20, message: $t("projectCreate.nameMaxLength") },
   ],
-  project_manager: [{ required: true, message: "请选择项目经理" }],
-  location: [{ required: true, message: "请输入项目地点" }],
+  project_manager: [
+    { required: true, message: $t("projectCreate.managerRequired") },
+  ],
+  location: [{ required: true, message: $t("projectCreate.locationRequired") }],
   client_contact: [
     {
       validator: (value) => {
         if (!value) return true;
         return /^1[3-9]\d{9}$/.test(value);
       },
-      message: "请输入正确的手机号格式",
+      message: $t("projectCreate.clientContactFormat"),
     },
   ],
 };
@@ -215,7 +224,7 @@ const fetchItemDetail = async (id) => {
     }
   } catch (error) {
     console.error("Failed to fetch detail:", error);
-    Message.error("获取数据失败");
+    Message.error($t("projectCreate.fetchDetailFailed"));
   }
 };
 
@@ -232,7 +241,7 @@ onMounted(async () => {
     }
   } catch (e) {
     projectManagers.value = [];
-    Message.error("获取数据失败");
+    Message.error($t("projectCreate.fetchDataFailed"));
   }
 });
 
@@ -248,13 +257,17 @@ const submitForm = async (formData, listType) => {
   };
 
   await saveRecognitionModel(requestData);
-  Message.success(formData.id ? "更新成功" : "创建成功");
+  Message.success(
+    formData.id
+      ? $t("projectCreate.updateSuccess")
+      : $t("projectCreate.createSuccess")
+  );
 };
 
 const analyzeWithAI = async (name, type = "inspection_project") => {
   try {
     if (!name) {
-      Message.warning("请先输入项目名称");
+      Message.warning($t("projectCreate.aiAnalyzeNameEmpty"));
       return;
     }
     const res = await llmRecognitionModelRequest({
@@ -263,11 +276,11 @@ const analyzeWithAI = async (name, type = "inspection_project") => {
     });
     if (res && res.data && res.data.content) {
       form.value.description = res.data.content;
-      Message.success("AI分析完成");
+      Message.success($t("projectCreate.aiAnalyzeSuccess"));
     }
   } catch (error) {
     console.error("AI分析失败:", error);
-    Message.error("AI分析失败");
+    Message.error($t("projectCreate.aiAnalyzeFailed"));
   }
 };
 
@@ -281,27 +294,27 @@ const onSubmit = async () => {
   try {
     // 表单校验
     if (!form.value.name) {
-      Message.error("请输入项目名称");
+      Message.error($t("projectCreate.nameEmpty"));
       return;
     }
     if (!form.value.project_manager) {
-      Message.error("请选择项目经理");
+      Message.error($t("projectCreate.managerEmpty"));
       return;
     }
     if (!form.value.location) {
-      Message.error("请输入项目地点");
+      Message.error($t("projectCreate.locationEmpty"));
       return;
     }
     // 手机号验证
     if (!validatePhone(form.value.client_contact)) {
-      Message.error("请输入正确的手机号格式");
+      Message.error($t("projectCreate.clientContactFormat"));
       return;
     }
     await submitForm(form.value, "inspection_project");
     await router.push("/project-list");
   } catch (error) {
     console.error("Save failed:", error);
-    Message.error("保存失败");
+    Message.error($t("projectCreate.saveFailed"));
   } finally {
     loading.value = false;
   }

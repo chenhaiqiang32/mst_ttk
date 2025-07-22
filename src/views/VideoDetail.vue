@@ -57,7 +57,7 @@
             </div>
             <div class="menu_btn">
               <img :src="menuIcon" />
-              <span>章节</span>
+              <span>{{ t("videoDetail.chapter") }}</span>
             </div>
             <div class="video_list">
               <div
@@ -116,7 +116,7 @@
                       :preview="false"
                     ></a-image>
                   </div>
-                  <span>转写</span>
+                  <span>{{ t("videoDetail.transcribe") }}</span>
                 </div>
 
                 <div
@@ -139,7 +139,7 @@
                       :preview="false"
                     ></a-image>
                   </div>
-                  <span>重要时刻</span>
+                  <span>{{ t("videoDetail.importantMoment") }}</span>
                 </div>
                 <div
                   :class="['menu_item', selectShowView === 4 ? 'select' : '']"
@@ -161,7 +161,7 @@
                       :preview="false"
                     ></a-image>
                   </div>
-                  <span>重要数据</span>
+                  <span>{{ t("videoDetail.importantData") }}</span>
                 </div>
                 <div
                   :class="['menu_item', selectShowView === 5 ? 'select' : '']"
@@ -183,7 +183,7 @@
                       :preview="false"
                     ></a-image>
                   </div>
-                  <span>抓拍</span>
+                  <span>{{ t("videoDetail.snapshot") }}</span>
                 </div>
               </div>
               <img
@@ -289,7 +289,7 @@
               <div v-if="showNoData" class="show_container">
                 <div class="no_data">
                   <a-image :width="38" :height="38" :src="NoData"></a-image>
-                  <span>暂无数据</span>
+                  <span>{{ t("videoDetail.noData") }}</span>
                 </div>
               </div>
             </div>
@@ -308,6 +308,8 @@ import MyVideo from "../components/MyVideo.vue";
 import { getVideoDetails } from "../api/auth";
 import { IconLeft } from "@arco-design/web-vue/es/icon";
 import ScrollContainer from "../components/ScrollContainer.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
 // Import assets
 import NoData from "../assets/video/no_data.png";
@@ -643,7 +645,7 @@ onMounted(async () => {
   line-height: 30px;
   color: #333333;
   border-bottom: 2px solid transparent;
-  margin-right: 24px;
+  margin-right: 12px;
   margin-bottom: 12px;
   cursor: pointer;
 }

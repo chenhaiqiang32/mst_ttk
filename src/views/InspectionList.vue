@@ -5,8 +5,8 @@
       :columns="columns"
       v-model:data="inspectionData"
       v-model:pagination="pagination"
-      title="我的模板"
-      searchPlaceholder="搜索巡检名称"
+      :title="t('inspection.title')"
+      :searchPlaceholder="t('inspection.searchPlaceholder')"
       :onSearch="onSearch"
       :onEdit="onEdit"
       :onDelete="onDelete"
@@ -17,24 +17,32 @@
         <a-select
           v-model="filterType"
           style="width: 120px"
-          placeholder="选择状态"
+          :placeholder="t('inspection.selectStatus')"
           @change="onFilterChange"
         >
-          <a-option value="">全部</a-option>
-          <a-option value="draft">草稿</a-option>
-          <a-option value="enabled">正式模版</a-option>
+          <a-option value="">{{ t("inspection.all") }}</a-option>
+          <a-option value="draft">{{ t("inspection.draft") }}</a-option>
+          <a-option value="enabled">{{ t("inspection.enabled") }}</a-option>
         </a-select>
       </template>
       <template #extra>
-        <a-button type="primary" @click="onCreateInspection">创建巡检</a-button>
+        <a-button type="primary" @click="onCreateInspection">{{
+          t("inspection.create")
+        }}</a-button>
       </template>
       <template #operations="{ record }">
         <a-dropdown trigger="click">
           <a-button type="text" size="small">...</a-button>
           <template #content>
-            <a-doption @click="onCopy(record)">创建副本</a-doption>
-            <a-doption @click="onEdit(record)">编辑</a-doption>
-            <a-doption @click="onDelete(record)">删除</a-doption>
+            <a-doption @click="onCopy(record)">{{
+              t("inspection.copy")
+            }}</a-doption>
+            <a-doption @click="onEdit(record)">{{
+              t("common.edit")
+            }}</a-doption>
+            <a-doption @click="onDelete(record)">{{
+              t("common.delete")
+            }}</a-doption>
           </template>
         </a-dropdown>
       </template>
@@ -45,7 +53,11 @@
             fontWeight: record.status === 'enabled' ? 500 : 400,
           }"
         >
-          {{ record.status === "enabled" ? "正式模版" : "草稿" }}
+          {{
+            record.status === "enabled"
+              ? t("inspection.enabled")
+              : t("inspection.draft")
+          }}
         </span>
       </template>
     </CommonList>
@@ -53,9 +65,11 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { useRouter } from "vue-router";
 import CommonList from "@/components/CommonList.vue";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 import {
   Button as AButton,
   Select as ASelect,
@@ -67,38 +81,38 @@ import {
 
 const commonListRef = ref(null);
 
-const columns = [
+const columns = computed(() => [
   {
-    title: "模型名称",
+    title: t("inspection.column.name"),
     dataIndex: "name",
     width: 160,
     render: ({ record }) => record.name || "-",
   },
   {
-    title: "模版描述",
+    title: t("inspection.column.description"),
     dataIndex: "description",
     width: 280,
     render: ({ record }) => record.description || "-",
   },
   {
-    title: "类型",
+    title: t("inspection.column.status"),
     dataIndex: "status",
     width: 160,
     slotName: "status",
   },
   {
-    title: "创建时间",
+    title: t("inspection.column.createTime"),
     dataIndex: "create_time",
     width: 160,
     render: ({ record }) => record.create_time || "-",
   },
   {
-    title: "操作",
+    title: t("inspection.column.operations"),
     slotName: "operations",
     width: 150,
     fixed: "right",
   },
-];
+]);
 
 const pagination = ref({ current: 1, pageSize: 10, total: 0 });
 const inspectionData = ref([]);
