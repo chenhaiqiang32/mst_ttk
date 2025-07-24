@@ -603,7 +603,6 @@ watch(showARModal, async (newVal) => {
             @menu-item-click="onMenuItemClick"
             @sub-menu-click="subMenuClick"
             show-collapse-button
-            breakpoint="xl"
             @collapse="onCollapse"
             :collapsed="collapsed"
           >
