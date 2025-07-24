@@ -398,7 +398,7 @@ const setLang = (lang) => {
 // todo 主应用接受切换语言时
 onMounted(async () => {
   if (isWujie.value) {
-    window?.$wujie?.bus?.$on('CHANGE_LOCAL', (mainAppLocale) => {
+    window?.$wujie?.bus?.$on("CHANGE_LOCAL", (mainAppLocale) => {
       locale.value = mainAppLocale;
     });
   }
@@ -618,13 +618,27 @@ watch(showARModal, async (newVal) => {
                   }"
                 />
               </template>
-              <template #title>{{ t("app.resourceManagement") }}</template>
-              <a-menu-item key="object-recognition">{{
-                t("app.objectRecognition")
-              }}</a-menu-item>
-              <a-menu-item key="inspection-list">{{
-                t("app.inspectionTemplate")
-              }}</a-menu-item>
+              <template #title>
+                <a-tooltip :content="t('app.resourceManagement')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.resourceManagement")
+                  }}</span>
+                </a-tooltip>
+              </template>
+              <a-menu-item key="object-recognition">
+                <a-tooltip :content="t('app.objectRecognition')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.objectRecognition")
+                  }}</span>
+                </a-tooltip>
+              </a-menu-item>
+              <a-menu-item key="inspection-list">
+                <a-tooltip :content="t('app.inspectionTemplate')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.inspectionTemplate")
+                  }}</span>
+                </a-tooltip>
+              </a-menu-item>
             </a-sub-menu>
             <a-menu-item key="project-list">
               <template #icon>
@@ -635,7 +649,11 @@ watch(showARModal, async (newVal) => {
                   }"
                 />
               </template>
-              {{ t("app.projectManagement") }}
+              <a-tooltip :content="t('app.projectManagement')">
+                <span class="menu-title-ellipsis">{{
+                  t("app.projectManagement")
+                }}</span>
+              </a-tooltip>
             </a-menu-item>
             <a-sub-menu key="task-manage">
               <template #icon>
@@ -651,14 +669,34 @@ watch(showARModal, async (newVal) => {
                   }"
                 />
               </template>
-              <template #title>{{ t("app.taskManagement") }}</template>
-              <a-menu-item key="task-plan-list">{{
-                t("app.taskPlanning")
-              }}</a-menu-item>
-              <a-menu-item key="task-list">{{ t("app.taskList") }}</a-menu-item>
-              <a-menu-item key="execution-record">{{
-                t("app.executionRecord")
-              }}</a-menu-item>
+              <template #title>
+                <a-tooltip :content="t('app.taskManagement')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.taskManagement")
+                  }}</span>
+                </a-tooltip>
+              </template>
+              <a-menu-item key="task-plan-list">
+                <a-tooltip :content="t('app.taskPlanning')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.taskPlanning")
+                  }}</span>
+                </a-tooltip>
+              </a-menu-item>
+              <a-menu-item key="task-list">
+                <a-tooltip :content="t('app.taskList')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.taskList")
+                  }}</span>
+                </a-tooltip>
+              </a-menu-item>
+              <a-menu-item key="execution-record">
+                <a-tooltip :content="t('app.executionRecord')">
+                  <span class="menu-title-ellipsis">{{
+                    t("app.executionRecord")
+                  }}</span>
+                </a-tooltip>
+              </a-menu-item>
             </a-sub-menu>
             <div class="custom-sider-divider"></div>
           </a-menu>
@@ -1086,5 +1124,13 @@ watch(showARModal, async (newVal) => {
   font-size: 16px;
   color: #222;
   text-align: center;
+}
+.menu-title-ellipsis {
+  display: inline-block;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
 }
 </style>
