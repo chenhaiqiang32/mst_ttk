@@ -44,7 +44,7 @@
                   style="
                     display: flex;
                     align-items: center;
-                    width: 73px;
+                    width: auto;
                     height: 24px;
                     border-radius: 4px;
                     color: #2468f2;
@@ -57,10 +57,10 @@
                   "
                 >
                   <img
-                    src="@/assets/aifenxi.png"
+                    :src="aifenxiImg"
                     alt=""
                     class="aifenxi-icon"
-                    style="width: 72px; height: auto; margin-right: 4px"
+                    style="height: 24px; width: auto; margin-right: 4px"
                     @click="onAIAnalyze"
                   />
                 </div>
@@ -156,6 +156,8 @@ import { useRouter, useRoute } from "vue-router";
 import { useLoadingStore } from "../stores/loading";
 import MultiLineInput from "@/components/MultiLineInput.vue";
 import { v4 as uuid } from "uuid";
+import aifenxiPng from "@/assets/aifenxi.png";
+import aifenxiEnPng from "@/assets/aifenxi_en.png";
 
 const router = useRouter();
 const route = useRoute();
@@ -485,6 +487,11 @@ onMounted(async () => {
     await fetchItemDetail(route.query.id);
   }
 });
+
+const { locale } = useI18n();
+const aifenxiImg = computed(() =>
+  locale.value === "en-US" ? aifenxiEnPng : aifenxiPng
+);
 </script>
 
 <style scoped>

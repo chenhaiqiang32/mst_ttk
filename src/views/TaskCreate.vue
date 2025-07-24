@@ -94,7 +94,7 @@
                   style="
                     display: flex;
                     align-items: center;
-                    width: 73px;
+                    width: auto;
                     height: 24px;
                     border-radius: 4px;
                     color: #2468f2;
@@ -107,11 +107,11 @@
                   "
                 >
                   <img
-                    src="@/assets/aifenxi.png"
+                    :src="aifenxiImg"
                     alt=""
                     class="aifenxi-icon"
+                    style="height: 24px; width: auto; margin-right: 4px"
                     @click="onAIAnalyze"
-                    style="width: 72px; height: auto; margin-right: 4px"
                   />
                 </div>
                 <span style="color: #bdbdbd; font-size: 14px">{{
@@ -429,8 +429,11 @@ import { Message } from "@arco-design/web-vue";
 import { useRoute, useRouter } from "vue-router";
 import dayjs from "dayjs";
 import { useI18n } from "vue-i18n";
+import aifenxiPng from "@/assets/aifenxi.png";
+import aifenxiEnPng from "@/assets/aifenxi_en.png";
 
 const { t } = useI18n();
+const { locale } = useI18n();
 
 const form = ref({
   id: "",
@@ -457,6 +460,10 @@ const executorList = ref([]);
 const route = useRoute();
 const router = useRouter();
 const loading = ref(false);
+
+const aifenxiImg = computed(() =>
+  locale.value === "en-US" ? aifenxiEnPng : aifenxiPng
+);
 
 onMounted(async () => {
   // 处理路由参数
