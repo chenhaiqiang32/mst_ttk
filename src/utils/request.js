@@ -57,12 +57,14 @@ service.interceptors.response.use(
     closeLoading();
 
     const res = response.data;
-    console.log(res, "response.data");
     // You can customize this based on your API response structure
     if (res.code && res.code !== 200) {
       if (res.code === 401 || res.code === 20401 || res.code === 20408) {
         if (!isWujie()) {
-          request401(res);
+          // request401(res);
+          localStorage.removeItem("token");
+          localStorage.removeItem("refreshToken");
+          router.push("/login");
         }
       } else {
         Message.error(res.message || "Error");
@@ -76,11 +78,14 @@ service.interceptors.response.use(
 
     if (error.response && error.response.status === 401) {
       if (isWujie()) {
-        window?.$wujie?.bus?.$emit('REPEAT_LOGIN', {
-          name: 'login',
-        })
+        window?.$wujie?.bus?.$emit("REPEAT_LOGIN", {
+          name: "login",
+        });
       } else {
-        request401(error);
+        // request401(error);
+        localStorage.removeItem("token");
+        localStorage.removeItem("refreshToken");
+        router.push("/login");
       }
     }
 
