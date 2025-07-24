@@ -619,21 +619,30 @@ watch(showARModal, async (newVal) => {
                 />
               </template>
               <template #title>
-                <a-tooltip :content="t('app.resourceManagement')">
+                <a-tooltip
+                  :content="t('app.resourceManagement')"
+                  position="right"
+                >
                   <span class="menu-title-ellipsis">{{
                     t("app.resourceManagement")
                   }}</span>
                 </a-tooltip>
               </template>
               <a-menu-item key="object-recognition">
-                <a-tooltip :content="t('app.objectRecognition')">
+                <a-tooltip
+                  :content="t('app.objectRecognition')"
+                  position="right"
+                >
                   <span class="menu-title-ellipsis">{{
                     t("app.objectRecognition")
                   }}</span>
                 </a-tooltip>
               </a-menu-item>
               <a-menu-item key="inspection-list">
-                <a-tooltip :content="t('app.inspectionTemplate')">
+                <a-tooltip
+                  :content="t('app.inspectionTemplate')"
+                  position="right"
+                >
                   <span class="menu-title-ellipsis">{{
                     t("app.inspectionTemplate")
                   }}</span>
@@ -649,7 +658,7 @@ watch(showARModal, async (newVal) => {
                   }"
                 />
               </template>
-              <a-tooltip :content="t('app.projectManagement')">
+              <a-tooltip :content="t('app.projectManagement')" position="right">
                 <span class="menu-title-ellipsis">{{
                   t("app.projectManagement")
                 }}</span>
@@ -677,21 +686,21 @@ watch(showARModal, async (newVal) => {
                 </a-tooltip>
               </template>
               <a-menu-item key="task-plan-list">
-                <a-tooltip :content="t('app.taskPlanning')">
+                <a-tooltip :content="t('app.taskPlanning')" position="right">
                   <span class="menu-title-ellipsis">{{
                     t("app.taskPlanning")
                   }}</span>
                 </a-tooltip>
               </a-menu-item>
               <a-menu-item key="task-list">
-                <a-tooltip :content="t('app.taskList')">
+                <a-tooltip :content="t('app.taskList')" position="right">
                   <span class="menu-title-ellipsis">{{
                     t("app.taskList")
                   }}</span>
                 </a-tooltip>
               </a-menu-item>
               <a-menu-item key="execution-record">
-                <a-tooltip :content="t('app.executionRecord')">
+                <a-tooltip :content="t('app.executionRecord')" position="right">
                   <span class="menu-title-ellipsis">{{
                     t("app.executionRecord")
                   }}</span>
