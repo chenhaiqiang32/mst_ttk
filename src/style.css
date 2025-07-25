@@ -129,6 +129,14 @@
   background: #c9cdd4;
 }
 
+/* Remove black outline/focus ring from a-button (Arco) globally */
+.arco-btn:focus,
+.arco-btn:active,
+.arco-btn:hover {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 a {
   font-weight: 500;
   color: #646cff;

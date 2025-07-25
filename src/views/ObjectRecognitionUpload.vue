@@ -44,7 +44,7 @@
                   style="
                     display: flex;
                     align-items: center;
-                    width: 73px;
+                    width: auto;
                     height: 24px;
                     border-radius: 4px;
                     color: #2468f2;
@@ -57,10 +57,10 @@
                   "
                 >
                   <img
-                    src="@/assets/aifenxi.png"
+                    :src="aifenxiImg"
                     alt=""
                     class="aifenxi-icon"
-                    style="width: 72px; height: auto; margin-right: 4px"
+                    style="height: 24px; width: auto; margin-right: 4px"
                     @click="onAIAnalyze"
                   />
                 </div>
@@ -156,6 +156,8 @@ import { useRouter, useRoute } from "vue-router";
 import { useLoadingStore } from "../stores/loading";
 import MultiLineInput from "@/components/MultiLineInput.vue";
 import { v4 as uuid } from "uuid";
+import aifenxiPng from "@/assets/aifenxi.png";
+import aifenxiEnPng from "@/assets/aifenxi_en.png";
 
 const router = useRouter();
 const route = useRoute();
@@ -235,10 +237,10 @@ const handleBinChange = async (_, returnObject) => {
       },
     ];
     form.value.model_bin_file_url = result.Location;
-    Message.success($t("objectUpload.binUploadSuccess"));
+    Message.success(t("objectUpload.binUploadSuccess"));
   } catch (error) {
     console.error("Upload failed:", error);
-    Message.error($t("objectUpload.binUploadFail"));
+    Message.error(t("objectUpload.binUploadFail"));
     binFileList.value = [];
     form.value.model_bin_file_url = "";
   } finally {
@@ -278,10 +280,10 @@ const handleParamChange = async (_, returnObject) => {
       },
     ];
     form.value.model_param_file_url = result.Location;
-    Message.success($t("objectUpload.paramUploadSuccess"));
+    Message.success(t("objectUpload.paramUploadSuccess"));
   } catch (error) {
     console.error("Upload failed:", error);
-    Message.error($t("objectUpload.paramUploadFail"));
+    Message.error(t("objectUpload.paramUploadFail"));
     paramFileList.value = [];
     form.value.model_param_file_url = "";
   } finally {
@@ -292,7 +294,7 @@ const handleParamChange = async (_, returnObject) => {
 const beforeUploadBin = (file) => {
   const isBin = file.name.endsWith(".bin");
   if (!isBin) {
-    Message.error($t("objectUpload.onlyBin"));
+    Message.error(t("objectUpload.onlyBin"));
   }
   return isBin;
 };
@@ -300,7 +302,7 @@ const beforeUploadBin = (file) => {
 const beforeUploadParam = (file) => {
   const isParam = file.name.endsWith(".param");
   if (!isParam) {
-    Message.error($t("objectUpload.onlyParam"));
+    Message.error(t("objectUpload.onlyParam"));
   }
   return isParam;
 };
@@ -310,7 +312,7 @@ const customRequest = async ({ file, onSuccess, onError }) => {};
 const analyzeWithAI = async (name, type = "recognition_model") => {
   try {
     if (!name) {
-      Message.warning($t("objectUpload.inputNameFirst"));
+      Message.warning(t("objectUpload.inputNameFirst"));
       return;
     }
     const res = await llmRecognitionModelRequest({
@@ -319,11 +321,11 @@ const analyzeWithAI = async (name, type = "recognition_model") => {
     });
     if (res && res.data && res.data.content) {
       form.value.description = res.data.content;
-      Message.success($t("objectUpload.aiAnalyzeSuccess"));
+      Message.success(t("objectUpload.aiAnalyzeSuccess"));
     }
   } catch (error) {
     console.error("AI analysis failed:", error);
-    Message.error($t("objectUpload.aiAnalyzeFail"));
+    Message.error(t("objectUpload.aiAnalyzeFail"));
   }
 };
 
@@ -340,19 +342,19 @@ const onSubmit = async () => {
   try {
     // Validate required fields
     if (!form.value.name) {
-      Message.error($t("objectUpload.inputModelName"));
+      Message.error(t("objectUpload.inputModelName"));
       return;
     }
     if (!form.value.objects_labels.length) {
-      Message.error($t("objectUpload.inputObjectLabels"));
+      Message.error(t("objectUpload.inputObjectLabels"));
       return;
     }
     if (!form.value.model_bin_file_url) {
-      Message.error($t("objectUpload.uploadBinFile"));
+      Message.error(t("objectUpload.uploadBinFile"));
       return;
     }
     if (!form.value.model_param_file_url) {
-      Message.error($t("objectUpload.uploadParamFile"));
+      Message.error(t("objectUpload.uploadParamFile"));
       return;
     }
 
@@ -396,16 +398,16 @@ const onSubmit = async () => {
     await saveRecognitionModel(requestData);
     Message.success(
       form.value.id
-        ? $t("objectUpload.updateSuccess")
-        : $t("objectUpload.createSuccess")
+        ? t("objectUpload.updateSuccess")
+        : t("objectUpload.createSuccess")
     );
     await router.push("/object-recognition");
   } catch (error) {
     console.error("Save failed:", error);
     Message.error(
       form.value.id
-        ? $t("objectUpload.updateFail")
-        : $t("objectUpload.createFail")
+        ? t("objectUpload.updateFail")
+        : t("objectUpload.createFail")
     );
   } finally {
     loading.value = false;
@@ -473,7 +475,7 @@ const fetchItemDetail = async (id) => {
     }
   } catch (error) {
     console.error("Failed to fetch detail:", error);
-    Message.error($t("objectUpload.fetchFail"));
+    Message.error(t("objectUpload.fetchFail"));
   }
 };
 
@@ -485,6 +487,11 @@ onMounted(async () => {
     await fetchItemDetail(route.query.id);
   }
 });
+
+const { t, locale } = useI18n();
+const aifenxiImg = computed(() =>
+  locale.value === "en-US" ? aifenxiEnPng : aifenxiPng
+);
 </script>
 
 <style scoped>
@@ -498,6 +505,14 @@ onMounted(async () => {
   text-align: left;
   font-style: normal;
   text-transform: none;
+}
+
+/* Remove black outline/focus ring from a-button on focus/active/hover */
+:deep(.arco-btn:focus),
+:deep(.arco-btn:active),
+:deep(.arco-btn:hover) {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .upload-form {

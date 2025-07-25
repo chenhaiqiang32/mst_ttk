@@ -95,7 +95,7 @@
                   style="
                     display: flex;
                     align-items: center;
-                    width: 73px;
+                    width: auto;
                     height: 24px;
                     border-radius: 4px;
                     color: #2468f2;
@@ -108,10 +108,10 @@
                   "
                 >
                   <img
-                    src="@/assets/aifenxi.png"
+                    :src="aifenxiImg"
                     alt="AI分析"
                     class="aifenxi-icon"
-                    style="width: 72px; height: auto; margin-right: 4px"
+                    style="height: 24px; width: auto; margin-right: 4px"
                     @click="onAIAnalyze"
                   />
                 </div>
@@ -144,7 +144,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, getCurrentInstance } from "vue";
+import { ref, onMounted, getCurrentInstance, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { Message } from "@arco-design/web-vue";
 const { proxy } = getCurrentInstance();
@@ -158,6 +158,8 @@ import {
 } from "@/api/auth";
 import request from "@/utils/request";
 import ScrollContainer from "@/components/ScrollContainer.vue";
+import aifenxiPng from "@/assets/aifenxi.png";
+import aifenxiEnPng from "@/assets/aifenxi_en.png";
 
 const router = useRouter();
 const route = useRoute();
@@ -203,6 +205,11 @@ const rules = {
 };
 
 const projectManagers = ref([]);
+
+const { locale } = useI18n();
+const aifenxiImg = computed(() =>
+  locale.value === "en-US" ? aifenxiEnPng : aifenxiPng
+);
 
 // 添加获取详情的函数
 const fetchItemDetail = async (id) => {

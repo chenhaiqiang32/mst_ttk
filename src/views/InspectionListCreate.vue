@@ -57,7 +57,7 @@
                   style="
                     display: flex;
                     align-items: center;
-                    width: 73px;
+                    width: auto;
                     height: 24px;
                     border-radius: 4px;
                     color: #2468f2;
@@ -70,11 +70,11 @@
                   "
                 >
                   <img
-                    src="@/assets/aifenxi.png"
+                    :src="aifenxiImg"
                     alt=""
                     class="aifenxi-icon"
+                    style="height: 24px; width: auto; margin-right: 4px"
                     @click="onAIAnalyze"
-                    style="width: 72px; height: auto; margin-right: 4px"
                   />
                 </div>
                 <span style="color: #bdbdbd; font-size: 14px">{{
@@ -551,6 +551,8 @@ import {
 } from "vue";
 import { IconCheck, IconInfoCircle } from "@arco-design/web-vue/es/icon";
 import { useI18n } from "vue-i18n";
+import aifenxiPng from "@/assets/aifenxi.png";
+import aifenxiEnPng from "@/assets/aifenxi_en.png";
 const { proxy } = getCurrentInstance();
 const $t = proxy.$t;
 const { t } = useI18n();
@@ -1197,6 +1199,11 @@ onMounted(async () => {
     Message.error($t("inspectionCreate.fetchDataFailed"));
   }
 });
+
+const { locale } = useI18n();
+const aifenxiImg = computed(() =>
+  locale.value === "en-US" ? aifenxiEnPng : aifenxiPng
+);
 </script>
 
 <style scoped>
