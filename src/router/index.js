@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from "vue-router";
+import {isWujie} from "@/utils/wujie/index.js";
 
 const routes = [
   {
@@ -101,7 +102,13 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
   // 获取token
   const token = localStorage.getItem("token");
-
+  // todo通用字路由监听通知父应用
+  if (isWujie()) {
+    window?.$wujie?.bus?.$emit('ROUTE_CHANGE', {
+      routeInfo: to,
+      appId: window.__WUJIE.id
+    })
+  }
   // 如果访问登录页面或用户协议页面
   if (to.path === "/login" || to.path === "/agreement") {
     // 如果已登录且访问登录页，重定向到首页
