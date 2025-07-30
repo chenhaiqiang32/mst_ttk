@@ -210,6 +210,22 @@ watch(
   { immediate: true }
 );
 
+// 监听路由变化，当从登录页跳转到主页面时重新获取用户信息
+watch(
+  () => route.path,
+  (newPath, oldPath) => {
+    // 如果从登录页跳转到主页面，重新获取用户信息和快捷入口
+    if (
+      oldPath === "/login" &&
+      newPath !== "/login" &&
+      newPath !== "/agreement"
+    ) {
+      fetchUserInfo();
+      fetchQuickEntries();
+    }
+  }
+);
+
 const onMenuItemClick = (key) => {
   const routes = {
     home: "/",
