@@ -140,15 +140,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener("click", closeUserCard);
   document.removeEventListener("click", closeQuickEntry);
-
-  // 清理 wujie 事件监听器
-  if (isWujie.value && wujieLocaleHandler) {
-    try {
-      window?.$wujie?.bus?.$off("CHANGE_LOCAL", wujieLocaleHandler);
-    } catch (error) {
-      console.warn("清理 wujie 事件监听器失败:", error);
-    }
-  }
 });
 
 const handleCollapse = () => {
@@ -421,13 +412,11 @@ const setLang = (lang) => {
 };
 
 // todo 主应用接受切换语言时
-let wujieLocaleHandler = null;
 onMounted(async () => {
   if (isWujie.value) {
-    wujieLocaleHandler = (mainAppLocale) => {
+    window?.$wujie?.bus?.$on("CHANGE_LOCAL", (mainAppLocale) => {
       locale.value = mainAppLocale;
-    };
-    window?.$wujie?.bus?.$on("CHANGE_LOCAL", wujieLocaleHandler);
+    });
   }
 });
 const toggleFullScreen = () => {
@@ -542,7 +531,7 @@ watch(showARModal, async (newVal) => {
               </div>
             </div>
             <!-- 语言切换 -->
-            <a-dropdown trigger="click">
+            <a-dropdown trigger="hover">
               <a-button class="header-action-btn" type="text">
                 <icon-translate style="color: #8d97a2" />
               </a-button>

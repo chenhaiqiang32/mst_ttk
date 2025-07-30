@@ -138,7 +138,7 @@
         <span>{{ record.plan_start_time }} - {{ record.plan_end_time }}</span>
       </template>
       <template #operations="{ record }">
-        <a-dropdown trigger="click">
+        <a-dropdown trigger="hover">
           <a-button type="text" size="small">...</a-button>
           <template #content>
             <a-dropdown-menu>

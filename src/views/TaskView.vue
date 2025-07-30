@@ -100,7 +100,7 @@
           </a-select>
         </template>
         <template #operations="{ record }">
-          <a-dropdown>
+          <a-dropdown trigger="hover">
             <a-button type="text" size="small">...</a-button>
             <template #content>
               <a-doption @click="onDelete(record)">{{
