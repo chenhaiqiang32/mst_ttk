@@ -137,6 +137,22 @@
   box-shadow: none !important;
 }
 
+/* 为 a-option 添加文本超出换行样式 */
+.arco-select-option {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  word-break: break-all !important;
+  line-height: 1.5 !important;
+  padding: 8px 12px !important;
+}
+
+.arco-select-option-content {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  word-break: break-all !important;
+  line-height: 1.5 !important;
+}
+
 a {
   font-weight: 500;
   color: #646cff;

@@ -81,8 +81,8 @@
         >
           <a-option
             v-for="item in executorOptions"
-            :key="item.openId"
-            :value="item.openId"
+            :key="item.id"
+            :value="item.id"
           >
             {{ item.name }}
           </a-option>
@@ -341,7 +341,7 @@ onMounted(async () => {
     // 获取执行人列表
     const executorRes = await getExecutorList();
     if (executorRes && executorRes.data) {
-      executorOptions.value = executorRes.data;
+      executorOptions.value = executorRes.data.items;
     }
   } catch (error) {
     console.error("Failed to fetch data:", error);

@@ -305,11 +305,11 @@ const allTasks = ref([
 
 const projectOptions = ref([]);
 const resultOptions = ref([
-  { value: "complete", label: "已完成" },
-  { value: "in_progress", label: "执行中" },
-  { value: "to_do", label: "待执行" },
-  { value: "incomplete", label: "未完成" },
-  { value: "paused", label: "已暂停" },
+  { value: "complete", label: "done" },
+  { value: "in_progress", label: "doing" },
+  { value: "to_do", label: "todo" },
+  { value: "incomplete", label: "incomplete" },
+  { value: "paused", label: "paused" },
 ]);
 const executorOptions = ref([
   "李瑞堂",
