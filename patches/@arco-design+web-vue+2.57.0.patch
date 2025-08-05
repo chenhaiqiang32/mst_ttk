@@ -1,0 +1,15 @@
+diff --git a/node_modules/@arco-design/web-vue/es/trigger/trigger.js b/node_modules/@arco-design/web-vue/es/trigger/trigger.js
+index 566e264..37cd567 100644
+--- a/node_modules/@arco-design/web-vue/es/trigger/trigger.js
++++ b/node_modules/@arco-design/web-vue/es/trigger/trigger.js
+@@ -276,6 +276,10 @@ var _Trigger = defineComponent({
+       if (popupPosition.value !== position) {
+         popupPosition.value = position;
+       }
++      // 临时处理处理自由巡检的dropdown组件微前端环境下兼容计算左侧距离
++      if (window?.__POWERED_BY_WUJIE__ && props.openedClass?.includes('dropdown-open')) {
++        style.left = triggerRect.left - containerRect.left - 5;
++      }
+       popupStyle.value = style;
+       if (props.showArrow) {
+         nextTick(() => {
