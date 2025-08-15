@@ -109,6 +109,18 @@ export default {
   'projectCreate.aiAnalyzeSuccess': 'AI analysis completed',
   'projectCreate.aiAnalyzeFail': 'AI analysis failed',
   'projectCreate.saveFail': 'Save failed',
+  'projectCreate.nameRequired': 'Please enter project name',
+  'projectCreate.nameMaxLength': 'Project name cannot exceed 20 characters',
+  'projectCreate.managerRequired': 'Please select project manager',
+  'projectCreate.locationRequired': 'Please enter project location',
+  'projectCreate.clientContactFormat': 'Please enter a valid phone number',
+  'projectCreate.fetchDetailFailed': 'Failed to fetch project details',
+  'projectCreate.fetchDataFailed': 'Failed to fetch data',
+  'projectCreate.aiAnalyzeNameEmpty': 'Please enter project name first',
+  'projectCreate.nameEmpty': 'Please enter project name',
+  'projectCreate.managerEmpty': 'Please select project manager',
+  'projectCreate.locationEmpty': 'Please enter project location',
+  'projectCreate.saveFailed': 'Save failed',
 
   // TaskCreate.vue
   'taskCreate.title': 'New Task Planning',

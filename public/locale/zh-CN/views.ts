@@ -431,6 +431,18 @@ export default {
   'projectCreate.aiAnalyzeSuccess': 'AI分析完成',
   'projectCreate.aiAnalyzeFail': 'AI分析失败',
   'projectCreate.saveFail': '保存失败',
+  'projectCreate.nameRequired': '请输入项目名称',
+  'projectCreate.nameMaxLength': '项目名称不能超过20个字符',
+  'projectCreate.managerRequired': '请选择项目经理',
+  'projectCreate.locationRequired': '请输入项目地点',
+  'projectCreate.clientContactFormat': '请输入正确的手机号格式',
+  'projectCreate.fetchDetailFailed': '获取项目详情失败',
+  'projectCreate.fetchDataFailed': '获取数据失败',
+  'projectCreate.aiAnalyzeNameEmpty': '请先输入项目名称',
+  'projectCreate.nameEmpty': '请输入项目名称',
+  'projectCreate.managerEmpty': '请选择项目经理',
+  'projectCreate.locationEmpty': '请输入项目地点',
+  'projectCreate.saveFailed': '保存失败',
 
   // TaskCreate.vue
   'taskCreate.title': '新建任务规划',
