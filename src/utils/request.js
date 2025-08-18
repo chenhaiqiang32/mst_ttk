@@ -83,6 +83,7 @@ service.interceptors.response.use(
         });
       } else {
         // request401(error);
+        Message.error(error.message || "Request failed");
         localStorage.removeItem("token");
         localStorage.removeItem("refreshToken");
         router.push("/login");
@@ -90,7 +91,6 @@ service.interceptors.response.use(
     }
 
     console.error("Response error:", error);
-    Message.error(error.message || "Request failed");
     return Promise.reject(error);
   }
 );
