@@ -71,7 +71,7 @@
       <CommonList
         :columns="columns"
         :data="videoData"
-        :title="t('viewVideo.videoClipsTitle', { total: pagination.total })"
+        :title="listTitle"
         :searchPlaceholder="t('viewVideo.searchPlaceholder')"
         :pagination="pagination"
         :onSearch="onSearch"
@@ -181,6 +181,17 @@ const router = useRouter();
 const route = useRoute();
 const executeRecordId = ref("");
 const detailData = ref(null);
+
+// 标题（带总数）的国际化文案
+// 说明：线上可能缺少 vue-i18n 的 message compiler，导致占位符不被替换。
+// 这里增加一次手动替换作为兜底，兼容 {total}/{alltotal}
+const listTitle = computed(() => {
+  const total = pagination.value.total || 0;
+  const translated = t("viewVideo.videoClipsTitle", { total });
+  return String(translated)
+    .replace(/\{total\}/g, String(total))
+    .replace(/\{alltotal\}/g, String(total));
+});
 
 // 监听 executeRecordId 的变化
 watch(
